@@ -23,7 +23,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20261202-case" />
+    <link rel="stylesheet" href="styles.css?v=20261214-work" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -72,9 +72,7 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <h1 id="hero-title">Jenny Yang</h1>
-          <p class="hero-values" aria-label="Curious, build, evaluate">
-            <span>Curious</span><span>Build</span><span>Evaluate</span>
-          </p>
+          <p class="hero-values">Curious, build, evaluate</p>
         </div>
 
         <div class="portrait-wrap">
@@ -146,41 +144,39 @@
           </article>
 
           <article class="selected-card">
-            <div class="selected-visual evaluation-summary" aria-label="Agentic unlearning evaluation design summary">
-              <p>Runtime evaluation</p>
-              <strong>12 / 12</strong>
-              <span>first requests matched the no-skill baseline inputs</span>
-              <small>Input-level result only. Behavioral forgetting remains unresolved.</small>
+            <div class="selected-visual evaluation-summary" aria-label="Agentic unlearning task screening summary">
+              <p>Task screening</p>
+              <strong>3 of 20</strong>
+              <span>tasks showed a clear gap between runs with and without the skill</span>
+              <small>Two tasks showed a return to baseline after skill removal in preliminary tests.</small>
             </div>
             <div class="selected-card-copy">
               <p class="project-meta">UT Austin &middot; Agentic skill evaluation</p>
               <h3><a href="projects/agentic-unlearning/">Can an agent forget a skill it learned?</a></h3>
-              <p>Tested whether removing the conversation, skill files, agent output, and runtime history makes a coding agent behave like one that never saw the skill.</p>
+              <p>Screened benchmark tasks for skills the agent actually needed, then tested which runtime changes brought performance back to the no-skill baseline.</p>
               <dl class="project-evidence">
-                <div><dt>Method</dt><dd>Learn, remove, and compare with two baselines</dd></div>
-                <div><dt>Finding</dt><dd>No hidden rule in 350 later requests; behavior remains inconclusive</dd></div>
+                <div><dt>Method</dt><dd>Compare runs with the skill, without it, and after removal</dd></div>
+                <div><dt>Finding</dt><dd>Starting a new session and deleting the skill returned two tasks to baseline</dd></div>
               </dl>
               <a class="text-link" href="projects/agentic-unlearning/">Read the research case <span aria-hidden="true">&rarr;</span></a>
             </div>
           </article>
 
           <article class="selected-card">
-            <div class="selected-visual agent-summary" aria-label="Contract Review Agent workflow">
-              <p>Bounded agent workflow</p>
-              <div class="agent-flow" aria-hidden="true">
-                <span>Upload</span><b>&rarr;</b><span>Review</span><b>&rarr;</b><span>Verify</span>
-              </div>
-              <small>Evidence-linked findings &middot; Human approval</small>
+            <div class="selected-visual intentbridge-summary">
+              <p>A shopper asks</p>
+              <blockquote>Will a 16-inch laptop fit, and is it waterproof?</blockquote>
+              <small>IntentBridge checks whether the product page can answer.</small>
             </div>
             <div class="selected-card-copy">
               <p class="project-meta">UT Austin &middot; Agentic AI product</p>
-              <h3><a href="projects/contract-review-agent/">Reviewing contracts with evidence and human approval</a></h3>
-              <p>Co-built an agent that checks vendor agreements, links findings to source clauses, and keeps uncertain decisions with the reviewer.</p>
+              <h3><a href="https://github.com/JJJJeny/IntentBridge">IntentBridge</a></h3>
+              <p>Co-built a prototype that finds shopper questions a product page cannot answer and helps merchants fill the gaps with verified product facts.</p>
               <dl class="project-evidence">
-                <div><dt>Workflow</dt><dd>Clause extraction, policy checks, and risk routing</dd></div>
-                <div><dt>Control</dt><dd>Source evidence and human-review checkpoints</dd></div>
+                <div><dt>Approval</dt><dd>Merchants review suggested edits before publishing</dd></div>
+                <div><dt>Evaluation</dt><dd>Retest on shopper questions held back during development</dd></div>
               </dl>
-              <a class="text-link" href="projects/contract-review-agent/">Read the product case <span aria-hidden="true">&rarr;</span></a>
+              <a class="text-link" href="https://github.com/JJJJeny/IntentBridge">View on GitHub <span aria-hidden="true">&rarr;</span></a>
             </div>
           </article>
         </div>

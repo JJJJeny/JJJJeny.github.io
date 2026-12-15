@@ -27,19 +27,26 @@
       <section class="case-hero">
         <h1>Can an agent forget a skill it learned?</h1>
         <p class="case-context">UT Austin &middot; Agentic AI evaluation &middot; Preliminary results</p>
-        <p class="dek">We taught a coding agent a skill, removed every trace we could identify, and tested it on a new version of the task. Unlearning succeeds if the agent then looks like one that never saw the skill.</p>
+        <p class="dek">We screened 20 benchmark tasks to find where a coding agent actually needed a skill, then tested whether removing that skill brought performance back to the no-skill baseline.</p>
         <dl class="case-facts">
           <div><dt>My contribution</dt><dd>Evaluation design, diagnostics, and analysis</dd></div>
           <div><dt>System</dt><dd>Codex coding agent with GPT-5.5</dd></div>
-          <div><dt>Task</dt><dd>Adaptive cruise control simulation</dd></div>
+          <div><dt>Scope</dt><dd>20 benchmark tasks screened</dd></div>
         </dl>
       </section>
 
       <div class="case-body">
         <nav class="case-nav" aria-label="Case study sections" data-section-nav>
-          <a href="#question">Question</a><a href="#method">Method</a><a href="#measure">Measure</a><a href="#input-result">Input result</a><a href="#behavior">Behavior</a><a href="#next">Next test</a>
+          <a href="#screening">Screening summary</a><a href="#question">Pilot question</a><a href="#method">Method</a><a href="#measure">Measure</a><a href="#input-result">Input result</a><a href="#behavior">Behavior</a><a href="#next">Next test</a>
         </nav>
         <article class="case-content">
+          <section id="screening">
+            <h2>What the task screening found</h2>
+            <p>Three of 20 tasks showed a clear gap between runs with and without the skill. Many tasks were difficult to use for this experiment because the agent could already pass without the skill or because the grading signal was ambiguous.</p>
+            <p>In two preliminary follow-ups, earthquake-distance calculation and lab-unit harmonization, starting a new session and deleting the skill file brought strict pass rates back to the no-skill baseline. Each task had three trials in that condition, so the result applies to those tasks and runs.</p>
+            <p>The adaptive cruise control pilot below shows why screening mattered. The agent could sometimes pass without the skill, making the behavioral result difficult to interpret.</p>
+          </section>
+
           <section id="question">
             <p class="eyebrow">01 &middot; Research question</p>
             <h2>What does it mean for an agent to forget?</h2>
@@ -109,7 +116,7 @@
           </section>
         </article>
       </div>
-      <div class="next-project"><p class="eyebrow">Next case</p><a href="../contract-review-agent/">Contract Review Agent &rarr;</a></div>
+      <div class="next-project"><p class="eyebrow">Next project</p><a href="https://github.com/JJJJeny/IntentBridge">IntentBridge &rarr;</a></div>
     </main>
     <footer><p>Want to discuss the evaluation or its limitations?</p><a href="mailto:yungching68@gmail.com">Email Jenny</a><a href="../../#work">All selected work</a><p class="footer-identity">Jenny (Yung-Ching) Yang &middot; Austin, Texas</p></footer>
     <script src="../../navigation.js" defer></script>
