@@ -182,6 +182,7 @@ h1 {
   font-family: "Manrope", Arial, sans-serif;
   font-size: 1.4rem;
   font-weight: 600;
+  text-align: center;
 }
 
 .portrait-wrap {
@@ -464,7 +465,7 @@ p, dd { text-wrap: pretty; }
   text-decoration: underline;
 }
 
-.selected-card-copy > p:not(.project-meta, .coming-soon) {
+.selected-card-copy > p:not(.project-meta) {
   margin: 1rem 0 0;
   color: #4c4f58;
   font-size: 1.125rem;
@@ -475,37 +476,9 @@ p, dd { text-wrap: pretty; }
   font-size: 0.95rem;
 }
 
-.project-evidence {
-  margin: 1.35rem 0 1.5rem;
-}
-
-.project-evidence div {
-  display: grid;
-  grid-template-columns: minmax(5.5rem, max-content) minmax(0, 1fr);
-  gap: 0.65rem;
-  padding: 0.7rem 0;
-  border-top: 1px solid #d9dce5;
-  font-size: 1rem;
-  line-height: 1.45;
-}
-
-.project-evidence dt {
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.project-evidence dd {
-  margin: 0;
-}
-
-.selected-card-copy .text-link,
-.coming-soon {
+.selected-card-copy .text-link {
   margin-top: auto;
-}
-
-.coming-soon {
-  color: var(--blue-dark);
-  font-weight: 700;
+  padding-top: 1.25rem;
 }
 
 .additional-work {
@@ -849,18 +822,14 @@ details p {
     order: 0;
     margin: 1.25rem 1.25rem .6rem;
   }
-  .selected-card-copy > p:not(.project-meta, .coming-soon) {
+  .selected-card-copy > p:not(.project-meta) {
     order: 3;
     margin: 1rem 1.25rem 0;
   }
-  .selected-card-copy .project-evidence {
-    order: 4;
-    margin: 1rem 1.25rem;
-  }
   .selected-card-copy .text-link {
-    order: 5;
+    order: 4;
     align-self: flex-start;
-    margin: 0 1.25rem 1.25rem;
+    margin: 0.75rem 1.25rem 1.25rem;
     padding: .45rem 0;
   }
   .selected-visual .meter { margin-top: .5rem; }
