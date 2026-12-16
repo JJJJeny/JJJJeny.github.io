@@ -14,7 +14,7 @@
 body{background:#fcfbf7;color:var(--ink);font:500 1rem/1.6 Manrope,"Avenir Next",Arial,sans-serif;margin:0 auto;width:min(1080px,90%)}
 a,button{color:inherit;font:inherit;cursor:pointer;text-underline-offset:5px}
 button{background:none;padding:0;border:0}
-a:hover,button:hover{color:var(--accent)}
+a:hover,button:hover{color:var(--ink)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:5px}
 ::selection{background:#f5d598}
 nav,footer,.row{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
@@ -64,7 +64,7 @@ footer{margin:35px 0;padding:28px 0;border-top:1px solid var(--line)}
 .social{display:flex;gap:8px;align-items:center}
 .social a,.social button,.close{width:44px;height:44px;display:grid;place-items:center;border:1px solid #dadbd5;border-radius:50%;background:white;transition:background .2s,transform .2s}
 .social svg{width:21px;height:21px}
-.social a:hover,.social button:hover,.close:hover{transform:translateY(-2px);background:#ecf0e7}
+.social a:hover,.social button:hover,.close:hover{transform:translateY(-2px);background:#f6eee4}
 .cloud{display:inline-flex;color:#ee7016;vertical-align:middle;margin-right:6px}.cloud svg{width:31px;height:27px}
 .copy{max-width:none}
 .copy dl{display:grid;grid-template-columns:90px 1fr;gap:12px 18px;margin:0 0 18px;border-top:1px solid var(--line);padding-top:20px}
@@ -185,9 +185,22 @@ header h1{margin:10px 0 16px}.metric{display:grid;gap:8px;padding:20px}
 .card:focus-visible .reveal{grid-template-rows:1fr;opacity:1}
 @media(hover:hover) and (pointer:fine){
 .card:hover .reveal{grid-template-rows:1fr;opacity:1}
-.card:hover .title{color:var(--accent)}
+.card:hover .title{color:var(--ink)}
 }
 @media(prefers-reduced-motion:reduce){.reveal,.card{transition:none}.card:hover,.card:focus-visible{transform:none}}
+
+.headline{display:block;text-decoration:none;color:var(--ink)}
+.headline:after{content:"";position:absolute;inset:0;border-radius:19px}
+.topics{display:flex;flex-wrap:wrap;gap:5px 17px;border-top:1px solid var(--line);padding-top:10px;margin-top:13px}
+.topics a{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:34px;font-size:.92rem;color:#4b4948;font-weight:650;text-decoration-color:#c6bcae;text-underline-offset:4px}
+.topics a:hover,.topics a:focus-visible{color:#22232b;text-decoration-color:#aa652b;text-decoration-thickness:2px}
+.workcard:focus-within .reveal{grid-template-rows:1fr;opacity:1}
+.card:is(:hover,:focus-within){border-color:#d4cbc0}
+.story section[id]{scroll-margin-top:18px;outline:none}
+.story section:target h2{box-shadow:inset 4px 0 #dda36b;padding-left:14px}
+#about .hook{max-width:39ch;color:var(--ink)}
+#about p:not(.hook){max-width:61ch}
+@media(max-width:620px){.topics a{min-height:42px}.topics{gap:0 15px}}
 </style>
 </head>
 <body id="top">
@@ -213,11 +226,11 @@ header h1{margin:10px 0 16px}.metric{display:grid;gap:8px;padding:20px}
 <article style="--tint:#ffdeb9">
 <div class="date">2026</div>
 <div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24h17a5 5 0 0 0 0-10 9 9 0 0 0-18-1 5.5 5.5 0 0 0 1 11Z"/><path d="m12 16 3 3 6-7"/></svg></div>
-<a class="card" href="#cloudflare"><span class="title">Reducing certificate alert fatigue</span><span class="role"><b><span class="lock"><span class="cloud"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></svg></span><span>Cloudflare</span></span></b><i> · </i>Product Manager Intern</span><span class="reveal"><span class="result">I prioritized automatic filtering. In six days, it removed <b>199K routine events</b>, 60% of the total.</span></span></a></article>
+<div class="card workcard"><a class="headline" href="#cloudflare"><span class="title">Reducing certificate alert fatigue</span><span class="role"><b><span class="lock"><span class="cloud"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></svg></span><span>Cloudflare</span></span></b><i> · </i>Product Manager Intern</span></a><div class="topics"><a href="#cloudflare-discovery">Customer discovery</a><a href="#cloudflare-scope">SQL & prioritization</a><a href="#cloudflare-launch">Launch</a></div><span class="reveal"><span class="result">I prioritized automatic filtering. In six days, it removed <b>199K routine events</b>, 60% of the total.</span></span></div></article>
 <article class="last" style="--tint:#bceefa">
 <div class="date">2023–2025</div>
 <div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="24" height="19" rx="7"/><path d="M16 8V4M10 15v2m12-2v2m-9 4q3 3 6 0"/><circle cx="16" cy="3" r="1"/></svg></div>
-<a class="card" href="#nuwa"><span class="title">Turning hotel guest requests into robot demos</span><span class="role"><b><span class="lock"><svg class="nuwa" viewBox="0 0 138 42" role="img" aria-label="NUWA" xmlns="http://www.w3.org/2000/svg"><rect width="138" height="42" fill="white"/><path fill="#00a7cf" d="M3 38V4l28 26v8L11 20v18ZM23 4h8v15l-8-8ZM37 4h8v20a7 7 0 0 0 14 0V4h8v20a15 15 0 0 1-30 0ZM69 4h9l11 24-4 10ZM86 16l4-9 6 13 7-16h9L96 38ZM104 38l16-34h9l-16 34ZM121 28l4-9 10 19h-9Z"/></svg><span>Robotics</span></span></b><i> · </i>Product Manager</span><span class="reveal"><span class="result">I built <b>3 reusable workflows</b> for partner demos and onboarding in NUWA Roflow.</span></span></a></article>
+<div class="card workcard"><a class="headline" href="#nuwa"><span class="title">From customer requests to working robot demos</span><span class="role"><b><span class="lock"><svg class="nuwa" viewBox="0 0 138 42" role="img" aria-label="NUWA" xmlns="http://www.w3.org/2000/svg"><rect width="138" height="42" fill="white"/><path fill="#00a7cf" d="M3 38V4l28 26v8L11 20v18ZM23 4h8v15l-8-8ZM37 4h8v20a7 7 0 0 0 14 0V4h8v20a15 15 0 0 1-30 0ZM69 4h9l11 24-4 10ZM86 16l4-9 6 13 7-16h9L96 38ZM104 38l16-34h9l-16 34ZM121 28l4-9 10 19h-9Z"/></svg><span>Robotics</span></span></b><i> · </i>Product Manager</span></a><div class="topics"><a href="#nuwa-research">Market research</a><a href="#nuwa-poc">PoC validation</a><a href="#nuwa-onboarding">Onboarding & templates</a></div><span class="reveal"><span class="result">I built <b>3 reusable workflows</b> for partner demos and onboarding in NUWA Roflow.</span></span></div></article>
 </section>
 <section id="school" aria-label="School timeline" hidden>
 <h3><img class="mark" src="logos/ut-austin.png" alt=""><span>The University of Texas at Austin</span></h3>
@@ -242,11 +255,9 @@ header h1{margin:10px 0 16px}.metric{display:grid;gap:8px;padding:20px}
 </main>
 <footer id="about">
 <section><h2>A little about me</h2>
-<p class="hook">My favorite part of a customer call is when someone shares their screen.</p>
-<p>I get to see the extra spreadsheet, the workaround, or the alert they’ve learned to ignore. That’s usually where my questions start.</p>
-<ul><li><b>What I ask</b> “Can you walk me through the last time this happened?”</li>
-<li><b>How I learn</b> I build a small version, then ask someone with a different perspective to try it.</li>
-<li><b>When I’m done</b> I go back to the person who raised the problem and ask what’s still getting in the way.</li></ul></section>
+<p class="hook">I’m the friend who plans the trip and happily changes the plan halfway through.</p>
+<p>I love mapping out a route, then hearing someone say, “What if we go this way?” It’s what I enjoy about sports, too. You prepare, read the game, and adjust on the fly.</p>
+<p>At work, I like being the person who owns the plan. My favorite reason to change it? A customer shows me something I missed.</p></section>
 <div class="social">
 <button type="button" class="hello" title="Email Jenny" aria-label="Email Jenny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></button>
 <a href="https://www.linkedin.com/in/jenny-y/" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
@@ -257,29 +268,30 @@ header h1{margin:10px 0 16px}.metric{display:grid;gap:8px;padding:20px}
 <div class="org"><span class="lock"><span class="cloud"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></svg></span><span>Cloudflare</span></span> Product Manager Intern · 2026</div><h1>Which alerts deserve a customer’s attention?</h1><p class="lead">Certificate Transparency Monitoring had spent seven years in public beta. My job was to help bring it to general availability across more than 650,000 customer domains.</p>
 <dl class="scope"><div><dt>My scope</dt><dd>Customer discovery, PRD, roadmap and launch coordination</dd></div><div><dt>Reach</dt><dd>650K+ customer domains across plan tiers</dd></div><div><dt>Partners</dt><dd>Engineering, design, customer success, legal, documentation and go-to-market</dd></div></dl>
 <div class="metric"><strong>199,394</strong><span>routine certificate events filtered in the first six days</span></div>
-<section><h2>Why I started with the inbox</h2><p>I reviewed 14 community threads and 20 support tickets alongside Salesforce records and feedback from customer success. Customers were tuning out alerts. A clearer email would still interrupt someone for every routine renewal.</p></section>
+<section id="cloudflare-discovery" tabindex="-1"><h2>Why I started with the inbox</h2><p>I reviewed 14 community threads and 20 support tickets alongside Salesforce records and feedback from customer success. Customers were tuning out alerts. A clearer email would still interrupt someone for every routine renewal.</p></section>
 <section><h2>Filter the events we could explain</h2><p>I prioritized automatically filtering Cloudflare-managed certificates. Customers would have fewer routine events to review without having to configure a new set of rules themselves.</p></section>
 <figure class="mail"><div class="inbox"><small>Before filtering</small><div><b>Cloudflare renewal</b><span>Alert sent</span></div><div><b>Other issuer</b><span>Alert sent</span></div></div><div class="inbox"><small>After filtering</small><div><b>Cloudflare renewal</b><span>Filtered</span></div><div><b>Other issuer</b><span>Alert sent</span></div></div><figcaption>Illustration of the filtering decision. Each row represents a certificate event.</figcaption></figure>
 <section><h2>What customers still needed in the email</h2><p>Filtering addressed volume. The next question was what a customer could do with an alert that reached their inbox. The released email puts the hostname in the subject, includes certificate details and links directly to the dashboard for review.</p></section>
 <figure class="mock"><div><small>Example alert · Illustrative copy</small><strong>New certificate for shop.example.com</strong><p>Issuer &nbsp; Example Certificate Authority<br>Hostname &nbsp; shop.example.com</p><span>Review certificate in dashboard</span></div><figcaption>Reconstructed from the <a href="https://blog.cloudflare.com/certificate-transparency-monitoring-ga/">public launch announcement</a>. This is a design illustration using sample data.</figcaption></figure>
-<section><h2>The limit I left alone</h2><p>We considered raising the ten-email subscription limit. I queried usage in SQL and found only one customer had reached it. I put broader access and consistent settings across plan tiers ahead of lifting the cap.</p></section>
-<section><h2>What made the launch</h2><p>I wrote the requirements and used a Figma prototype to align with engineering on filtering, alert copy and the dashboard. I coordinated launch work with design, legal, documentation and customer-facing teams. Advanced controls and deeper notification integration went into the second phase.</p></section>
+<section id="cloudflare-scope" tabindex="-1"><h2>The limit I left alone</h2><p>We considered raising the ten-email subscription limit. I queried usage in SQL and found only one customer had reached it. I put broader access and consistent settings across plan tiers ahead of lifting the cap.</p></section>
+<section id="cloudflare-launch" tabindex="-1"><h2>What made the launch</h2><p>I wrote the requirements and used a Figma prototype to align with engineering on filtering, alert copy and the dashboard. I coordinated launch work with design, legal, documentation and customer-facing teams. Advanced controls and deeper notification integration went into the second phase.</p></section>
 <figure class="meter"><b>Initial rollout · 332,694 events</b><div aria-hidden="true"></div><figcaption>199,394 filtered · 133,300 remaining</figcaption></figure><section><h2>What changed at launch</h2><p>Engineering recorded 332,694 events in the first six days. Filtering suppressed 60% of them. That figure measures how much routine traffic stayed out of customer inboxes. Adoption and incident reduction would require separate measures.</p><a href="https://blog.cloudflare.com/certificate-transparency-monitoring-ga/">Cloudflare launch announcement</a></section>
 <div class="end"><a href="#work">Back to work</a><a href="#nuwa">Next · NUWA Robotics</a></div>
 </main>
 <main hidden tabindex="-1" class="story" data-track-name="work" id="nuwa" style="--tint:#bceefa">
 <a href="#work">Back to work</a>
 <div class="org"><span class="lock"><svg class="nuwa" viewBox="0 0 138 42" role="img" aria-label="NUWA" xmlns="http://www.w3.org/2000/svg"><rect width="138" height="42" fill="white"/><path fill="#00a7cf" d="M3 38V4l28 26v8L11 20v18ZM23 4h8v15l-8-8ZM37 4h8v20a7 7 0 0 0 14 0V4h8v20a15 15 0 0 1-30 0ZM69 4h9l11 24-4 10ZM86 16l4-9 6 13 7-16h9L96 38ZM104 38l16-34h9l-16 34ZM121 28l4-9 10 19h-9Z"/></svg><span>Robotics</span></span> Product Manager · 2023–2025</div><h1>From a hotel guest’s question to a robot that leads the way</h1>
-<p class="lead">A hotel guest wants to find the restaurant. What does the robot need to do after it says hello, and where should it go once the guest arrives?</p><dl class="scope"><div><dt>My scope</dt><dd>Partner discovery, guest journey mapping and hands-on workflow design</dd></div><div><dt>What I built</dt><dd>Reusable hotel service demos in NUWA Roflow</dd></div><div><dt>Who used it</dt><dd>Sales and partner onboarding teams in Taiwan and the US</dd></div></dl>
+<p class="lead">A hotel guest wants to find the restaurant. What does the robot need to do after it says hello, and where should it go once the guest arrives?</p><dl class="scope"><div><dt>My scope</dt><dd>Market research, proof-of-concept validation and onboarding design</dd></div><div><dt>What I built</dt><dd>Customer templates and reusable hotel demos in NUWA Roflow</dd></div><div><dt>Who used it</dt><dd>Sales and partner onboarding teams in Taiwan and the US</dd></div></dl>
 <div class="metric"><strong>3</strong><span>reusable service workflows for partner demos and onboarding</span></div>
-<section><h2>Start with a trip through the lobby</h2><p>Hotel partners wanted to see how a service robot would fit into a guest’s day. I mapped those requests into service moments, then built the steps in Roflow. Here’s one of the workflows I used to make the conversation concrete.</p></section>
+<section id="nuwa-research" tabindex="-1"><h2>Which requests kept coming up?</h2><p>I contributed to market research at NUWA and worked with customer requests. For hotel partners, I mapped the guest journey to see where a robot could help. Wayfinding was one concrete use case. A guest could ask for the restaurant, the front desk or the ATM, but the underlying task was the same.</p></section>
+<section id="nuwa-poc" tabindex="-1"><h2>What did the robot need to demonstrate?</h2><p>I helped validate proofs of concept. For the hotel demo, I built the guest journey in Roflow. The workflow below shows what a partner could check, from how a guest chooses a destination to where the robot goes after arrival.</p></section>
 <figure><img loading="lazy" src="../assets/roflow.jpg" alt="Connected service steps in the NUWA Roflow editor"><figcaption>Hotel service workflow in NUWA Roflow. The six destination branches on the right are part of a single wayfinding flow.</figcaption></figure>
 <section><h2>One guest journey, three decisions</h2>
 <ol class="walk">
 <li><strong>Give a greeting and a task different entry points.</strong> The welcome branch greets the guest and connects to the main menu. A separate start branch opens that menu directly. Both lead to the same set of choices.</li>
 <li><strong>Ask where the guest wants to go.</strong> I grouped the destinations under one menu. The six choices include the front desk, restaurant, lobby bar, restroom, gift shop and ATM. Each choice connects to its own navigation step.</li>
 <li><strong>Plan for the next guest.</strong> The restaurant, bar, restroom, shop and ATM routes reconnect to the return flow. That last step matters to the hotel team. A demonstration should show where the robot ends up after it helps someone.</li></ol></section>
-<section><h2>What stayed the same across hotels</h2><p>The reusable part was the sequence of decisions. A partner could follow the same steps from a guest request to a destination and back. I built modules around recurring needs so sales and onboarding teams could use the same examples.</p></section>
+<section id="nuwa-onboarding" tabindex="-1"><h2>What could the next customer reuse?</h2><p>I worked on onboarding design and wrote templates for customer requests. In the hotel workflow, I separated the steps that repeat from the choices that vary. The greeting, menu and return sequence could stay in place while each destination had its own navigation step.</p><p>This gave sales and onboarding teams a common starting point. A partner could see the workflow in a demo, then revisit the same example while learning to use Roflow.</p></section>
 <section><h2>What we delivered</h2><p>Across Taiwan and the US, we standardized three hotel service use cases for demos and onboarding. The six destinations shown above belong to just one of those use cases.</p></section>
 <div class="end"><a href="#work">Back to work</a><a href="#agent-evaluation">Next · McCombs School of Business</a></div>
 </main>
@@ -361,14 +373,21 @@ function highlight(){
 }
 function route(){
   const key=location.hash.slice(1);
-  const page=pages.find(p=>p.id===key);
+  const parentKey=/^(nuwa|cloudflare)-/.test(key)?key.split('-')[0]:key;
+  const page=pages.find(p=>p.id===parentKey);
+  const chapter=page && parentKey!==key ? document.getElementById(key):null;
   home.hidden=Boolean(page);
   pages.forEach(p=>p.hidden=p!==page);
   if(page){
     chooseTrack(page.dataset.trackName);
     document.title=page.querySelector('h1').textContent+' | Jenny Yang';
-    window.scrollTo({top:0,behavior:'instant'});
-    page.focus({preventScroll:true});
+    if(chapter){
+      chapter.scrollIntoView({block:'start',behavior:'instant'});
+      chapter.focus({preventScroll:true});
+    }else{
+      window.scrollTo({top:0,behavior:'instant'});
+      page.focus({preventScroll:true});
+    }
   }else{
     document.title='Jenny Yang | Solutions Engineering & Product Management';
     if(key==='work'||key==='school')chooseTrack(key);
