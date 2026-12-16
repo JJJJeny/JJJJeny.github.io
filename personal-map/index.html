@@ -30,11 +30,6 @@ header p{max-width:52ch;color:var(--muted);font-size:1.09rem}
 header .row{margin-top:24px;font-weight:700}
 .cta,.primary{display:inline-block;background:var(--ink);color:white;text-decoration:none;border-radius:11px;padding:11px 18px}
 .cta:hover,.primary:hover{background:var(--blue);color:white}
-.avatar-stage{position:relative;width:100%}
-.jenny-avatar{display:block;width:100%;height:auto}
-.avatar-pupils { transform: translate(var(--gaze-x, 0px), var(--gaze-y, 0px)); }
-@media(prefers-reduced-motion:reduce){.avatar-pupils{transform:none}}
-.avatar-stage{max-width:350px;margin:auto}
 #path{scroll-margin-top:24px}
 h2{font-size:clamp(2rem,4vw,2.85rem);font-weight:800}
 .top{justify-content:space-between;margin-bottom:30px}
@@ -65,7 +60,7 @@ details[open] summary:after{content:"−"}
 .copy img{display:block;width:100%;border-radius:12px;margin:20px 0}
 footer{margin:35px 0;padding:28px 0;border-top:1px solid var(--line)}
 @media(max-width:820px){article{grid-template-columns:68px 1fr;--rail:33px}.date{grid-column:2;text-align:left;padding:0 0 6px}.pin{grid-column:1;grid-row:1/3;margin-top:5px}article:before{top:25px;bottom:-25px}header{grid-template-columns:1.65fr 1fr}}
-@media(max-width:620px){header{display:flex;position:relative;padding:38px 0 42px}header>div:first-child{width:100%}.avatar-stage{position:absolute;top:16px;right:0;width:108px}.kicker{min-height:78px;display:flex;align-items:center;max-width:190px}h1{font-size:clamp(2rem,8.2vw,3rem)}header p{font-size:1rem}nav,footer{gap:15px;font-size:.88rem}nav a:first-child{font-size:1.15rem}article{grid-template-columns:46px minmax(0,1fr);--rail:17px}.pin{width:34px;height:34px;margin:5px 0}.pin svg{width:20px}summary{padding:18px 15px}.copy{padding:0 15px 20px}.role b{display:block}.role i{display:none}summary:after{top:16px;right:12px;width:26px;line-height:26px}.top{gap:12px;margin-bottom:20px}.filters button{padding:7px 11px}.title{font-size:1.22rem}.result{font-size:.96rem}footer b{width:100%}}
+@media(max-width:620px){header{display:flex;position:relative;padding:38px 0 42px}header>div:first-child{width:100%}h1{font-size:clamp(2rem,8.2vw,3rem)}header p{font-size:1rem}nav,footer{gap:15px;font-size:.88rem}nav a:first-child{font-size:1.15rem}article{grid-template-columns:46px minmax(0,1fr);--rail:17px}.pin{width:34px;height:34px;margin:5px 0}.pin svg{width:20px}summary{padding:18px 15px}.copy{padding:0 15px 20px}.role b{display:block}.role i{display:none}summary:after{top:16px;right:12px;width:26px;line-height:26px}.top{gap:12px;margin-bottom:20px}.filters button{padding:7px 11px}.title{font-size:1.22rem}.result{font-size:.96rem}footer b{width:100%}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}.pin{transform:none!important}}
 
 .social{display:flex;gap:8px;align-items:center}
@@ -98,7 +93,7 @@ dialog .row{gap:16px}dialog output{display:block;margin-top:10px;color:var(--blu
 .cloud{margin:0}
 h3{display:flex;align-items:center;gap:12px;font-size:1.19rem;margin:14px 0 22px;line-height:1.35;letter-spacing:-.02em}
 .mark{height:38px;width:38px;object-fit:contain;border-radius:6px;flex:none}
-#work .mark{height:34px;width:34px}
+#work .mark{height:34px;width:82px}.mark{width:46px;height:46px}
 @media(max-width:620px){
 .filters{width:100%}.filters button{flex:1;min-width:0}
 #work .role b{width:100%}
@@ -106,10 +101,26 @@ h3{display:flex;align-items:center;gap:12px;font-size:1.19rem;margin:14px 0 22px
 #work .role{gap:1px}
 header{padding-bottom:30px}
 }
+
+header{grid-template-columns:1.7fr 1fr;gap:6%;padding:62px 0 70px}
+.portrait{position:relative;width:min(100%,325px);margin:auto;isolation:isolate}
+.portrait img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 46%;border-radius:50% 50% 46% 44%}
+.portrait:before{content:"";position:absolute;inset:0;z-index:-1;background:#bde9db;border-radius:47% 52% 42% 49%;transform:translate(4%,3%) rotate(7deg)}
+footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:start;padding:44px 0}
+footer section{max-width:68ch}footer h2{font-size:clamp(1.8rem,3vw,2.4rem)}
+footer p{margin-top:15px;color:#393b49;font-size:1.04rem;line-height:1.7}
+@media(max-width:700px){
+header{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;padding:35px 0 45px}
+header>div:first-child{display:contents}.kicker{grid-area:1/1;max-width:20ch;line-height:1.5}
+.portrait{grid-area:1/2;width:103px}
+h1{grid-column:1/-1;font-size:clamp(2.15rem,8.4vw,3.2rem);margin:12px 0 16px}
+header .social{grid-column:1/-1}footer{display:block}footer .social{margin-top:22px}
+}
+@media(max-width:440px){.aboutlink{display:none}}
 </style>
 </head>
 <body id="top">
-<nav><a href="#top">Jenny Yang<span>.</span></a><a href="#path">Experience</a><button class="hello" type="button">Contact</button></nav>
+<nav><a href="#top">Jenny Yang<span>.</span></a><a href="#path">Experience</a><a class="aboutlink" href="#about">About</a><button class="hello" type="button">Contact</button></nav>
 <header><div>
 <div class="kicker">Solutions Engineering &amp; Product Management</div>
 <h1>I love solving <em>customer<svg viewBox="0 0 250 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 Q96 -3 247 7 Q142 6 52 15" fill="none" stroke="#ea8756" stroke-width="4" stroke-linecap="round"/></svg></em> problems.</h1>
@@ -119,29 +130,7 @@ header{padding-bottom:30px}
 <a href="https://github.com/JJJJeny" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
 </div>
 </div>
-<div class="avatar-stage" aria-hidden="true"><svg class="jenny-avatar" viewBox="0 0 420 420" fill="none" aria-hidden="true">
-              <path d="M53 233C27 132 103 42 215 49C319 32 401 121 371 235C399 332 317 380 207 373C102 396 39 332 53 233Z" fill="#C5EEDF"/>
-              <g stroke="#202127" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M113 305C108 267 103 213 111 153C117 93 151 68 210 69C272 68 307 112 307 177L316 320Z" fill="#25262D"/>
-                <path d="M80 365C88 307 123 288 178 280H240C295 286 331 314 340 365" fill="#F8F7F2"/>
-                <path d="M179 247V284L207 306L239 283V246" fill="#E8B99A"/>
-                <path d="M153 169C135 158 132 177 140 192L155 204M270 169C286 158 290 178 281 192L267 204" fill="#F1CDB2"/>
-                <path d="M151 143C151 105 183 98 208 98C245 98 272 125 272 161L267 214C263 245 238 267 211 267C181 267 156 242 152 213Z" fill="#F1CDB2"/>
-                <path d="M146 177C140 138 146 101 198 92C181 123 159 141 146 177Z" fill="#25262D"/>
-                <path d="M198 92C241 84 280 113 277 181C264 145 226 137 198 92Z" fill="#25262D"/>
-                <path d="M165 168Q179 161 191 167M231 167Q243 161 256 169"/>
-                <g class="avatar-eyes">
-                  <g class="avatar-pupils" fill="#202127" stroke="none">
-                    <ellipse cx="180" cy="184" rx="4.5" ry="6"/>
-                    <ellipse cx="244" cy="184" rx="4.5" ry="6"/>
-                  </g>
-                </g>
-                <path d="M210 187L205 205H214" stroke="#C28D73" stroke-width="2.5"/>
-                <path d="M193 224Q211 239 230 223" stroke-width="3"/>
-                <path d="M145 223C153 266 157 305 137 336C111 316 106 280 112 239M273 217C266 269 275 307 292 336C313 310 319 277 309 232" fill="#25262D"/>
-                <path d="M177 280L162 299L192 320L207 306L223 320L254 299L239 281M207 307V363"/>
-                <circle cx="219" cy="338" r="2" fill="#202127" stroke="none"/>
-                </g></svg></div>
+<div class="portrait"><img src="../assets/jenny-headshot.jpg" fetchpriority="high" alt="Jenny Yang"></div>
 </header>
 <main id="path"><div class="row top"><h2>How I got here</h2>
 <div class="filters" role="group" aria-label="Choose timeline">
@@ -159,13 +148,13 @@ header{padding-bottom:30px}
 <article class="last" style="--tint:#ffddc5">
 <div class="date">2023–2025</div>
 <div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="24" height="19" rx="7"/><path d="M16 8V4M10 15v2m12-2v2m-9 4q3 3 6 0"/><circle cx="16" cy="3" r="1"/></svg></div>
-<details><summary><span class="title">Turning hotel guest requests into robot demos</span><span class="result">I built <b>3 reusable workflows</b> for partner demos and onboarding in NUWA Roflow.</span><span class="role"><b><img class="mark" src="https://static.wixstatic.com/media/ce2b7a_6f8b6e265d65491886559cf27c4dd15e~mv2.png/v1/fill/w_1891%2Ch_1891%2Cal_c/white-Nuwa_logo_en_2%20%282%29.png" referrerpolicy="no-referrer" alt="" onerror="this.hidden=true">NUWA Robotics</b><i> · </i>Product Manager</span>
+<details><summary><span class="title">Turning hotel guest requests into robot demos</span><span class="result">I built <b>3 reusable workflows</b> for partner demos and onboarding in NUWA Roflow.</span><span class="role"><b><img class="mark" src="logos/nuwa.png" alt="">NUWA Robotics</b><i> · </i>Product Manager</span>
 </summary>
 <div class="copy"><dl><dt>Situation</dt><dd>Hotel partners wanted to see how service robots would handle everyday guest requests.</dd><dt>Task</dt><dd>I needed to give sales teams a repeatable way to demonstrate those scenarios.</dd><dt>Action</dt><dd>I mapped the guest journey and built reusable workflow modules in NUWA Roflow.</dd><dt>Result</dt><dd>We standardized three use cases for partner demos and onboarding in Taiwan and the US.</dd></dl><figure><img loading="lazy" src="../assets/roflow.jpg" alt="Connected service steps in the NUWA Roflow editor"><figcaption>NUWA Roflow · Hotel service workflow</figcaption></figure></div></details>
 </article>
 </section>
 <section id="school" aria-label="School timeline" hidden>
-<h3><img class="mark" src="https://campusguide.com/images/logos/the-university-of-texas-at-austin.webp" referrerpolicy="no-referrer" alt="" onerror="this.hidden=true"><span>The University of Texas at Austin</span></h3>
+<h3><img class="mark" src="logos/ut-austin.png" alt=""><span>The University of Texas at Austin</span></h3>
 <article style="--tint:#dcd9ff">
 <div class="date">2026–present</div>
 <div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="13" r="9"/><path d="m20 20 8 8M9 13l3 3 5-6"/></svg></div>
@@ -178,7 +167,7 @@ header{padding-bottom:30px}
 <div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h16q5 0 5 5v10q0 4-5 4H13l-7 5v-5q-3-1-3-5v-9q0-5 5-5Z"/><path d="M16 20c-8-5-7-9-4-10 2-1 3 0 4 2 2-4 6-3 6 0q1 3-6 8Z"/></svg></div>
 <details><summary><span class="role"><b>SNAP Benefits Assistant</b><i> · </i>Human AI Interaction · Course project</span>
 <span class="title">Which SNAP questions actually apply to me?</span><span class="result">We turned a <b>13-step screener</b> into a guided conversation with sources and a path to an advisor.</span></summary>
-<div class="copy"><dl><dt>Situation</dt><dd>Students had to navigate a long SNAP screening form before knowing which questions mattered to them.</dd><dt>Task</dt><dd>For our Human AI Interaction course, we worked with UT Outpost advisors to make the screening process easier to follow.</dd><dt>Action</dt><dd>We mapped confusing steps, designed targeted follow-ups and added citations and advisor handoffs for uncertain answers.</dd><dt>Result</dt><dd>We built and tested a conversational prototype using Figma, Claude Code and the Anthropic API.</dd></dl><figure><img loading="lazy" src="../assets/snap-cover.png" alt="A Civic AI Assistant for SNAP Benefits, Team 9"><figcaption>Course project cover · Human AI Interaction · Spring 2026</figcaption></figure></div></details>
+<div class="copy"><dl><dt>Situation</dt><dd>Students had to navigate a long SNAP screening form before knowing which questions mattered to them.</dd><dt>Task</dt><dd>For our Human AI Interaction course, we worked with UT Outpost advisors to make the screening process easier to follow.</dd><dt>Action</dt><dd>We mapped where students got stuck. We chose follow-up questions based on each student’s answers, linked to sources and offered an advisor handoff when the assistant was unsure.</dd><dt>Result</dt><dd>We built and tested a prototype in Figma and Claude Code using the Anthropic API. Students could follow a guided path through the 13 steps and see when to ask an advisor for help.</dd></dl></div></details>
 </article>
 <article class="last" style="--tint:#c7eddf">
 <div class="date">2025–2026</div>
@@ -187,7 +176,7 @@ header{padding-bottom:30px}
 <span class="title">What did students need from campus wellness programs?</span><span class="result">I paired <b>208K+ student interactions</b> with written feedback to help set program priorities.</span></summary>
 <div class="copy"><dl><dt>Situation</dt><dd>A student could interact with several wellness programs. Counting interactions alone could obscure what students needed.</dd><dt>Task</dt><dd>I helped the program team interpret engagement and choose priorities.</dd><dt>Action</dt><dd>I analyzed over 208,000 student touchpoints alongside written comments.</dd><dt>Result</dt><dd>The team had a set of priorities grounded in student feedback and program activity.</dd></dl></div></details>
 </article>
-<h3><img class="mark" src="https://labspotlight.ntu.edu.tw/uploads/school/logo/11/%E8%B3%87%E7%94%A2_1_300x.png" referrerpolicy="no-referrer" alt="" onerror="this.hidden=true"><span>National Taiwan University</span></h3>
+<h3><img class="mark" src="logos/ntu.png" alt=""><span>National Taiwan University</span></h3>
 <article class="last" style="--tint:#f7e79f">
 <div class="date">2023</div>
 <div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="20" height="22" rx="5"/><path d="M6 16h20M10 26v3m12-3v3M11 21h1m8 0h1M12 9h8"/></svg></div>
@@ -197,8 +186,11 @@ header{padding-bottom:30px}
 </article>
 </section>
 </main>
-<footer><img src="../assets/jenny-headshot.jpg" alt="Jenny Yang" loading="lazy">
-<section><h2>A little about me</h2><p>I’m studying Information Science at UT Austin. I like working with customers who can show me where a process breaks, then building something we can try together.</p></section>
+<footer id="about">
+<section><h2>A little about me</h2>
+<p>I’m studying Information Science at UT Austin. When I’m curious about a new tool, I usually end up building something small with it. That’s how I learn best.</p>
+<p>I love hearing how different people see the same problem. A customer can tell me where they get stuck, a support teammate can tell me how often it happens, and an engineer can point out a constraint I missed.</p>
+<p>When I take something on, I see it through. That means making the next step clear, speaking up early when plans change, and checking back with the person who raised the problem to see if we actually solved it.</p></section>
 <div class="social">
 <button type="button" class="hello" title="Email Jenny" aria-label="Email Jenny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></button>
 <a href="https://www.linkedin.com/in/jenny-y/" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
@@ -252,42 +244,5 @@ $('copy').addEventListener('click',async()=>{
     $('feedback').textContent=ok?'Email copied.':'Address selected. Press ⌘C or Ctrl+C to copy.';
   }
 });
-</script>
-<script>(() => {
-  const stage = document.querySelector('.avatar-stage');
-  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let enabled = !preference.matches;
-  let frame;
-
-  const setMotion = (value) => {
-    enabled = value;
-    stage.classList.toggle('motion-enabled', enabled);
-    stage.classList.toggle('motion-paused', !enabled);
-    stage.style.removeProperty('--gaze-x');
-    stage.style.removeProperty('--gaze-y');
-  };
-
-  setMotion(enabled);
-  preference.addEventListener('change', (event) => setMotion(!event.matches));
-
-  window.addEventListener('pointermove', (event) => {
-    if (!enabled || event.pointerType === 'touch') return;
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      const bounds = stage.getBoundingClientRect();
-      if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
-      const x = Math.max(-3, Math.min(3, (event.clientX - bounds.left - bounds.width / 2) / 110));
-      const y = Math.max(-2, Math.min(2, (event.clientY - bounds.top - bounds.height * .44) / 130));
-      stage.style.setProperty('--gaze-x', `${x}px`);
-      stage.style.setProperty('--gaze-y', `${y}px`);
-    });
-  }, { passive: true });
-
-  document.documentElement.addEventListener('pointerleave', () => {
-    stage.style.removeProperty('--gaze-x');
-    stage.style.removeProperty('--gaze-y');
-  });
-
-})();
 </script>
 </body></html>
