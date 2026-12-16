@@ -9,84 +9,81 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
 <style>
 *{box-sizing:border-box}
-:root{--ink:#22232b;--blue:#3435bc;--muted:#525465;--line:#deded7;scroll-behavior:smooth}
+:root{--ink:#22232b;--accent:#36583e;--muted:#525465;--line:#deded7;scroll-behavior:smooth}
 body{background:#fcfbf7;color:var(--ink);font:500 1rem/1.6 Manrope,"Avenir Next",Arial,sans-serif;margin:0 auto;width:min(1080px,90%)}
 a,button{color:inherit;font:inherit;cursor:pointer;text-underline-offset:5px}
 button{background:none;padding:0;border:0}
-a:hover,button:hover{color:var(--blue)}
-:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
-::selection{background:#c5eedf}
+a:hover,button:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+::selection{background:#f5d598}
 nav,footer,.row{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
-nav{padding:23px 0;border-bottom:1px solid var(--line);font-size:.95rem;font-weight:700}
-nav a{text-decoration:none}nav a:first-child,footer b{margin-right:auto;letter-spacing:-.04em;font-size:1.32rem;font-weight:800}
-nav a:first-child span{color:var(--blue)}
+nav{position:fixed;z-index:9;top:16px;left:50%;transform:translateX(-50%);gap:2px;flex-wrap:nowrap;white-space:nowrap;padding:6px;border-radius:40px;background:#fffdf5de;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);border:1px solid #dcd9cc;box-shadow:0 6px 24px #35281015}
+nav a{font-size:.94rem;font-weight:700;padding:10px 19px;border-radius:40px;text-decoration:none}
+nav a[aria-current]{color:white;background:#303b32}
 header{display:grid;grid-template-columns:1.85fr 1fr;align-items:center;gap:3%;padding:48px 0 62px}
 h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
 h1{font-size:clamp(2.45rem,5.1vw,3.95rem);font-weight:800;margin:12px 0 22px}
-h1 em{font-style:normal;position:relative;color:var(--blue);white-space:nowrap}
+h1 em{font-style:normal;position:relative;color:var(--accent);white-space:nowrap}
 h1 svg{position:absolute;width:100%;height:14px;bottom:-9px;left:0;overflow:visible}
 header p{max-width:52ch;color:var(--muted);font-size:1.09rem}
-.kicker{font-weight:750;color:var(--blue);font-size:.95rem}
+.kicker{font-weight:750;color:var(--accent);font-size:.95rem}
 header .row{margin-top:24px;font-weight:700}
 .cta,.primary{display:inline-block;background:var(--ink);color:white;text-decoration:none;border-radius:11px;padding:11px 18px}
-.cta:hover,.primary:hover{background:var(--blue);color:white}
+.cta:hover,.primary:hover{background:var(--accent);color:white}
 #path{scroll-margin-top:24px}
 h2{font-size:clamp(2rem,4vw,2.85rem);font-weight:800}
 .top{justify-content:space-between;margin-bottom:30px}
 .filters{display:flex;flex-wrap:wrap;gap:6px}
 .filters button{font-size:.94rem;padding:8px 13px;border-radius:9px;font-weight:700}
-.filters button[aria-pressed=true]{background:#e7e6fc;color:#303096}
+.filters button[aria-pressed=true]{background:#e5eddf;color:#304d39}
 article{--rail:175px;position:relative;display:grid;grid-template-columns:136px 78px 1fr;padding-bottom:26px}
 article[hidden]{display:none}
-article:before{content:"";position:absolute;left:var(--rail);width:3px;background:repeating-linear-gradient(#9899c7 0 7px,transparent 7px 13px);top:36px;bottom:-36px}
+article:before{content:"";position:absolute;left:var(--rail);width:3px;background:repeating-linear-gradient(#9aab91 0 7px,transparent 7px 13px);top:36px;bottom:-36px}
 article.last:before{display:none}
 .date{padding-top:24px;font-weight:750;color:var(--muted);font-size:.91rem;text-align:right}
 .pin{width:50px;height:50px;position:relative;margin:11px auto 0;background:var(--tint);border-radius:50%;display:grid;place-items:center;border:2px solid var(--ink);box-shadow:2px 3px 0 var(--ink);transform:rotate(-6deg);transition:transform .28s}
 article:nth-child(even) .pin{transform:rotate(7deg)}
-article:has(summary:hover) .pin,article:has(details[open]) .pin{transform:rotate(0) scale(1.09)}
-details{min-width:0;background:white;border-radius:19px;border:1px solid #e3e3dc;box-shadow:0 5px 12px #28244808,0 14px 24px -18px #27245030;transition:box-shadow .25s}
-details:hover{box-shadow:0 10px 25px #28244812}
-summary{cursor:pointer;list-style:none;display:block;padding:25px 30px;position:relative}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";position:absolute;right:22px;top:24px;font-size:24px;line-height:32px;width:32px;text-align:center;border-radius:50%;background:var(--tint)}
-details[open] summary:after{content:"−"}
+article:has(.card:hover) .pin,article:focus-within .pin{transform:rotate(0) scale(1.09)}
+.card{display:block;min-width:0;background:white;color:var(--ink);border-radius:19px;border:1px solid #e3e3dc;box-shadow:0 5px 12px #28244808,0 14px 24px -18px #27245030;transition:box-shadow .25s,transform .25s;padding:25px 30px;position:relative;text-decoration:none}
+.card:hover,.card:focus-visible{box-shadow:0 10px 25px #28244814;transform:translateY(-3px);color:var(--ink)}
+.read{display:block;font-size:.9rem;font-weight:750;color:var(--accent);margin-top:15px;text-decoration:underline}
 .role{display:block;padding-right:34px;font-size:.93rem;color:var(--muted)}
 .role b{color:var(--ink);font-weight:800}
 .title{display:block;margin:9px 0 12px;font-size:clamp(1.29rem,2.15vw,1.72rem);line-height:1.26;font-weight:750;letter-spacing:-.03em;max-width:96%}
 .result{display:block;color:#3d4050}
 .result b{font-weight:800;background:linear-gradient(transparent 54%,var(--tint) 54%)}
 .copy{padding:0 30px 28px;max-width:74ch}
-.copy p{margin:0 0 15px}.copy a{color:var(--blue);font-weight:700}
+.copy p{margin:0 0 15px}.copy a{color:var(--accent);font-weight:700}
 .copy img{display:block;width:100%;border-radius:12px;margin:20px 0}
 footer{margin:35px 0;padding:28px 0;border-top:1px solid var(--line)}
 @media(max-width:820px){article{grid-template-columns:68px 1fr;--rail:33px}.date{grid-column:2;text-align:left;padding:0 0 6px}.pin{grid-column:1;grid-row:1/3;margin-top:5px}article:before{top:25px;bottom:-25px}header{grid-template-columns:1.65fr 1fr}}
-@media(max-width:620px){header{display:flex;position:relative;padding:38px 0 42px}header>div:first-child{width:100%}h1{font-size:clamp(2rem,8.2vw,3rem)}header p{font-size:1rem}nav,footer{gap:15px;font-size:.88rem}nav a:first-child{font-size:1.15rem}article{grid-template-columns:46px minmax(0,1fr);--rail:17px}.pin{width:34px;height:34px;margin:5px 0}.pin svg{width:20px}summary{padding:18px 15px}.copy{padding:0 15px 20px}.role b{display:block}.role i{display:none}summary:after{top:16px;right:12px;width:26px;line-height:26px}.top{gap:12px;margin-bottom:20px}.filters button{padding:7px 11px}.title{font-size:1.22rem}.result{font-size:.96rem}footer b{width:100%}}
+@media(max-width:620px){header{display:flex;position:relative;padding:38px 0 42px}header>div:first-child{width:100%}h1{font-size:clamp(2rem,8.2vw,3rem)}header p{font-size:1rem}footer{gap:15px;font-size:.88rem}article{grid-template-columns:46px minmax(0,1fr);--rail:17px}.pin{width:34px;height:34px;margin:5px 0}.pin svg{width:20px}.card{padding:18px 15px}.copy{padding:0 15px 20px}.role b{display:block}.role i{display:none}summary:after{top:16px;right:12px;width:26px;line-height:26px}.top{gap:12px;margin-bottom:20px}.filters button{padding:7px 11px}.title{font-size:1.22rem}.result{font-size:.96rem}footer b{width:100%}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}.pin{transform:none!important}}
 
 .social{display:flex;gap:8px;align-items:center}
 .social a,.social button,.close{width:44px;height:44px;display:grid;place-items:center;border:1px solid #dadbd5;border-radius:50%;background:white;transition:background .2s,transform .2s}
 .social svg{width:21px;height:21px}
-.social a:hover,.social button:hover,.close:hover{transform:translateY(-2px);background:#e8e9ff}
+.social a:hover,.social button:hover,.close:hover{transform:translateY(-2px);background:#ecf0e7}
 .cloud{display:inline-flex;color:#ee7016;vertical-align:middle;margin-right:6px}.cloud svg{width:31px;height:27px}
 .copy{max-width:none}
 .copy dl{display:grid;grid-template-columns:90px 1fr;gap:12px 18px;margin:0 0 18px;border-top:1px solid var(--line);padding-top:20px}
-.copy dt{font-weight:800;color:var(--blue)}dd,figure{margin:0}dd{max-width:62ch}
+.copy dt{font-weight:800;color:var(--accent)}dd,figure{margin:0}dd{max-width:62ch}
 .copy img{margin:0;border:1px solid var(--line)}figcaption{margin-top:8px;font-size:.9rem;color:var(--muted)}
 footer img{width:84px;height:84px;object-fit:cover;border-radius:50%}
 footer section{max-width:49ch;margin-right:auto}footer h2{font-size:1.4rem;margin-bottom:6px}footer p{color:var(--muted)}
 dialog{width:min(92%,425px);padding:32px;border:0;border-radius:22px;background:#fcfbf7;color:var(--ink);box-shadow:0 25px 75px #191c3555}
 dialog::backdrop{background:#20213380}
 dialog h2{font-size:2rem;margin:4px 0 20px}dialog .close{float:right;font-size:1.5rem}
-dialog a{color:var(--blue);font-weight:700;overflow-wrap:anywhere}
+dialog a{color:var(--accent);font-weight:700;overflow-wrap:anywhere}
 dialog input{font:inherit;width:100%;border:1px solid #9b9bae;border-radius:8px;padding:10px;background:white;color:var(--ink);margin:6px 0 18px}
-dialog .row{gap:16px}dialog output{display:block;margin-top:10px;color:var(--blue)}
+dialog .row{gap:16px}dialog output{display:block;margin-top:10px;color:var(--accent)}
 @media(max-width:620px){.copy dl{display:block}.copy dt{margin-top:12px}footer img{width:64px;height:64px}footer section{max-width:none;flex:1 1 190px}footer .social{width:100%}.cloud{display:inline-flex}dialog{padding:22px}}
 @media(prefers-reduced-motion:reduce){.social a:hover,.social button:hover,.close:hover{transform:none}}
 
 [hidden]{display:none!important}
 .filters{background:#eeeee8;border-radius:14px;padding:4px;gap:2px}
 .filters button{min-width:104px;min-height:44px}
-.filters button[aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:0 2px 6px #2624451a}
+.filters button[aria-pressed=true]{background:#fff;color:var(--accent);box-shadow:0 2px 6px #2624451a}
 #work .title{margin:0 45px 9px 0}
 #work .role{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:14px;padding:0;font-size:.91rem}
 #work .role b{display:inline-flex;align-items:center;gap:7px}
@@ -105,7 +102,7 @@ header{padding-bottom:30px}
 header{grid-template-columns:1.7fr 1fr;gap:6%;padding:62px 0 70px}
 .portrait{position:relative;width:min(100%,325px);margin:auto;isolation:isolate}
 .portrait img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 46%;border-radius:50% 50% 46% 44%}
-.portrait:before{content:"";position:absolute;inset:0;z-index:-1;background:#bde9db;border-radius:47% 52% 42% 49%;transform:translate(4%,3%) rotate(7deg)}
+.portrait:before{content:"";position:absolute;inset:0;z-index:-1;background:#ead4b2;border-radius:47% 52% 42% 49%;transform:translate(4%,3%) rotate(7deg)}
 footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:start;padding:44px 0}
 footer section{max-width:68ch}footer h2{font-size:clamp(1.8rem,3vw,2.4rem)}
 footer p{margin-top:15px;color:#393b49;font-size:1.04rem;line-height:1.7}
@@ -117,13 +114,59 @@ h1{grid-column:1/-1;font-size:clamp(2.15rem,8.4vw,3.2rem);margin:12px 0 16px}
 header .social{grid-column:1/-1}footer{display:block}footer .social{margin-top:22px}
 }
 @media(max-width:440px){.aboutlink{display:none}}
+html{scroll-padding-top:94px}
+body{padding-top:85px}
+#path{scroll-margin-top:0}
+header{padding:40px 0 64px}
+header h1{line-height:1.12;margin:18px 0 28px}
+header h1 em{color:inherit;background:linear-gradient(transparent 77%,#f4d096 77%,#f4d096 94%,transparent 94%)}
+.kicker{display:grid;gap:3px;min-height:0;max-width:none;line-height:1.35;color:#56584f}
+.kicker strong{font-weight:800;font-size:1.5rem;letter-spacing:-.04em;color:#303b32}
+#work .title,.title{padding:0;margin-right:0;max-width:none}
+.role{padding-right:0}
+.nuwa{width:82px;height:auto;vertical-align:middle}
+#work article:last-child .result b{background:linear-gradient(transparent 60%,#bceefa 60%)}
+#work article:last-child .pin{background:#00b4da}
+#about{display:grid;align-items:end;grid-template-columns:1fr auto;gap:25px}
+#about section{max-width:710px}
+#about .social{justify-self:end;justify-content:flex-end}
+#about ul{list-style:none;padding:0;margin:20px 0 0}
+#about li{display:grid;grid-template-columns:120px 1fr;gap:12px;border-top:1px solid var(--line);padding:12px 0;color:#43463d}
+#about li b{color:#304d39}
+.story{max-width:800px;margin:32px auto 60px;outline:none;overflow-wrap:anywhere}
+.story a{font-weight:750;color:var(--accent)}
+.story .org{font-size:.96rem;color:#57584d;font-weight:700;margin:35px 0 10px}
+.story h1{font-size:clamp(2rem,4.2vw,3.55rem);text-wrap:balance}
+.story .lead{font-size:clamp(1.1rem,2vw,1.35rem);max-width:61ch;color:#42443c}
+.metric{display:flex;gap:24px;align-items:center;padding:24px 30px;background:var(--tint);border-radius:18px;margin:32px 0 45px}
+.metric strong{font-size:clamp(2rem,4vw,3.4rem);line-height:1.1;letter-spacing:-.04em;white-space:nowrap}
+.metric span{max-width:36ch;font-weight:700}
+.story section{margin:36px 0;max-width:68ch}
+.story h2{font-size:clamp(1.35rem,2.75vw,1.8rem);letter-spacing:-.025em;margin-bottom:10px}
+.story section p{font-size:1.08rem;line-height:1.73}
+.story section a{display:inline-block;margin-top:12px}
+.story figure img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid #deded7}
+.story figure{margin:30px 0}
+.meter{padding:22px;background:white;border:1px solid var(--line);border-radius:14px}
+.meter div{height:18px;border-radius:8px;background:linear-gradient(to right,#b34d17 59.93%,#f6dfca 59.93%);margin:14px 0}
+.brand{margin-top:20px;width:150px;background:white;border-radius:12px;display:grid;place-items:center;height:104px}
+.brand .nuwa{width:115px}.brand img{height:100px;width:100px;object-fit:contain}
+.end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;border-top:1px solid var(--line);padding-top:25px}
+@media(max-width:700px){
+nav{top:10px;padding:4px}nav a{padding:10px 14px;font-size:.9rem}
+body{padding-top:75px}header{padding:24px 0 40px}.kicker{font-size:.86rem;gap:8px;max-width:22ch}
+header h1{margin:10px 0 16px}.metric{display:grid;gap:8px;padding:20px}
+#about{grid-template-columns:1fr;gap:8px}#about li{grid-template-columns:1fr;gap:2px}
+.story{margin:18px auto 40px}.story .org{margin:24px 0 12px}
+}
 </style>
 </head>
 <body id="top">
-<nav><a href="#top">Jenny Yang<span>.</span></a><a href="#path">Experience</a><a class="aboutlink" href="#about">About</a><button class="hello" type="button">Contact</button></nav>
+<nav aria-label="Portfolio"><a href="#top">Home</a><a href="#path">Experience</a><a href="#about">About</a></nav>
+<div id="landing">
 <header><div>
-<div class="kicker">Solutions Engineering &amp; Product Management</div>
-<h1>I love solving <em>customer<svg viewBox="0 0 250 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 Q96 -3 247 7 Q142 6 52 15" fill="none" stroke="#ea8756" stroke-width="4" stroke-linecap="round"/></svg></em> problems.</h1>
+<div class="kicker"><strong>Jenny Yang</strong><span>Solutions Engineering &amp; Product Management</span></div>
+<h1>I love solving <em>customer</em> problems.</h1>
 <div class="social">
 <button type="button" class="hello" title="Email Jenny" aria-label="Email Jenny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></button>
 <a href="https://www.linkedin.com/in/jenny-y/" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
@@ -141,61 +184,111 @@ header .social{grid-column:1/-1}footer{display:block}footer .social{margin-top:2
 <article style="--tint:#ffdeb9">
 <div class="date">2026</div>
 <div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24h17a5 5 0 0 0 0-10 9 9 0 0 0-18-1 5.5 5.5 0 0 0 1 11Z"/><path d="m12 16 3 3 6-7"/></svg></div>
-<details><summary><span class="title">Reducing certificate alert fatigue</span><span class="result">I prioritized automatic filtering. In six days, it removed <b>199K routine events</b>, 60% of the total.</span><span class="role"><b><span class="cloud"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></svg></span>Cloudflare</b><i> · </i>Product Manager Intern</span>
-</summary>
-<div class="copy"><dl><dt>Situation</dt><dd>Customers were tuning out certificate notifications after years of noisy alerts.</dd><dt>Task</dt><dd>I owned discovery and launch requirements for Certificate Transparency Monitoring.</dd><dt>Action</dt><dd>I reviewed 14 community threads and 20 support tickets, then prioritized filtering Cloudflare-managed certificates over adding more notification settings.</dd><dt>Result</dt><dd>The first six days of rollout filtered 199,000 unnecessary events, 60% of all events.</dd></dl><a href="https://jjjjeny.github.io/projects/cloudflare/">Read the Cloudflare case study</a></div></details>
-</article>
-<article class="last" style="--tint:#ffddc5">
+<a class="card" href="#cloudflare"><span class="title">Reducing certificate alert fatigue</span><span class="result">I prioritized automatic filtering. In six days, it removed <b>199K routine events</b>, 60% of the total.</span><span class="role"><b><span class="cloud"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></svg></span>Cloudflare</b><i> · </i>Product Manager Intern</span>
+<span class="read">Read case study</span></a></article>
+<article class="last" style="--tint:#00b4da">
 <div class="date">2023–2025</div>
 <div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="24" height="19" rx="7"/><path d="M16 8V4M10 15v2m12-2v2m-9 4q3 3 6 0"/><circle cx="16" cy="3" r="1"/></svg></div>
-<details><summary><span class="title">Turning hotel guest requests into robot demos</span><span class="result">I built <b>3 reusable workflows</b> for partner demos and onboarding in NUWA Roflow.</span><span class="role"><b><img class="mark" src="logos/nuwa.png" alt="">NUWA Robotics</b><i> · </i>Product Manager</span>
-</summary>
-<div class="copy"><dl><dt>Situation</dt><dd>Hotel partners wanted to see how service robots would handle everyday guest requests.</dd><dt>Task</dt><dd>I needed to give sales teams a repeatable way to demonstrate those scenarios.</dd><dt>Action</dt><dd>I mapped the guest journey and built reusable workflow modules in NUWA Roflow.</dd><dt>Result</dt><dd>We standardized three use cases for partner demos and onboarding in Taiwan and the US.</dd></dl><figure><img loading="lazy" src="../assets/roflow.jpg" alt="Connected service steps in the NUWA Roflow editor"><figcaption>NUWA Roflow · Hotel service workflow</figcaption></figure></div></details>
-</article>
+<a class="card" href="#nuwa"><span class="title">Turning hotel guest requests into robot demos</span><span class="result">I built <b>3 reusable workflows</b> for partner demos and onboarding in NUWA Roflow.</span><span class="role"><b><svg class="nuwa" viewBox="0 0 138 42" role="img" aria-label="NUWA" xmlns="http://www.w3.org/2000/svg"><rect width="138" height="42" fill="white"/><path fill="#00a7cf" d="M3 38V4l28 26v8L11 20v18ZM23 4h8v15l-8-8ZM37 4h8v20a7 7 0 0 0 14 0V4h8v20a15 15 0 0 1-30 0ZM69 4h9l11 24-4 10ZM86 16l4-9 6 13 7-16h9L96 38ZM104 38l16-34h9l-16 34ZM121 28l4-9 10 19h-9Z"/></svg>Robotics</b><i> · </i>Product Manager</span>
+<span class="read">Read case study</span></a></article>
 </section>
 <section id="school" aria-label="School timeline" hidden>
 <h3><img class="mark" src="logos/ut-austin.png" alt=""><span>The University of Texas at Austin</span></h3>
 <article style="--tint:#dcd9ff">
 <div class="date">2026–present</div>
 <div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="13" r="9"/><path d="m20 20 8 8M9 13l3 3 5-6"/></svg></div>
-<details><summary><span class="role"><b>McCombs School of Business</b><i> · </i>Research Assistant</span>
-<span class="title">Did the AI remember a skill or solve the problem again?</span><span class="result">We screened 20 tasks. <b>Only 3</b> showed a clear difference with and without the skill.</span></summary>
-<div class="copy"><dl><dt>Situation</dt><dd>An AI agent could pass some coding tasks without using the skill we wanted to study.</dd><dt>Task</dt><dd>I needed to identify tests that could distinguish remembered skills from fresh solutions.</dd><dt>Action</dt><dd>I helped compare runs with and without each skill and traced how the code produced the same output in different ways.</dd><dt>Result</dt><dd>Three of 20 tasks showed a clear gap. On two follow-ups, removing the skill file and starting a new session brought pass rates back to baseline. We ran only three trials per condition.</dd></dl><a href="https://jjjjeny.github.io/projects/agentic-unlearning/">Read the research case study</a></div></details>
-</article>
+<a class="card" href="#agent-evaluation"><span class="role"><b>McCombs School of Business</b><i> · </i>Research Assistant</span>
+<span class="title">Did the AI remember a skill or solve the problem again?</span><span class="result">We screened 20 tasks. <b>Only 3</b> showed a clear difference with and without the skill.</span><span class="read">Read case study</span></a></article>
 <article style="--tint:#d3ecff">
 <div class="date">Spring 2026</div>
 <div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h16q5 0 5 5v10q0 4-5 4H13l-7 5v-5q-3-1-3-5v-9q0-5 5-5Z"/><path d="M16 20c-8-5-7-9-4-10 2-1 3 0 4 2 2-4 6-3 6 0q1 3-6 8Z"/></svg></div>
-<details><summary><span class="role"><b>SNAP Benefits Assistant</b><i> · </i>Human AI Interaction · Course project</span>
-<span class="title">Which SNAP questions actually apply to me?</span><span class="result">We turned a <b>13-step screener</b> into a guided conversation with sources and a path to an advisor.</span></summary>
-<div class="copy"><dl><dt>Situation</dt><dd>Students had to navigate a long SNAP screening form before knowing which questions mattered to them.</dd><dt>Task</dt><dd>For our Human AI Interaction course, we worked with UT Outpost advisors to make the screening process easier to follow.</dd><dt>Action</dt><dd>We mapped where students got stuck. We chose follow-up questions based on each student’s answers, linked to sources and offered an advisor handoff when the assistant was unsure.</dd><dt>Result</dt><dd>We built and tested a prototype in Figma and Claude Code using the Anthropic API. Students could follow a guided path through the 13 steps and see when to ask an advisor for help.</dd></dl></div></details>
-</article>
+<a class="card" href="#snap"><span class="role"><b>SNAP Benefits Assistant</b><i> · </i>Human AI Interaction · Course project</span>
+<span class="title">Which SNAP questions actually apply to me?</span><span class="result">We turned a <b>13-step screener</b> into a guided conversation with sources and a path to an advisor.</span><span class="read">Read case study</span></a></article>
 <article class="last" style="--tint:#c7eddf">
 <div class="date">2025–2026</div>
 <div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v22h24M10 21v-6m6 6V8m6 13V11"/></svg></div>
-<details><summary><span class="role"><b>Longhorn Wellness Center</b><i> · </i>Data Analyst</span>
-<span class="title">What did students need from campus wellness programs?</span><span class="result">I paired <b>208K+ student interactions</b> with written feedback to help set program priorities.</span></summary>
-<div class="copy"><dl><dt>Situation</dt><dd>A student could interact with several wellness programs. Counting interactions alone could obscure what students needed.</dd><dt>Task</dt><dd>I helped the program team interpret engagement and choose priorities.</dd><dt>Action</dt><dd>I analyzed over 208,000 student touchpoints alongside written comments.</dd><dt>Result</dt><dd>The team had a set of priorities grounded in student feedback and program activity.</dd></dl></div></details>
-</article>
+<a class="card" href="#wellness"><span class="role"><b>Longhorn Wellness Center</b><i> · </i>Data Analyst</span>
+<span class="title">What did students need from campus wellness programs?</span><span class="result">I paired <b>208K+ student interactions</b> with written feedback to help set program priorities.</span><span class="read">Read case study</span></a></article>
 <h3><img class="mark" src="logos/ntu.png" alt=""><span>National Taiwan University</span></h3>
 <article class="last" style="--tint:#f7e79f">
 <div class="date">2023</div>
 <div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="20" height="22" rx="5"/><path d="M6 16h20M10 26v3m12-3v3M11 21h1m8 0h1M12 9h8"/></svg></div>
-<details><summary><span class="role"><b>AAPD Challenge</b><i> · </i>UX design competition</span>
-<span class="title">Same destination, different bus. What should a rider save?</span><span class="result">I used <b>49 survey responses</b> and interviews to make the destination the starting point for favorites.</span></summary>
-<div class="copy"><dl><dt>Situation</dt><dd>Riders taking different routes to the same destination struggled to reuse saved bus lines.</dd><dt>Task</dt><dd>I led research and synthesis for a seven-week redesign of Bus Plus.</dd><dt>Action</dt><dd>I combined 49 survey responses with interviews and usability tasks. We prioritized saving stops by destination.</dd><dt>Result</dt><dd>The redesign received the 2023 AAPD Merit and Popular Awards.</dd></dl><figure><img loading="lazy" src="../assets/bus-plus.png" alt="Mobile Bus Plus screen showing saved stops"><figcaption>Bus Plus · Saved stops redesign</figcaption></figure></div></details>
-</article>
+<a class="card" href="#bus-plus"><span class="role"><b>AAPD Challenge</b><i> · </i>UX design competition</span>
+<span class="title">Same destination, different bus. What should a rider save?</span><span class="result">I used <b>49 survey responses</b> and interviews to make the destination the starting point for favorites.</span><span class="read">Read case study</span></a></article>
 </section>
 </main>
 <footer id="about">
 <section><h2>A little about me</h2>
-<p>I’m studying Information Science at UT Austin. When I’m curious about a new tool, I usually end up building something small with it. That’s how I learn best.</p>
-<p>I love hearing how different people see the same problem. A customer can tell me where they get stuck, a support teammate can tell me how often it happens, and an engineer can point out a constraint I missed.</p>
-<p>When I take something on, I see it through. That means making the next step clear, speaking up early when plans change, and checking back with the person who raised the problem to see if we actually solved it.</p></section>
+<p>I’m studying Information Science at UT Austin.</p>
+<ul><li><b>Ownership</b> I check back with customers after launch to see if the fix helped.</li>
+<li><b>Curiosity</b> I learn a new tool by building something small with it.</li>
+<li><b>Perspective</b> I like hearing how a customer, a support teammate and an engineer describe the same problem.</li></ul></section>
 <div class="social">
 <button type="button" class="hello" title="Email Jenny" aria-label="Email Jenny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></button>
 <a href="https://www.linkedin.com/in/jenny-y/" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
 <a href="https://github.com/JJJJeny" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-</div></footer>
+</div></footer></div>
+<main hidden tabindex="-1" class="story" data-track-name="work" id="cloudflare" style="--tint:#ffdeb9">
+<a href="#work">Back to work</a>
+<div class="org">Cloudflare · Product Manager Intern · 2026</div><h1>Which alerts deserve a customer’s attention?</h1><p class="lead">Certificate Transparency Monitoring had spent seven years in public beta. My job was to help bring it to general availability across more than 650,000 customer domains.</p>
+<div class="metric"><strong>199,394</strong><span>routine certificate events filtered in the first six days</span></div>
+<section><h2>Why I started with the inbox</h2><p>I reviewed 14 community threads and 20 support tickets alongside Salesforce records and feedback from customer success. Customers were tuning out alerts. A clearer email would still interrupt someone for every routine renewal.</p></section>
+<section><h2>Filter the events we could explain</h2><p>I prioritized automatically filtering Cloudflare-managed certificates. Customers would have fewer routine events to review without having to configure a new set of rules themselves.</p></section>
+<figure class="meter"><b>Initial rollout · 332,694 events</b><div aria-hidden="true"></div><figcaption>199,394 filtered · 133,300 remaining</figcaption></figure><section><h2>The limit I left alone</h2><p>We considered raising the ten-email subscription limit. I queried usage in SQL and found only one customer had reached it. I put broader access and consistent settings across plan tiers ahead of lifting the cap.</p></section>
+<section><h2>What made the launch</h2><p>I wrote the requirements and used a Figma prototype to align with engineering on filtering, alert copy and the dashboard. I coordinated launch work with design, legal, documentation and customer-facing teams. Advanced controls and deeper notification integration went into the second phase.</p></section>
+<section><h2>What changed at launch</h2><p>Engineering recorded 332,694 events in the first six days. Filtering suppressed 60% of them. That figure measures how much routine traffic stayed out of customer inboxes. Adoption and incident reduction would require separate measures.</p><a href="https://blog.cloudflare.com/certificate-transparency-monitoring-ga/">Cloudflare launch announcement</a></section>
+<div class="end"><a href="#work">Back to work</a><a href="#nuwa">Next · NUWA Robotics</a></div>
+</main>
+<main hidden tabindex="-1" class="story" data-track-name="work" id="nuwa" style="--tint:#bceefa">
+<a href="#work">Back to work</a>
+<div class="brand"><svg class="nuwa" viewBox="0 0 138 42" role="img" aria-label="NUWA" xmlns="http://www.w3.org/2000/svg"><rect width="138" height="42" fill="white"/><path fill="#00a7cf" d="M3 38V4l28 26v8L11 20v18ZM23 4h8v15l-8-8ZM37 4h8v20a7 7 0 0 0 14 0V4h8v20a15 15 0 0 1-30 0ZM69 4h9l11 24-4 10ZM86 16l4-9 6 13 7-16h9L96 38ZM104 38l16-34h9l-16 34ZM121 28l4-9 10 19h-9Z"/></svg><img hidden alt="NUWA Robotics" referrerpolicy="no-referrer" src="https://static.wixstatic.com/media/ce2b7a_6f8b6e265d65491886559cf27c4dd15e~mv2.png/v1/fill/w_1891%2Ch_1891%2Cal_c/white-Nuwa_logo_en_2%20%282%29.png" onload="this.previousElementSibling.style.display='none';this.hidden=false"></div><div class="org">NUWA Robotics · Product Manager · 2023–2025</div><h1>Showing hotel partners how a service robot fits into their day</h1><p class="lead">A hotel partner needed to see what would happen when a guest asked for help. Our sales team needed a way to walk through that experience in more than one hotel.</p>
+<div class="metric"><strong>3</strong><span>reusable service workflows for partner demos and onboarding</span></div>
+<section><h2>Start with the guest</h2><p>I mapped the guest journey and identified the moments where partners wanted the robot to take part. That gave me a way to compare requests from different hotels by the service they needed to deliver.</p></section>
+<section><h2>Decide what to reuse</h2><p>A custom demo could answer one partner’s question. I looked for steps that kept coming up across conversations and built those steps as modules in NUWA Roflow.</p></section>
+<figure><img loading="lazy" src="../assets/roflow.jpg" alt="Connected service steps in the NUWA Roflow editor"><figcaption>NUWA Roflow · Hotel service workflow</figcaption></figure><section><h2>Make the workflow useful after the demo</h2><p>I used the same service scenarios for partner onboarding. Sales teams could introduce the experience in a demo, then return to the familiar sequence as partners learned the workflow.</p></section>
+<section><h2>What the team could reuse</h2><p>The team standardized three recurring hotel use cases across Taiwan and the US. The deliverable was a set of working flows that colleagues could reuse with partners.</p></section>
+<div class="end"><a href="#work">Back to work</a><a href="#agent-evaluation">Next · McCombs School of Business</a></div>
+</main>
+<main hidden tabindex="-1" class="story" data-track-name="school" id="agent-evaluation" style="--tint:#dcd9ff">
+<a href="#school">Back to school</a>
+<div class="org">McCombs School of Business · Research Assistant · 2026–present</div><h1>Can a passing test tell us what an AI remembers?</h1><p class="lead">A coding agent can produce a correct answer by solving a problem again. That makes it hard to tell whether removing an instruction actually changed what the agent remembered.</p>
+<div class="metric"><strong>3 of 20</strong><span>benchmark tasks showed a clear gap with and without a skill</span></div>
+<section><h2>Screen the tasks first</h2><p>I helped design comparisons between fresh runs with and without a supplied skill. If the agent already passed without the skill, the task offered little evidence about what it could forget.</p></section>
+<section><h2>Look inside the output</h2><p>In one pilot, the grader expected an empty CSV cell when a car was not closing in on another vehicle. The agent could return no value, or it could calculate infinity and clear the field during export. Both solutions passed.</p></section>
+<figure><img src="../assets/agentic-unlearning-architecture.png" alt="Architecture of the agent skill evaluation"><figcaption>Where we checked for information carried between runs.</figcaption></figure><section><h2>Check what the agent could still see</h2><p>We ran tasks in separate containers and captured model requests. I compared the code paths and the available inputs to distinguish what we had removed from what the agent could have worked out again.</p></section>
+<section><h2>What the evidence supports</h2><p>For two follow-up tasks, a new session and removal of the skill file brought pass rates back to baseline. Each condition had just three trials. I treat that as preliminary evidence about those tasks.</p><a href="https://jjjjeny.github.io/projects/agentic-unlearning/">Full research methodology</a></section>
+<div class="end"><a href="#school">Back to school</a><a href="#snap">Next · UT Austin</a></div>
+</main>
+<main hidden tabindex="-1" class="story" data-track-name="school" id="snap" style="--tint:#d3ecff">
+<a href="#school">Back to school</a>
+<div class="org">UT Austin · Human AI Interaction · Spring 2026 course project</div><h1>Helping students navigate SNAP screening</h1><p class="lead">Students faced a 13-step eligibility screener before they could tell which questions applied to them. Our team worked with UT Outpost advisors to design a more guided first conversation.</p>
+<div class="metric"><strong>13 steps</strong><span>reworked into a conversational screening prototype</span></div>
+<section><h2>Choose the next question</h2><p>We mapped where students had to interpret a question on their own. I worked with the team to use earlier answers to guide follow-ups, so students could focus on the part that applied to their situation.</p></section>
+<section><h2>Make answers easier to check</h2><p>A short answer can still leave someone wondering where it came from. We paired explanations with citations so a student could check the source behind the response.</p></section>
+<section><h2>Know when to involve a person</h2><p>We designed the assistant to acknowledge uncertainty and offer a handoff to an advisor. The interaction was meant to help students navigate screening while leaving eligibility decisions to the appropriate people.</p></section>
+<section><h2>What we tested</h2><p>We built and tested the course prototype with Figma, Claude Code and the Anthropic API. The next question I would test is whether students can identify their next step and recognize when they need an advisor.</p></section>
+<div class="end"><a href="#school">Back to school</a><a href="#wellness">Next · Longhorn Wellness Center</a></div>
+</main>
+<main hidden tabindex="-1" class="story" data-track-name="school" id="wellness" style="--tint:#c7eddf">
+<a href="#school">Back to school</a>
+<div class="org">Longhorn Wellness Center · Data Analyst · 2025–2026</div><h1>What can student interactions tell a wellness team?</h1><p class="lead">The center had a large record of program activity and written student feedback. My role was to help the team decide where to focus its attention.</p>
+<div class="metric"><strong>208K+</strong><span>student touchpoints analyzed alongside written feedback</span></div>
+<section><h2>Define what the number means</h2><p>A student can participate several times. I kept the unit of analysis visible so the team could read the total as program activity without mistaking it for a count of individual students.</p></section>
+<section><h2>Read the comments alongside the numbers</h2><p>The activity data showed the volume of interactions. I used student comments to interpret the needs behind them and translate what students were saying into priorities for program planning.</p></section>
+<section><h2>How the team used the analysis</h2><p>The team had a set of priorities grounded in participation and student feedback. The 208K figure describes the scale of the analysis. Measuring changes in student outcomes would take a separate evaluation.</p></section>
+<div class="end"><a href="#school">Back to school</a><a href="#bus-plus">Next · AAPD Challenge</a></div>
+</main>
+<main hidden tabindex="-1" class="story" data-track-name="school" id="bus-plus" style="--tint:#f7e79f">
+<a href="#school">Back to school</a>
+<div class="org">AAPD Challenge · UX Research · 2023</div><h1>Same destination, different bus. What should you save?</h1><p class="lead">The Bus Plus homepage gave riders a lot to sort through. For a rider who changed routes, saving a single bus line could mean starting over on the next trip.</p>
+<div class="metric"><strong>49</strong><span>survey responses, supported by interviews and usability tasks</span></div>
+<section><h2>Study the return trip</h2><p>I led research and synthesis over seven weeks. We combined survey responses, interviews and scenario-based usability tasks to understand how riders returned to a familiar trip.</p></section>
+<section><h2>Save what stays the same</h2><p>The route could change even when the rider’s destination stayed the same. We prioritized a destination-based way to save stops so riders could start from where they wanted to go.</p></section>
+<figure><img loading="lazy" src="../assets/bus-plus.png" alt="Mobile Bus Plus screen showing saved stops"><figcaption>Bus Plus · Saved stops redesign</figcaption></figure><section><h2>Bring the decision back to the homepage</h2><p>A saved stop was only useful if the rider could get back to it. We focused the redesign on returning to saved stops while reducing the number of things competing for attention on the homepage.</p></section>
+<section><h2>Recognition and the next test</h2><p>The redesign received the 2023 AAPD Merit and Popular Awards. I would next measure how quickly a returning rider can find a saved stop when their usual route changes.</p></section>
+<div class="end"><a href="#school">Back to school</a><a href="#cloudflare">Next · Cloudflare</a></div>
+</main>
+
 <dialog id="contact" aria-labelledby="contact-title">
 <form method="dialog"><button class="close" aria-label="Close">×</button></form>
 <h2 id="contact-title">Get in touch</h2>
@@ -206,22 +299,50 @@ header .social{grid-column:1/-1}footer{display:block}footer .social{margin-top:2
 </dialog>
 <script>
 const tracks = [...document.querySelectorAll('[data-track]')];
+const home = document.getElementById('landing');
+const pages = [...document.querySelectorAll('.story')];
+const nav = [...document.querySelectorAll('nav a')];
+let current='work';
 function chooseTrack(name){
-  for(const button of tracks){
-    const active = name === button.dataset.track;
-    button.setAttribute('aria-pressed', String(active));
-    document.getElementById(button.dataset.track).hidden = !active;
+  current=name;
+  for(const b of tracks){
+    const on=b.dataset.track===name;
+    b.setAttribute('aria-pressed',String(on));
+    document.getElementById(b.dataset.track).hidden=!on;
   }
 }
-for(const b of tracks)b.addEventListener('click',()=>chooseTrack(b.dataset.track));
-function syncTrack(){
-  if(location.hash==='#school'||location.hash==='#work'){
-    chooseTrack(location.hash.slice(1));
-    document.getElementById('path').scrollIntoView();
-  }
+for(const b of tracks)b.addEventListener('click',()=>{
+  chooseTrack(b.dataset.track);
+  history.replaceState(null,'','#'+current);
+  highlight();
+});
+function highlight(){
+  const bottom=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4;
+  const active=home.hidden?'#path':bottom?'#about':document.getElementById('path').getBoundingClientRect().top<160?'#path':'#top';
+  nav.forEach(a=>a.getAttribute('href')===active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
 }
-window.addEventListener('hashchange',syncTrack);
-syncTrack();
+function route(){
+  const key=location.hash.slice(1);
+  const page=pages.find(p=>p.id===key);
+  home.hidden=Boolean(page);
+  pages.forEach(p=>p.hidden=p!==page);
+  if(page){
+    chooseTrack(page.dataset.trackName);
+    document.title=page.querySelector('h1').textContent+' | Jenny Yang';
+    window.scrollTo({top:0,behavior:'instant'});
+    page.focus({preventScroll:true});
+  }else{
+    document.title='Jenny Yang | Solutions Engineering & Product Management';
+    if(key==='work'||key==='school')chooseTrack(key);
+    const target=document.getElementById(['about','top'].includes(key)?key:key?'path':'top');
+    target.scrollIntoView({behavior:'instant'});
+    if(key==='school'||key==='work')tracks.find(b=>b.dataset.track===key).focus({preventScroll:true});
+  }
+  highlight();
+}
+window.addEventListener('scroll',highlight,{passive:true});
+window.addEventListener('hashchange',route);
+route();
 const $=id=>document.getElementById(id);
 const contact=$('contact'),address=$('address');
 document.querySelectorAll('.hello').forEach(b=>b.addEventListener('click',()=>{
