@@ -47,7 +47,7 @@ article:nth-child(even) .pin{transform:rotate(7deg)}
 article:has(.card:hover) .pin,article:focus-within .pin{transform:rotate(0) scale(1.09)}
 .card{display:block;min-width:0;background:white;color:var(--ink);border-radius:19px;border:1px solid #e3e3dc;box-shadow:0 5px 12px #28244808,0 14px 24px -18px #27245030;transition:box-shadow .25s,transform .25s;padding:25px 30px;position:relative;text-decoration:none}
 .card:hover,.card:focus-visible{box-shadow:0 10px 25px #28244814;transform:translateY(-3px);color:var(--ink)}
-.read{display:block;font-size:.9rem;font-weight:750;color:var(--accent);margin-top:15px;text-decoration:underline}
+
 .role{display:block;padding-right:34px;font-size:.93rem;color:var(--muted)}
 .role b{color:var(--ink);font-weight:800}
 .title{display:block;margin:9px 0 12px;font-size:clamp(1.29rem,2.15vw,1.72rem);line-height:1.26;font-weight:750;letter-spacing:-.03em;max-width:96%}
@@ -177,6 +177,17 @@ header h1{margin:10px 0 16px}.metric{display:grid;gap:8px;padding:20px}
 #about .hook{font-size:clamp(1.25rem,2vw,1.55rem);font-weight:750;line-height:1.4;letter-spacing:-.02em;color:var(--ink);max-width:43ch}
 #about li{grid-template-columns:142px 1fr}
 @media(max-width:660px){.scope,.mail,#about li{grid-template-columns:1fr}.scope{gap:14px}.scope dt{margin-bottom:1px}.lock{justify-content:flex-start}#work .role b{width:100%}.inbox{padding:14px}}
+#work .title,.card .title{margin:0 0 10px}
+#work .role,.card .role{margin:0}
+.reveal{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .23s ease,opacity .18s ease}
+.reveal .result{min-height:0;overflow:hidden}
+.reveal .result::before{content:"";display:block;height:12px}
+.card:focus-visible .reveal{grid-template-rows:1fr;opacity:1}
+@media(hover:hover) and (pointer:fine){
+.card:hover .reveal{grid-template-rows:1fr;opacity:1}
+.card:hover .title{color:var(--accent)}
+}
+@media(prefers-reduced-motion:reduce){.reveal,.card{transition:none}.card:hover,.card:focus-visible{transform:none}}
 </style>
 </head>
 <body id="top">
@@ -202,37 +213,31 @@ header h1{margin:10px 0 16px}.metric{display:grid;gap:8px;padding:20px}
 <article style="--tint:#ffdeb9">
 <div class="date">2026</div>
 <div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24h17a5 5 0 0 0 0-10 9 9 0 0 0-18-1 5.5 5.5 0 0 0 1 11Z"/><path d="m12 16 3 3 6-7"/></svg></div>
-<a class="card" href="#cloudflare"><span class="title">Reducing certificate alert fatigue</span><span class="result">I prioritized automatic filtering. In six days, it removed <b>199K routine events</b>, 60% of the total.</span><span class="role"><b><span class="lock"><span class="cloud"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></svg></span><span>Cloudflare</span></span></b><i> · </i>Product Manager Intern</span>
-<span class="read">Read case study</span></a></article>
+<a class="card" href="#cloudflare"><span class="title">Reducing certificate alert fatigue</span><span class="role"><b><span class="lock"><span class="cloud"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></svg></span><span>Cloudflare</span></span></b><i> · </i>Product Manager Intern</span><span class="reveal"><span class="result">I prioritized automatic filtering. In six days, it removed <b>199K routine events</b>, 60% of the total.</span></span></a></article>
 <article class="last" style="--tint:#bceefa">
 <div class="date">2023–2025</div>
 <div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="24" height="19" rx="7"/><path d="M16 8V4M10 15v2m12-2v2m-9 4q3 3 6 0"/><circle cx="16" cy="3" r="1"/></svg></div>
-<a class="card" href="#nuwa"><span class="title">Turning hotel guest requests into robot demos</span><span class="result">I built <b>3 reusable workflows</b> for partner demos and onboarding in NUWA Roflow.</span><span class="role"><b><span class="lock"><svg class="nuwa" viewBox="0 0 138 42" role="img" aria-label="NUWA" xmlns="http://www.w3.org/2000/svg"><rect width="138" height="42" fill="white"/><path fill="#00a7cf" d="M3 38V4l28 26v8L11 20v18ZM23 4h8v15l-8-8ZM37 4h8v20a7 7 0 0 0 14 0V4h8v20a15 15 0 0 1-30 0ZM69 4h9l11 24-4 10ZM86 16l4-9 6 13 7-16h9L96 38ZM104 38l16-34h9l-16 34ZM121 28l4-9 10 19h-9Z"/></svg><span>Robotics</span></span></b><i> · </i>Product Manager</span>
-<span class="read">Read case study</span></a></article>
+<a class="card" href="#nuwa"><span class="title">Turning hotel guest requests into robot demos</span><span class="role"><b><span class="lock"><svg class="nuwa" viewBox="0 0 138 42" role="img" aria-label="NUWA" xmlns="http://www.w3.org/2000/svg"><rect width="138" height="42" fill="white"/><path fill="#00a7cf" d="M3 38V4l28 26v8L11 20v18ZM23 4h8v15l-8-8ZM37 4h8v20a7 7 0 0 0 14 0V4h8v20a15 15 0 0 1-30 0ZM69 4h9l11 24-4 10ZM86 16l4-9 6 13 7-16h9L96 38ZM104 38l16-34h9l-16 34ZM121 28l4-9 10 19h-9Z"/></svg><span>Robotics</span></span></b><i> · </i>Product Manager</span><span class="reveal"><span class="result">I built <b>3 reusable workflows</b> for partner demos and onboarding in NUWA Roflow.</span></span></a></article>
 </section>
 <section id="school" aria-label="School timeline" hidden>
 <h3><img class="mark" src="logos/ut-austin.png" alt=""><span>The University of Texas at Austin</span></h3>
 <article style="--tint:#dcd9ff">
 <div class="date">2026–present</div>
 <div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="13" r="9"/><path d="m20 20 8 8M9 13l3 3 5-6"/></svg></div>
-<a class="card" href="#agent-evaluation"><span class="role"><b>McCombs School of Business</b><i> · </i>Research Assistant</span>
-<span class="title">Did the AI remember a skill or solve the problem again?</span><span class="result">We screened 20 tasks. <b>Only 3</b> showed a clear difference with and without the skill.</span><span class="read">Read case study</span></a></article>
+<a class="card" href="#agent-evaluation"><span class="title">Did the AI remember a skill or solve the problem again?</span><span class="role"><b>McCombs School of Business</b><i> · </i>Research Assistant</span><span class="reveal"><span class="result">We screened 20 tasks. <b>Only 3</b> showed a clear difference with and without the skill.</span></span></a></article>
 <article style="--tint:#d3ecff">
 <div class="date">Spring 2026</div>
 <div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h16q5 0 5 5v10q0 4-5 4H13l-7 5v-5q-3-1-3-5v-9q0-5 5-5Z"/><path d="M16 20c-8-5-7-9-4-10 2-1 3 0 4 2 2-4 6-3 6 0q1 3-6 8Z"/></svg></div>
-<a class="card" href="#snap"><span class="role"><b>SNAP Benefits Assistant</b><i> · </i>Human AI Interaction · Course project</span>
-<span class="title">Which SNAP questions actually apply to me?</span><span class="result">We turned a <b>13-step screener</b> into a guided conversation with sources and a path to an advisor.</span><span class="read">Read case study</span></a></article>
+<a class="card" href="#snap"><span class="title">Making SNAP screening easier for students</span><span class="role"><b>UT Austin</b><i> · </i>Human AI Interaction course project</span><span class="reveal"><span class="result">We turned a <b>13-step screener</b> into a guided conversation with sources and a path to an advisor.</span></span></a></article>
 <article class="last" style="--tint:#c7eddf">
 <div class="date">2025–2026</div>
 <div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v22h24M10 21v-6m6 6V8m6 13V11"/></svg></div>
-<a class="card" href="#wellness"><span class="role"><b>Longhorn Wellness Center</b><i> · </i>Data Analyst</span>
-<span class="title">What did students need from campus wellness programs?</span><span class="result">I paired <b>208K+ student interactions</b> with written feedback to help set program priorities.</span><span class="read">Read case study</span></a></article>
+<a class="card" href="#wellness"><span class="title">What did students need from campus wellness programs?</span><span class="role"><b>Longhorn Wellness Center</b><i> · </i>Data Analyst</span><span class="reveal"><span class="result">I paired <b>208K+ student interactions</b> with written feedback to help set program priorities.</span></span></a></article>
 <h3><img class="mark" src="logos/ntu.png" alt=""><span>National Taiwan University</span></h3>
 <article class="last" style="--tint:#f7e79f">
 <div class="date">2023</div>
 <div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="20" height="22" rx="5"/><path d="M6 16h20M10 26v3m12-3v3M11 21h1m8 0h1M12 9h8"/></svg></div>
-<a class="card" href="#bus-plus"><span class="role"><b>AAPD Challenge</b><i> · </i>UX design competition</span>
-<span class="title">Same destination, different bus. What should a rider save?</span><span class="result">I used <b>49 survey responses</b> and interviews to make the destination the starting point for favorites.</span><span class="read">Read case study</span></a></article>
+<a class="card" href="#bus-plus"><span class="title">Same destination, different bus. What should a rider save?</span><span class="role"><b>AAPD Challenge</b><i> · </i>UX Research</span><span class="reveal"><span class="result">I used <b>49 survey responses</b> and interviews to make the destination the starting point for favorites.</span></span></a></article>
 </section>
 </main>
 <footer id="about">
