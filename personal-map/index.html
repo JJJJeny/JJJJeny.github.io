@@ -391,11 +391,11 @@ body.reading::before{top:0;left:0;right:0}
 .awards strong{display:block;font-size:clamp(1.42rem,3vw,2.35rem);line-height:1.18;letter-spacing:-.035em;color:var(--ink);margin-top:4px;text-wrap:balance}
 @media(max-width:520px){.awards svg{width:29px;height:29px;margin-right:12px}.award-line{font-size:.85rem}.awards span{font-size:.84rem}}
 
-#cloudflare section{max-width:70ch}
-#cloudflare section p,#cloudflare .cf-rule p{font-size:1.1875rem;line-height:1.65}
-#cloudflare p+p{margin-top:1em}
+.story section{max-width:70ch}
+.story section p,.story .detail p,.story .snap-step p,#about p:not(.hook){font-size:1.1875rem;line-height:1.65}
+.story p+p{margin-top:1em}
 #cloudflare .scope dt,#cloudflare .scope dd,#cloudflare .cf-panel,#cloudflare .cf-panel li,#cloudflare #ct-switch,#cloudflare .demo-note,#cloudflare figcaption,#cloudflare .cf-mails small,#cloudflare .org{font-size:1rem}
-#cloudflare h2{font-size:clamp(1.55rem,3vw,2rem);line-height:1.22}
+.story h2{font-size:clamp(1.55rem,3vw,2rem);line-height:1.22}
 #cloudflare .cf-rule{font-size:1.125rem}
 #cloudflare .cf-rule>strong,#cloudflare .cf-check{text-align:center;display:block}
 #cloudflare .cf-check{margin:12px auto;padding:12px;background:#f0f3f6;border-radius:9px}
@@ -413,21 +413,68 @@ body.reading::before{top:0;left:0;right:0}
 #cloudflare .cf-launch{max-width:100%;overflow-wrap:anywhere}
 #cloudflare .cf-head{grid-template-columns:minmax(0,1fr) minmax(92px,23%)}
 #cloudflare .cf-mails .pair b{font-size:1rem;flex-wrap:wrap}
-@media(max-width:700px){#cloudflare section p,#cloudflare .cf-rule p{font-size:1.125rem}#cloudflare .cf-branches{grid-template-columns:1fr}#cloudflare .scope{grid-template-columns:1fr}}
+@media(max-width:700px){.story section p,.story .detail p,.story .snap-step p,#about p:not(.hook){font-size:1.125rem}#cloudflare .cf-branches{grid-template-columns:1fr}#cloudflare .scope{grid-template-columns:1fr}}
 @media(max-width:490px){#cloudflare .cf-head{grid-template-columns:minmax(0,1fr)}#cloudflare .cf-head>div{padding:14px}#cloudflare #ct-switch{justify-self:start;margin:0 14px 14px}#cloudflare .cf-entry input{width:100%;margin:0}#cloudflare .cf-entry button{width:100%}#cloudflare .cf-mails .pair b small{margin-right:8px}}
 #cloudflare #ct-switch{gap:0}#cloudflare #ct-switch span{margin:0 6px}
 #cloudflare .cf-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
 #cloudflare .cf-entry input{margin:0}
 @media(max-width:40rem){#cloudflare .cf-entry{grid-template-columns:minmax(0,1fr)}}
-body.cf-page nav{max-width:96vw}
-body.cf-page nav a:not(.signature){font-size:min(.94rem,5.7vw);padding-inline:min(1rem,3vw)}
-body.cf-page nav .signature{flex-shrink:0}
+body nav{max-width:96vw}
+body nav a:not(.signature){font-size:min(.94rem,5.7vw);padding-inline:min(1rem,3vw)}
+body nav .signature{flex-shrink:0}
 #cloudflare .cf-mails img:focus{outline:3px solid #234f72;outline-offset:3px}
 #cloudflare .cf-launch{font-size:1rem;line-height:1.45;text-decoration:none;margin-top:18px}
 #cloudflare .cf-launch:focus{outline:3px solid #234f72;outline-offset:4px}
+
+/* Shared text scale, keyboard navigation and narrow layouts */
+body{padding-top:var(--bar,85px)}
+#landing,dialog{overflow-wrap:anywhere}
+.story .org,.story .scope dt,.story .scope dd,.story figcaption,.story small,.story .scores span,
+.story .products b,.story .datum,.story .awards span,.story .walk-controls button,
+#landing .role,#landing .date,#landing .topics a,#landing .award-line,#landing .result,
+#landing .skills,.filters button,.lock,footer{font-size:1rem}
+.story .lead{font-size:clamp(1.125rem,2vw,1.35rem);line-height:1.6}
+.story .end a,.story .related,.story summary{font-size:1.0625rem}
+.lock{width:auto;min-width:min(134px,100%);height:auto;min-height:35px;white-space:normal}
+.metric strong{white-space:normal}
+body nav{width:max-content;max-width:calc(100% - 8px);white-space:normal;flex-wrap:wrap;justify-content:center;border-radius:32px}
+body nav a:not(.signature){font-size:1rem;line-height:1.4;min-height:44px;overflow-wrap:anywhere;text-align:center;max-width:100%}
+.filters button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}
+.walk-controls button,dialog input{border-color:#60747b}
+.walk-controls button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+#landing .topics a,.story .end a{min-height:44px;display:inline-flex;align-items:center}
+:focus-visible,#cloudflare :focus-visible{outline:3px solid #234f72;outline-offset:3px}
+nav a:focus-visible,.walk-controls button:focus-visible,.filters button:focus-visible{box-shadow:0 0 0 2px white;outline-offset:2px}
+#viewer .tools{flex-wrap:wrap}
+#viewer .canvas:focus-visible{outline-offset:-4px}
+#viewer .close,dialog .close{flex:none}
+#viewer .canvas{max-height:calc(94vh - var(--tools,60px))}
+#viewer:not(.zoom) img{max-height:calc(94vh - var(--tools,60px))}
+dialog{max-width:94vw;padding:min(5vw,32px)}
+.skip{position:fixed;top:6px;left:6px;z-index:20;background:white;color:#22232b;padding:10px;transform:translateY(-150%)}
+.skip:focus{transform:none}
+@media(hover:none){.reveal{opacity:1;grid-template-rows:1fr}}
+@media(max-width:700px){
+.identity figcaption{font-size:1rem}
+#landing .skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin:4px 0 12px}
+.skills span+span:before{display:none}
+#landing .skills span{border-left:3px solid #e8bf82;padding-left:9px}
+}
+@media(max-width:540px){
+#snap .scores{grid-template-columns:1fr;gap:16px}
+#snap .scores strong{line-height:1.2}
+#snap .scores span{display:block}
+.story .products{grid-template-columns:1fr}
+}
+@media(max-width:360px){
+body nav a:not(.signature){padding-inline:6px}
+#work .title{margin-right:0}
+}
+@media(prefers-reduced-motion:reduce){.signature:hover svg,.signature:focus-visible svg{transform:none}}
 </style>
 </head>
 <body id="top">
+<a class="skip" href="#path">Skip to content</a>
 <nav aria-label="Portfolio"><a class="signature" title="Home" href="#top" aria-label="Jenny Yang — home"><svg xmlns="http://www.w3.org/2000/svg" class="jenny-avatar" viewBox="38 36 346 346" fill="none" aria-hidden="true">
               
               <g stroke="#202127" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
@@ -626,7 +673,7 @@ body.cf-page nav .signature{flex-shrink:0}
 <div class="end"><a href="#cloudflare">Next · Cloudflare</a></div>
 </main>
 
-<dialog id="viewer" aria-label="Project image"><div class="tools"><button id="magnify" type="button">Zoom in</button><button class="close" type="button" aria-label="Close image" autofocus>×</button></div><div class="canvas" tabindex="0"><img alt=""></div></dialog>
+<dialog id="viewer" aria-label="Project image"><div class="tools"><button id="magnify" type="button">Zoom in</button><button class="close" type="button" aria-label="Close image" autofocus>×</button></div><div class="canvas" role="region" aria-label="Scrollable image" tabindex="0"><img alt=""></div></dialog>
 <dialog id="contact" aria-labelledby="contact-title">
 <form method="dialog"><button class="close" aria-label="Close">×</button></form>
 <h2 id="contact-title">Get in touch</h2>
@@ -674,9 +721,10 @@ function route(){
   const parentKey=/^(nuwa|cloudflare)-/.test(key)?key.split('-')[0]:key;
   const page=pages.find(p=>p.id===parentKey);
   const chapter=page && parentKey!==key ? document.getElementById(key):null;
-  document.body.classList.toggle("reading",Boolean(page));document.body.classList.toggle("cf-page",page?.id==="cloudflare");
+  document.body.classList.toggle("reading",Boolean(page));
   home.hidden=Boolean(page);
   pages.forEach(p=>p.hidden=p!==page);
+  document.querySelector('.skip').href=page?'#'+page.id:'#path';
   if(page){
     chooseTrack(page.dataset.trackName);
     document.title=page.querySelector('h1').textContent+' | Jenny Yang';
@@ -691,6 +739,7 @@ function route(){
     document.title='Jenny Yang | Portfolio';
     if(key==='work'||key==='school')chooseTrack(key);
     const target=document.getElementById(['about','top'].includes(key)?key:key?'path':'top');
+    if(key==='path'||key==='about'){target.tabIndex=-1;target.focus({preventScroll:true})}
     target.scrollIntoView({behavior:'instant'});
     if(key==='school'||key==='work')tracks.find(b=>b.dataset.track===key).focus({preventScroll:true});
   }
@@ -700,6 +749,17 @@ window.addEventListener('scroll',highlight,{passive:true});
 window.addEventListener('hashchange',route);
 route();
 const $=id=>document.getElementById(id);
+document.querySelector('.skip').onclick=e=>{
+ e.preventDefault();
+ const target=document.querySelector('main:not([hidden])'+(home.hidden?'.story':'#path'));
+ target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
+};
+document.addEventListener('focusin',e=>{
+ const el=e.target;
+ if(el.tabIndex<0||el.closest('nav,dialog,.skip'))return;
+ if(el.getBoundingClientRect().top<floatingNav.getBoundingClientRect().bottom+10)
+   el.scrollIntoView({block:'center',behavior:'instant'});
+});
 const contact=$('contact'),address=$('address');
 document.querySelectorAll('.hello').forEach(b=>b.addEventListener('click',()=>{
   $('feedback').textContent='';
@@ -723,6 +783,9 @@ $('copy').addEventListener('click',async()=>{
 });
 
 const viewer=$('viewer'),large=viewer.querySelector('img'),pane=viewer.querySelector('.canvas');
+if(window.ResizeObserver)new ResizeObserver(([entry])=>{
+ if(entry.target.offsetHeight)viewer.style.setProperty('--tools',entry.target.offsetHeight+'px');
+}).observe(viewer.querySelector('.tools'));
 function setZoom(on){
  viewer.classList.toggle('zoom',on);
  $('magnify').textContent=on?'Fit image':'Zoom in';
