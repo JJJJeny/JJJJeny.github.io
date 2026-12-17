@@ -286,8 +286,8 @@ body.reading::before{content:"";position:fixed;inset:0 0 auto;height:var(--bar,8
 .cf-panel li button{flex:none;width:44px;height:44px;font-size:21px}
 .cf-panel li button:hover{color:#bb3910;background:#fff2eb}
 #ct-status:not(:empty){margin-top:12px;color:#4c515d}
-.story section .cf-launch{display:inline-flex;align-items:center;gap:12px;padding:12px 18px;color:white;background:#24252b;border-radius:10px;text-decoration:none}
-.story section .cf-launch:hover{background:#453120}
+.story .cf-launch{display:inline-flex;align-items:center;gap:12px;padding:12px 18px;color:white;background:#24252b;border-radius:10px;text-decoration:none}
+.story .cf-launch:hover{background:#453120}
 .cf-launch span{color:#ffb776;font-size:1.25rem}
 
 @media(max-width:560px){.cf-branches{grid-template-columns:1fr}.cf-head{align-items:flex-start}.cf-entry{flex-wrap:wrap}.cf-entry input{flex-basis:130px}.cf-entry button{flex-grow:1}.story .unified{padding:10px}}
@@ -316,7 +316,7 @@ body.reading main.story{margin-top:0;padding-top:calc(var(--bar,86px) + clamp(26
 #ct-people li{padding:2px 6px 2px 12px}
 #ct-status:not(:empty){padding:12px 20px;border-top:1px solid #e3e6ea;margin:0}
 .demo-note{font-size:.85rem;margin-top:12px;color:#5b5955}
-.story section .cf-launch{margin-top:22px}
+.story .cf-launch{margin-top:22px}
 @media(max-width:650px){#cloudflare .cf-mails .pair{grid-template-columns:1fr}.cf-mails .pair b{margin-bottom:9px}.ct-compare .cf-head{background:white}.cf-head>div{padding:14px 0 14px 13px}.cf-head strong{font-size:15px}#ct-list{padding:14px 12px 0}.cf-entry input{font-size:16px}.cf-panel li{font-size:13px}}
 
 #nuwa .guide .detail:first-of-type{grid-template-columns:1fr;gap:16px}
@@ -390,6 +390,41 @@ body.reading::before{top:0;left:0;right:0}
 .awards span{font-size:.93rem;font-weight:700}
 .awards strong{display:block;font-size:clamp(1.42rem,3vw,2.35rem);line-height:1.18;letter-spacing:-.035em;color:var(--ink);margin-top:4px;text-wrap:balance}
 @media(max-width:520px){.awards svg{width:29px;height:29px;margin-right:12px}.award-line{font-size:.85rem}.awards span{font-size:.84rem}}
+
+#cloudflare section{max-width:70ch}
+#cloudflare section p,#cloudflare .cf-rule p{font-size:1.1875rem;line-height:1.65}
+#cloudflare p+p{margin-top:1em}
+#cloudflare .scope dt,#cloudflare .scope dd,#cloudflare .cf-panel,#cloudflare .cf-panel li,#cloudflare #ct-switch,#cloudflare .demo-note,#cloudflare figcaption,#cloudflare .cf-mails small,#cloudflare .org{font-size:1rem}
+#cloudflare h2{font-size:clamp(1.55rem,3vw,2rem);line-height:1.22}
+#cloudflare .cf-rule{font-size:1.125rem}
+#cloudflare .cf-rule>strong,#cloudflare .cf-check{text-align:center;display:block}
+#cloudflare .cf-check{margin:12px auto;padding:12px;background:#f0f3f6;border-radius:9px}
+#cloudflare .cf-branches div{font-size:1.0625rem}
+#cloudflare summary{min-height:44px;cursor:pointer}
+#cloudflare .cf-head strong{font-size:1.125rem}
+#cloudflare .cf-entry input{border-color:#657081}
+#cloudflare input::placeholder{color:#535f70;opacity:1}
+#cloudflare #ct-switch{min-height:44px}
+#cloudflare :focus-visible{outline:3px solid #234f72;outline-offset:2px}
+#cloudflare .cf-panel button:focus-visible{outline-offset:-3px;box-shadow:inset 0 0 0 3px white}
+#cloudflare #ct-switch:focus-visible,#cloudflare .cf-entry button:focus-visible{outline:3px solid #22232b;outline-offset:2px}
+#cloudflare .cf-entry{flex-wrap:wrap;row-gap:10px}
+#cloudflare .cf-entry input{flex:1 1 170px}
+#cloudflare .cf-launch{max-width:100%;overflow-wrap:anywhere}
+#cloudflare .cf-head{grid-template-columns:minmax(0,1fr) minmax(92px,23%)}
+#cloudflare .cf-mails .pair b{font-size:1rem;flex-wrap:wrap}
+@media(max-width:700px){#cloudflare section p,#cloudflare .cf-rule p{font-size:1.125rem}#cloudflare .cf-branches{grid-template-columns:1fr}#cloudflare .scope{grid-template-columns:1fr}}
+@media(max-width:490px){#cloudflare .cf-head{grid-template-columns:minmax(0,1fr)}#cloudflare .cf-head>div{padding:14px}#cloudflare #ct-switch{justify-self:start;margin:0 14px 14px}#cloudflare .cf-entry input{width:100%;margin:0}#cloudflare .cf-entry button{width:100%}#cloudflare .cf-mails .pair b small{margin-right:8px}}
+#cloudflare #ct-switch{gap:0}#cloudflare #ct-switch span{margin:0 6px}
+#cloudflare .cf-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+#cloudflare .cf-entry input{margin:0}
+@media(max-width:40rem){#cloudflare .cf-entry{grid-template-columns:minmax(0,1fr)}}
+body.cf-page nav{max-width:96vw}
+body.cf-page nav a:not(.signature){font-size:min(.94rem,5.7vw);padding-inline:min(1rem,3vw)}
+body.cf-page nav .signature{flex-shrink:0}
+#cloudflare .cf-mails img:focus{outline:3px solid #234f72;outline-offset:3px}
+#cloudflare .cf-launch{font-size:1rem;line-height:1.45;text-decoration:none;margin-top:18px}
+#cloudflare .cf-launch:focus{outline:3px solid #234f72;outline-offset:4px}
 </style>
 </head>
 <body id="top">
@@ -439,7 +474,7 @@ body.reading::before{top:0;left:0;right:0}
 <article style="--tint:#ffdeb9">
 <div class="date">2026</div>
 <div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24h17a5 5 0 0 0 0-10 9 9 0 0 0-18-1 5.5 5.5 0 0 0 1 11Z"/><path d="m12 16 3 3 6-7"/></svg></div>
-<div class="card workcard"><a class="headline" href="#cloudflare"><span class="title">Reducing certificate alert fatigue</span><span class="role"><b><span class="lock"><span class="cloud"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></svg></span><span>Cloudflare</span></span></b><i> · </i>Product Manager Intern</span></a><div class="topics"><a href="#cloudflare-discovery">Customer discovery</a><a href="#cloudflare-scope">SQL & prioritization</a><a href="#cloudflare-launch">Launch</a></div><span class="reveal"><span class="result">I prioritized automatic filtering. In six days, it removed <b>199K routine events</b>, 60% of the total.</span></span></div></article>
+<div class="card workcard"><a class="headline" href="#cloudflare"><span class="title">Reducing certificate alert fatigue</span><span class="role"><b><span class="lock"><span class="cloud"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></svg></span><span>Cloudflare</span></span></b><i> · </i>Product Manager Intern</span></a><div class="topics"><a href="#cloudflare-discovery">Customer discovery</a><a href="#cloudflare-scope">SQL & recipient settings</a><a href="#cloudflare-launch">Launch</a></div><span class="reveal"><span class="result">I prioritized automatic filtering. In six days, it removed <b>199K routine events</b>, 60% of the total.</span></span></div></article>
 <article class="last" style="--tint:#bceefa">
 <div class="date">2023–2025</div>
 <div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="24" height="19" rx="7"/><path d="M16 8V4M10 15v2m12-2v2m-9 4q3 3 6 0"/><circle cx="16" cy="3" r="1"/></svg></div>
@@ -477,29 +512,52 @@ body.reading::before{top:0;left:0;right:0}
 </div></footer></div>
 <main hidden tabindex="-1" class="story" data-track-name="work" id="cloudflare" style="--tint:#ffdeb9">
 
-<div class="org"><span class="lock"><span class="cloud"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></svg></span><span>Cloudflare</span></span> Product Manager Intern · 2026</div><h1>Which alerts deserve a customer’s attention?</h1><p class="lead">Certificate Transparency Monitoring had spent seven years in public beta. My job was to help bring it to general availability across more than 650,000 customer domains.</p>
-<dl class="scope"><div><dt>My scope</dt><dd>Customer discovery, PRD, roadmap and launch coordination</dd></div><div><dt>Reach</dt><dd>650K+ customer domains across plan tiers</dd></div><div><dt>Partners</dt><dd>Engineering, design, customer success, legal, documentation and go-to-market</dd></div></dl>
-<div class="metric"><strong>199,394</strong><span>routine certificate events filtered in six days</span></div>
-<section id="cloudflare-discovery" tabindex="-1"><h2>Why I started with the inbox</h2><p>I reviewed 14 community threads and 20 support tickets alongside Salesforce records and feedback from customer success. Customers were tuning out alerts. A clearer email would still interrupt someone for every routine renewal.</p></section>
-<section><h2>Which alerts could we safely skip?</h2>
-<p>A routine renewal and an unexpected certificate can come from the same certificate authority. Filtering by issuer could hide the very event a customer signed up to catch. I prioritized a narrower rule. Only skip the email when Cloudflare can match the certificate to an order it manages.</p></section>
-<figure class="cf-rule"><strong>Can we match the certificate to a Cloudflare order?</strong>
-<div class="cf-branches"><div><b>Match → Skip the email</b>Cloudflare knows why the certificate appeared. The event stays on record.</div><div><b>No match → Send the alert</b>The customer can check whether someone on their team requested it.</div></div>
-<details><summary>Why the timing of the match matters</summary><p>A public log can show a preliminary certificate before the final one exists. Waiting for the final certificate would let routine alerts slip through.</p><p>Our engineering team used a fingerprint of the public key (SHA-256 of the SPKI). Cloudflare creates a fresh key for each order and records the fingerprint before issuance. The alerting service can calculate the same fingerprint from either version of the certificate and check for a match.</p></details></figure>
-<section><h2>What should I do with this email?</h2><p>The original alert opened with certificate details. Readers had to work through two explanations to reach a list of links. We put “Review edge certificates” near the top and explained when it’s safe to take no action and when to investigate.</p></section>
+<div class="org"><span class="lock"><span class="cloud"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></svg></span><span>Cloudflare</span></span> Product Manager Intern · 2026</div><h1>Which certificate alerts need your attention?</h1>
+<p class="lead">Imagine getting an email every time Cloudflare renews a certificate for your website. Then one day, a certificate appears that nobody on your team requested. Would you notice?</p>
+<a class="cf-launch" href="https://blog.cloudflare.com/certificate-transparency-monitoring-ga/" target="_blank" rel="noopener noreferrer">Read the launch post on Cloudflare’s blog <span aria-hidden="true">↗</span></a>
+<dl class="scope"><div><dt>My role</dt><dd>Customer research, product requirements and launch coordination</dd></div><div><dt>Reach</dt><dd>More than 650,000 customer domains</dd></div><div><dt>Launch</dt><dd>August 2026, after seven years in public beta</dd></div></dl>
+<section><h2>Background</h2>
+<p>A website uses a digital certificate to prove its identity to your browser. Public records called Certificate Transparency logs let you see which certificates have been issued for your domain.</p>
+<p>Cloudflare’s monitoring service watched those records and emailed subscribers about new certificates. That included routine renewals Cloudflare handled for them. My job was to help bring the service out of beta and make the alerts more useful.</p></section>
+<section id="cloudflare-discovery" tabindex="-1"><h2>I started by reducing the number of alerts</h2>
+<p>Customers told Cloudflare they were ignoring alerts because so many were about routine renewals. I saw that pattern across 14 community threads and 20 support tickets. I also checked Salesforce records and feedback from the customer success team.</p>
+<p>Changing the wording alone wouldn’t reduce the number of emails. I decided to filter out routine renewals first, then redesign the alerts customers still needed.</p></section>
+<section><h2>How I decided which alerts to filter</h2>
+<p>The same certificate authority can issue both a routine renewal and a certificate the customer didn’t request. Blocking every alert from a familiar issuer could hide something important. I wanted the filter to skip an alert only when Cloudflare could match the certificate to an order it managed.</p></section>
+<figure class="cf-rule"><strong>New certificate in a public log</strong>
+<div class="cf-check">Does it match a Cloudflare order?</div>
+<div class="cf-branches"><div><b>Yes → Skip the email</b>Cloudflare keeps the record. The customer has nothing to review.</div><div><b>No → Send the alert</b>The customer can check whether someone on their team requested it.</div></div>
+<details><summary>How engineering matched an order before issuance</summary><p>A preliminary version of a certificate can appear in the log before the final certificate is ready. Waiting for the final version would let some routine alerts through.</p><p>Cloudflare generates a new key for each order. Engineering recorded a fingerprint of its public key (a SHA-256 hash of the SPKI) before issuance. The monitoring service can check either version against that fingerprint.</p></details></figure>
+<section><h2>I put the next action at the top of the email</h2>
+<p>The old email listed technical details first. To find out what to do, customers had to read past two explanations and choose among three links.</p>
+<p>I moved “Review edge certificates” above the details so customers could investigate an unfamiliar certificate right away. For customers who recognized the certificate, I made the guidance explicit. If their team had requested it, they could ignore the alert.</p></section>
 <figure class="cf-mails"><div class="pair"><div><b><small>Before</small> Certificate details first</b><img loading="lazy" width="1336" height="1694" alt="Full original email with certificate details, two FAQs and links at the bottom." src="../assets/portfolio/email-before-ea303924.png"></div><div><b><small>After</small> Review button first</b><img loading="lazy" width="1001" height="1160" alt="Revised example.com alert with Review edge certificates button and separate instructions for recognized and unexpected certificates." src="../assets/portfolio/email-after-ece207d8.png"></div></div></figure>
-<section id="cloudflare-scope" tabindex="-1"><h2>The limit I left alone</h2><p>We considered raising the ten-email subscription limit. I queried usage in SQL and found only one customer had reached it. I put broader access and consistent settings across plan tiers ahead of lifting the cap.</p></section>
-<section><h2>One way to set up alerts across every plan</h2><p>Free and Pro customers had a switch. Business and Enterprise customers had a recipient list. I brought both controls into one panel so any team could turn on monitoring and choose who gets notified.</p></section><figure class="ct-compare">
+<section id="cloudflare-scope" tabindex="-1"><h2>Who actually needed to get the email?</h2>
+<p>I used SQL to find out how many people used monitoring, which plans they were on and who received the alerts. Most users were on the Free plan. Many of those accounts had multiple admins.</p>
+<p>That mattered because of how the switch worked. On Free and Pro, turning on monitoring sent alerts to every admin on the account. Even if one person handled certificates, everyone got the email.</p>
+<p>Business and Enterprise customers could choose recipients. When I brought the findings to the team, I made the case for extending that choice to every plan. It fit Cloudflare’s goal of making more features available for free and would give our largest group of users control over who got notified.</p></section>
+<section><h2>One set of controls for every plan</h2>
+<p>I proposed keeping the Free and Pro switch so anyone opening the dashboard could see whether monitoring was on. I paired it with the recipient list from Business and Enterprise so teams could send alerts only to the addresses they selected.</p>
+<p>One finding surprised me. Only one account had filled all 10 slots on the old recipient list. The team saw no reason to keep a fixed limit, so we removed it.</p></section>
+<figure class="ct-compare">
 <div id="all-plans"><div class="cf-panel">
-<div class="cf-head"><div><strong>Certificate Transparency Monitoring</strong><div>Receive an email when a certificate authority issues a certificate for your domain.</div></div><button type="button" id="ct-switch" role="switch" aria-label="Certificate Transparency Monitoring" aria-checked="true" aria-controls="ct-list"><span>On</span></button></div>
+<div class="cf-head"><div><strong>Certificate Transparency Monitoring</strong><div>Get an email when Cloudflare can’t match a new certificate for your domain to an order it manages.</div></div><button type="button" id="ct-switch" role="switch" aria-label="Certificate Transparency Monitoring" aria-checked="true" aria-controls="ct-list"><span>On</span></button></div>
 <div id="ct-list"><form id="ct-form" autocomplete="off"><label for="ct-address">Notification email</label><div class="cf-entry"><input type="email" id="ct-address" required maxlength="254" placeholder="name@example.com"><button type="submit">Add email</button></div></form>
 <div class="cf-label">Recipients <span id="ct-count"></span></div><ul id="ct-people" aria-label="Recipients"></ul></div>
 <div role="status" id="ct-status"></div></div>
 <p class="demo-note">Interactive mockup · No emails are sent.</p></div></figure>
-<section id="cloudflare-launch" tabindex="-1"><h2>What made the launch</h2><p>I wrote the requirements and used a Figma prototype to align with engineering on filtering, alert copy and the dashboard. I coordinated launch work with design, legal, documentation and customer-facing teams. Advanced controls and deeper notification integration went into the second phase.</p></section>
-<figure class="meter"><b>Early filtering · July 31 – August 5 · 332,694 events</b><div aria-hidden="true"></div><figcaption>199,394 filtered · 133,300 remaining</figcaption></figure><section><h2>What changed for customers</h2><p>In six days of early filtering, nearly 60% of certificate events matched Cloudflare orders. That measures the alerts customers were spared. We’d need separate data to know whether people responded faster to the remaining emails.</p>
-
-<a class="cf-launch" href="https://blog.cloudflare.com/certificate-transparency-monitoring-ga/" target="_blank" rel="noopener noreferrer">Read our Cloudflare launch post <span aria-hidden="true">↗</span></a></section>
+<section id="cloudflare-launch" tabindex="-1"><h2>What I prioritized for launch</h2>
+<p>Adding another delivery channel would have sent the same routine alerts to one more place. I wanted to fix what landed in customers’ inboxes first.</p>
+<p>I wrote the requirements and used a Figma prototype to walk engineering and design through the experience, from choosing recipients to reviewing a certificate.</p>
+<p>For the August 13 launch, I coordinated the announcement, developer documentation and changelog update so customers could see what had changed and whether they needed to do anything.</p></section>
+<section><h2>Customer impact</h2>
+<p>Existing subscribers didn’t have to change a single setting. When Cloudflare renewed a certificate for them, the routine email stopped. If a certificate didn’t match a Cloudflare order, the alert still came through.</p>
+<p>For those alerts, customers could see the affected hostname in the subject line and go straight to the certificate in the dashboard.</p></section>
+<figure class="meter"><b>60% of certificate events filtered</b><div aria-hidden="true"></div><figcaption>July 31 – August 5 · 332,694 events processed<br>199,394 matched Cloudflare orders · 133,300 remained</figcaption></figure>
+<section aria-label="Measuring impact"><p>That six-day sample tells me how much routine activity the filter caught. The question I’d measure next is how long it takes a customer to review an unexpected certificate.</p>
+</section>
+<section><h2>Beyond the inbox</h2>
+<p>For a team on call, an urgent email can sit unread. At launch, the next step on the roadmap was to integrate with Cloudflare Notifications. That would let teams send alerts to PagerDuty, a webhook or additional email addresses alongside their other Cloudflare alerts.</p></section>
 <div class="end"><a href="#nuwa">Next · NUWA Robotics</a></div>
 </main>
 <main hidden tabindex="-1" class="story" data-track-name="work" id="nuwa" style="--tint:#bceefa">
@@ -616,7 +674,7 @@ function route(){
   const parentKey=/^(nuwa|cloudflare)-/.test(key)?key.split('-')[0]:key;
   const page=pages.find(p=>p.id===parentKey);
   const chapter=page && parentKey!==key ? document.getElementById(key):null;
-  document.body.classList.toggle("reading",Boolean(page));
+  document.body.classList.toggle("reading",Boolean(page));document.body.classList.toggle("cf-page",page?.id==="cloudflare");
   home.hidden=Boolean(page);
   pages.forEach(p=>p.hidden=p!==page);
   if(page){
@@ -691,7 +749,7 @@ const ctSwitch=$('ct-switch'),ctInput=$('ct-address'),people=$('ct-people'),stat
 const recipients=['security@example.com','ops@example.com'];
 function renderPeople(){
  people.textContent="";
- $('ct-count').textContent='('+recipients.length+' / 10)';
+ $('ct-count').textContent='('+recipients.length+')';
  recipients.forEach((email,index)=>{
   const row=document.createElement('li'),remove=document.createElement('button');
   row.textContent=email;
@@ -710,7 +768,6 @@ ctSwitch.onclick=()=>{
 $('ct-form').onsubmit=e=>{
  e.preventDefault();
  const email=ctInput.value.trim();
- if(recipients.length>=10){statusLine.textContent='Remove a recipient before adding another.';return}
  if(recipients.some(item=>item.toLowerCase()===email.toLowerCase())){statusLine.textContent='This address is already listed.';return}
  recipients.push(email);renderPeople();ctInput.value='';ctInput.focus();statusLine.textContent='Added to the sample list.';
 };
