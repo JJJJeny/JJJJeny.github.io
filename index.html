@@ -304,14 +304,6 @@ body.reading main.story{margin-top:0;padding-top:calc(var(--bar,86px) + clamp(26
 .cf-mails .pair>div+div small{background:#ffdfbf;color:#72360c}
 .story .cf-mails img{border-radius:8px;box-shadow:0 5px 16px #4534100a;flex:1 0 auto;object-fit:contain;object-position:top}
 .story .ct-compare{padding:clamp(12px,3vw,24px);background:#f1efe9;border:1px solid #e6e2d9;border-radius:18px}
-.ct-bar,.ct-bar div{display:flex;align-items:center}
-.ct-bar{justify-content:space-between;margin-bottom:18px;gap:10px;flex-wrap:wrap}
-.ct-bar div{padding:4px;background:#e4e0d7;border-radius:13px}
-.ct-bar button{font-size:.93rem;font-weight:700;min-height:40px;padding:6px 18px;border-radius:10px;color:#514f49}
-.ct-bar button[aria-pressed=true]{background:white;color:#25262b;box-shadow:0 1px 5px #28282922}
-.ct-bar strong{font-size:.94rem}
-#old-plans b{display:block;margin:16px 0 7px;font-size:.93rem}
-.story #old-plans img{border-radius:7px}
 .ct-compare .cf-panel{padding:0;border:1px solid #d7dbe1;overflow:hidden}
 .ct-compare .cf-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(86px,23%);gap:0;background:linear-gradient(to right,#fff 77%,#f5f6f8 77%)}
 .cf-head>div{padding:20px;color:#495260}
@@ -325,7 +317,7 @@ body.reading main.story{margin-top:0;padding-top:calc(var(--bar,86px) + clamp(26
 #ct-status:not(:empty){padding:12px 20px;border-top:1px solid #e3e6ea;margin:0}
 .demo-note{font-size:.85rem;margin-top:12px;color:#5b5955}
 .story section .cf-launch{margin-top:22px}
-@media(max-width:650px){#cloudflare .cf-mails .pair{grid-template-columns:1fr}.cf-mails .pair b{margin-bottom:9px}.ct-bar button{padding:6px 12px}.ct-compare .cf-head{background:white}.cf-head>div{padding:14px 0 14px 13px}.cf-head strong{font-size:15px}#ct-list{padding:14px 12px 0}.cf-entry input{font-size:16px}.cf-panel li{font-size:13px}}
+@media(max-width:650px){#cloudflare .cf-mails .pair{grid-template-columns:1fr}.cf-mails .pair b{margin-bottom:9px}.ct-compare .cf-head{background:white}.cf-head>div{padding:14px 0 14px 13px}.cf-head strong{font-size:15px}#ct-list{padding:14px 12px 0}.cf-entry input{font-size:16px}.cf-panel li{font-size:13px}}
 
 #nuwa .guide .detail:first-of-type{grid-template-columns:1fr;gap:16px}
 #nuwa .guide .detail:first-of-type .ro-example{order:2}
@@ -387,7 +379,6 @@ body.reading::before{top:0;left:0;right:0}
 @supports not (aspect-ratio:1){
 .mark{margin-right:10px}
 .story .org .lock{margin-right:12px}
-.ct-bar>strong{margin-left:8px}
 .cf-entry input{margin-right:8px}
 }
 
@@ -499,8 +490,6 @@ body.reading::before{top:0;left:0;right:0}
 <figure class="cf-mails"><div class="pair"><div><b><small>Before</small> Certificate details first</b><img loading="lazy" width="1336" height="1694" alt="Full original email with certificate details, two FAQs and links at the bottom." src="assets/portfolio/email-before-ea303924.png"></div><div><b><small>After</small> Review button first</b><img loading="lazy" width="1001" height="1160" alt="Revised example.com alert with Review edge certificates button and separate instructions for recognized and unexpected certificates." src="assets/portfolio/email-after-ece207d8.png"></div></div></figure>
 <section id="cloudflare-scope" tabindex="-1"><h2>The limit I left alone</h2><p>We considered raising the ten-email subscription limit. I queried usage in SQL and found only one customer had reached it. I put broader access and consistent settings across plan tiers ahead of lifting the cap.</p></section>
 <section><h2>One way to set up alerts across every plan</h2><p>Free and Pro customers had a switch. Business and Enterprise customers had a recipient list. I brought both controls into one panel so any team could turn on monitoring and choose who gets notified.</p></section><figure class="ct-compare">
-<div class="ct-bar"><div role="group" aria-label="Compare monitoring settings"><button type="button" aria-pressed="false" aria-controls="old-plans">Before</button><button type="button" aria-pressed="true" aria-controls="all-plans">After</button></div><strong id="plan-label">All plans</strong></div>
-<div id="old-plans" hidden><b>Free &amp; Pro</b><img width="1662" height="276" loading="lazy" alt="Original monitoring toggle" src="assets/portfolio/toggle-85ecd203.jpg"><b>Business &amp; Enterprise</b><img width="1641" height="356" loading="lazy" alt="Original email entry field and Add Email button" src="assets/portfolio/recipients-f19a5844.png"></div>
 <div id="all-plans"><div class="cf-panel">
 <div class="cf-head"><div><strong>Certificate Transparency Monitoring</strong><div>Receive an email when a certificate authority issues a certificate for your domain.</div></div><button type="button" id="ct-switch" role="switch" aria-label="Certificate Transparency Monitoring" aria-checked="true" aria-controls="ct-list"><span>On</span></button></div>
 <div id="ct-list"><form id="ct-form" autocomplete="off"><label for="ct-address">Notification email</label><div class="cf-entry"><input type="email" id="ct-address" required maxlength="254" placeholder="name@example.com"><button type="submit">Add email</button></div></form>
@@ -698,15 +687,6 @@ document.querySelectorAll('.story figure img').forEach(img=>{
  img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}};
 });
 
-const comparisonButtons=document.querySelectorAll('.ct-bar button');
-comparisonButtons.forEach(button=>button.addEventListener('click',()=>{
- comparisonButtons.forEach(option=>{
-  const selected=option===button;
-  option.setAttribute('aria-pressed',String(selected));
-  $(option.getAttribute('aria-controls')).hidden=!selected;
- });
- $('plan-label').textContent=$('old-plans').hidden?'All plans':'By plan';
-}));
 const ctSwitch=$('ct-switch'),ctInput=$('ct-address'),people=$('ct-people'),statusLine=$('ct-status');
 const recipients=['security@example.com','ops@example.com'];
 function renderPeople(){
