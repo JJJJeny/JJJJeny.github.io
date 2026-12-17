@@ -1,84 +1,409 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Jenny Yang is a technical product manager with experience in cloud security, agentic AI evaluation, B2B robotics, and human-centered product development."
-    />
-    <meta name="author" content="Jenny (Yung-Ching) Yang" />
-    <link rel="canonical" href="https://jjjjeny.github.io/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Jenny Yang | Technical Product Manager" />
-    <meta property="og:description" content="Product case studies across cloud security, agentic AI evaluation, and human-centered systems." />
-    <meta property="og:url" content="https://jjjjeny.github.io/" />
-    <meta property="og:image" content="https://jjjjeny.github.io/assets/jenny-headshot.jpg" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <title>Jenny Yang | Technical Product Manager</title>
-    <link rel="icon" type="image/webp" href="assets/yc-icon.webp" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css?v=20261214-brief" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Jenny Yang",
-        "alternateName": "Yung-Ching Yang",
-        "url": "https://jjjjeny.github.io/",
-        "image": "https://jjjjeny.github.io/assets/jenny-headshot.jpg",
-        "jobTitle": "Technical Product Manager",
-        "alumniOf": [
-          {"@type": "CollegeOrUniversity", "name": "The University of Texas at Austin"},
-          {"@type": "CollegeOrUniversity", "name": "National Taiwan University"}
-        ],
-        "sameAs": [
-          "https://www.linkedin.com/in/jenny-y/",
-          "https://github.com/JJJJeny"
-        ],
-        "knowsAbout": [
-          "Product Management",
-          "Cloud Security",
-          "Agentic AI",
-          "AI Evaluation",
-          "Generative Engine Optimization",
-          "Human-Computer Interaction",
-          "B2B SaaS"
-        ]
-      }
-    </script>
-  </head>
-  <body>
-    <a class="skip-link" href="#work">Skip to selected work</a>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJqZW5ueS1hdmF0YXIiIHZpZXdCb3g9IjM4IDM2IDM0NiAzNDYiIGZpbGw9Im5vbmUiIGFyaWEtaGlkZGVuPSJ0cnVlIj4KICAgICAgICAgICAgICAKICAgICAgICAgICAgICA8ZyBzdHJva2U9IiMyMDIxMjciIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgICAgICAgICAgICAgPHBhdGggZD0iTTExMyAzMDVDMTA4IDI2NyAxMDMgMjEzIDExMSAxNTNDMTE3IDkzIDE1MSA2OCAyMTAgNjlDMjcyIDY4IDMwNyAxMTIgMzA3IDE3N0wzMTYgMzIwWiIgZmlsbD0iIzI1MjYyRCIvPgogICAgICAgICAgICAgICAgPHBhdGggZD0iTTgwIDM2NUM4OCAzMDcgMTIzIDI4OCAxNzggMjgwSDI0MEMyOTUgMjg2IDMzMSAzMTQgMzQwIDM2NSIgZmlsbD0iI0Y4RjdGMiIvPgogICAgICAgICAgICAgICAgPHBhdGggZD0iTTE3OSAyNDdWMjg0TDIwNyAzMDZMMjM5IDI4M1YyNDYiIGZpbGw9IiNFOEI5OUEiLz4KICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0xNTMgMTY5QzEzNSAxNTggMTMyIDE3NyAxNDAgMTkyTDE1NSAyMDRNMjcwIDE2OUMyODYgMTU4IDI5MCAxNzggMjgxIDE5MkwyNjcgMjA0IiBmaWxsPSIjRjFDREIyIi8+CiAgICAgICAgICAgICAgICA8cGF0aCBkPSJNMTUxIDE0M0MxNTEgMTA1IDE4MyA5OCAyMDggOThDMjQ1IDk4IDI3MiAxMjUgMjcyIDE2MUwyNjcgMjE0QzI2MyAyNDUgMjM4IDI2NyAyMTEgMjY3QzE4MSAyNjcgMTU2IDI0MiAxNTIgMjEzWiIgZmlsbD0iI0YxQ0RCMiIvPgogICAgICAgICAgICAgICAgPHBhdGggZD0iTTE0NiAxNzdDMTQwIDEzOCAxNDYgMTAxIDE5OCA5MkMxODEgMTIzIDE1OSAxNDEgMTQ2IDE3N1oiIGZpbGw9IiMyNTI2MkQiLz4KICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0xOTggOTJDMjQxIDg0IDI4MCAxMTMgMjc3IDE4MUMyNjQgMTQ1IDIyNiAxMzcgMTk4IDkyWiIgZmlsbD0iIzI1MjYyRCIvPgogICAgICAgICAgICAgICAgPHBhdGggZD0iTTE2NSAxNjhRMTc5IDE2MSAxOTEgMTY3TTIzMSAxNjdRMjQzIDE2MSAyNTYgMTY5Ii8+CiAgICAgICAgICAgICAgICA8ZyBjbGFzcz0iYXZhdGFyLWV5ZXMiPgogICAgICAgICAgICAgICAgICA8ZyBjbGFzcz0iYXZhdGFyLXB1cGlscyIgZmlsbD0iIzIwMjEyNyIgc3Ryb2tlPSJub25lIj4KICAgICAgICAgICAgICAgICAgICA8ZWxsaXBzZSBjeD0iMTgwIiBjeT0iMTg0IiByeD0iNC41IiByeT0iNiIvPgogICAgICAgICAgICAgICAgICAgIDxlbGxpcHNlIGN4PSIyNDQiIGN5PSIxODQiIHJ4PSI0LjUiIHJ5PSI2Ii8+CiAgICAgICAgICAgICAgICAgIDwvZz4KICAgICAgICAgICAgICAgIDwvZz4KICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0yMTAgMTg3TDIwNSAyMDVIMjE0IiBzdHJva2U9IiNDMjhENzMiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICAgICAgICAgICAgICA8cGF0aCBkPSJNMTkzIDIyNFEyMTEgMjM5IDIzMCAyMjMiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgICAgICAgICAgICAgPHBhdGggZD0iTTE0NSAyMjNDMTUzIDI2NiAxNTcgMzA1IDEzNyAzMzZDMTExIDMxNiAxMDYgMjgwIDExMiAyMzlNMjczIDIxN0MyNjYgMjY5IDI3NSAzMDcgMjkyIDMzNkMzMTMgMzEwIDMxOSAyNzcgMzA5IDIzMiIgZmlsbD0iIzI1MjYyRCIvPgogICAgICAgICAgICAgICAgPHBhdGggZD0iTTE3NyAyODBMMTYyIDI5OUwxOTIgMzIwTDIwNyAzMDZMMjIzIDMyMEwyNTQgMjk5TDIzOSAyODFNMjA3IDMwN1YzNjMiLz4KICAgICAgICAgICAgICAgIDxjaXJjbGUgY3g9IjIxOSIgY3k9IjMzOCIgcj0iMiIgZmlsbD0iIzIwMjEyNyIgc3Ryb2tlPSJub25lIi8+CiAgICAgICAgICAgICAgICA8L2c+PC9zdmc+">
+<title>Jenny Yang | Portfolio</title>
+<link rel="canonical" href="https://jjjjeny.github.io/">
+<meta name="description" content="How Jenny Yang turns customer problems into technical solutions, from Cloudflare certificate alerts to hotel service robots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#22232b;--accent:#36583e;--muted:#525465;--line:#deded7;scroll-behavior:smooth}
+body{background:#fcfbf7;color:var(--ink);font:500 1rem/1.6 Manrope,"Avenir Next",Arial,sans-serif;margin:0 auto;width:min(1080px,90%)}
+a,button{color:inherit;font:inherit;cursor:pointer;text-underline-offset:5px}
+button{background:none;padding:0;border:0}
+a:hover,button:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+::selection{background:#f5d598}
+nav,footer,.row{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+nav{position:fixed;z-index:9;top:16px;left:50%;transform:translateX(-50%);gap:2px;flex-wrap:nowrap;white-space:nowrap;padding:6px;border-radius:40px;background:#fffdf5de;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);border:1px solid #dcd9cc;box-shadow:0 6px 24px #35281015}
+nav a{font-size:.94rem;font-weight:700;padding:10px 19px;border-radius:40px;text-decoration:none}
+nav a:not(.signature)[aria-current]{color:white;background:#303b32}
+header{display:grid;grid-template-columns:1.85fr 1fr;align-items:center;gap:3%;padding:48px 0 62px}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(2.45rem,5.1vw,3.95rem);font-weight:800;margin:12px 0 22px}
+h1 em{font-style:normal;position:relative;color:var(--accent);white-space:nowrap}
+h1 svg{position:absolute;width:100%;height:14px;bottom:-9px;left:0;overflow:visible}
+header p{max-width:52ch;color:var(--muted);font-size:1.09rem}
+.kicker{font-weight:750;color:var(--accent);font-size:.95rem}
+header .row{margin-top:24px;font-weight:700}
+.cta,.primary{display:inline-block;background:var(--ink);color:white;text-decoration:none;border-radius:11px;padding:11px 18px}
+.cta:hover,.primary:hover{background:var(--accent);color:white}
+#path{scroll-margin-top:24px}
+h2{font-size:clamp(2rem,4vw,2.85rem);font-weight:800}
+.top{justify-content:space-between;margin-bottom:30px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{font-size:.94rem;padding:8px 13px;border-radius:9px;font-weight:700}
+.filters button[aria-pressed=true]{background:#e5eddf;color:#304d39}
+article{--rail:175px;position:relative;display:grid;grid-template-columns:136px 78px 1fr;padding-bottom:26px}
+article[hidden]{display:none}
+article:before{content:"";position:absolute;left:var(--rail);width:3px;background:repeating-linear-gradient(#9aab91 0 7px,transparent 7px 13px);top:36px;bottom:-36px}
+article.last:before{display:none}
+.date{padding-top:24px;font-weight:750;color:var(--muted);font-size:.91rem;text-align:right}
+.pin{width:50px;height:50px;position:relative;margin:11px auto 0;background:var(--tint);border-radius:50%;display:grid;place-items:center;border:2px solid var(--ink);box-shadow:2px 3px 0 var(--ink);transform:rotate(-6deg);transition:transform .28s}
+article:nth-child(even) .pin{transform:rotate(7deg)}
+article:has(.card:hover) .pin,article:focus-within .pin{transform:rotate(0) scale(1.09)}
+.card{display:block;min-width:0;background:white;color:var(--ink);border-radius:19px;border:1px solid #e3e3dc;box-shadow:0 5px 12px #28244808,0 14px 24px -18px #27245030;transition:box-shadow .25s,transform .25s;padding:25px 30px;position:relative;text-decoration:none}
+.card:hover,.card:focus-visible{box-shadow:0 10px 25px #28244814;transform:translateY(-3px);color:var(--ink)}
 
-    <header class="site-header">
-      <a class="wordmark" href="#top" aria-label="Jenny Yang, home">
-        <img src="assets/yc-icon.webp" alt="" width="225" height="225" />
-      </a>
-      <nav aria-label="Primary navigation" data-section-nav>
-        <a href="#work">Work</a>
-        <a href="#experience">Experience</a>
-        <a href="#about">About</a>
-      </nav>
-      <a class="header-link" href="#contact">Let&rsquo;s talk</a>
-    </header>
+.role{display:block;padding-right:34px;font-size:.93rem;color:var(--muted)}
+.role b{color:var(--ink);font-weight:800}
+.title{display:block;margin:9px 0 12px;font-size:clamp(1.29rem,2.15vw,1.72rem);line-height:1.26;font-weight:750;letter-spacing:-.03em;max-width:96%}
+.result{display:block;color:#3d4050}
+.result b{font-weight:800;background:linear-gradient(transparent 54%,var(--tint) 54%)}
+.copy{padding:0 30px 28px;max-width:74ch}
+.copy p{margin:0 0 15px}.copy a{color:var(--accent);font-weight:700}
+.copy img{display:block;width:100%;border-radius:12px;margin:20px 0}
+footer{margin:35px 0;padding:28px 0;border-top:1px solid var(--line)}
+@media(max-width:820px){article{grid-template-columns:68px 1fr;--rail:33px}.date{grid-column:2;text-align:left;padding:0 0 6px}.pin{grid-column:1;grid-row:1/3;margin-top:5px}article:before{top:25px;bottom:-25px}header{grid-template-columns:1.65fr 1fr}}
+@media(max-width:620px){header{display:flex;position:relative;padding:38px 0 42px}header>div:first-child{width:100%}h1{font-size:clamp(2rem,8.2vw,3rem)}header p{font-size:1rem}footer{gap:15px;font-size:.88rem}article{grid-template-columns:46px minmax(0,1fr);--rail:17px}.pin{width:34px;height:34px;margin:5px 0}.pin svg{width:20px}.card{padding:18px 15px}.copy{padding:0 15px 20px}.role b{display:block}.role i{display:none}summary:after{top:16px;right:12px;width:26px;line-height:26px}.top{gap:12px;margin-bottom:20px}.filters button{padding:7px 11px}.title{font-size:1.22rem}.result{font-size:.96rem}footer b{width:100%}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}.pin{transform:none!important}}
 
-    <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <h1 id="hero-title">Jenny Yang</h1>
-          <p class="hero-values">Curious, build, evaluate</p>
-        </div>
+.social{display:flex;gap:8px;align-items:center}
+.social a,.social button,.close{width:44px;height:44px;display:grid;place-items:center;border:1px solid #dadbd5;border-radius:50%;background:white;transition:background .2s,transform .2s}
+.social svg{width:21px;height:21px}
+.social a:hover,.social button:hover,.close:hover{transform:translateY(-2px);background:#f6eee4}
+.cloud{display:inline-flex;color:#ee7016;vertical-align:middle;margin-right:6px}.cloud svg{width:31px;height:27px}
+.copy{max-width:none}
+.copy dl{display:grid;grid-template-columns:90px 1fr;gap:12px 18px;margin:0 0 18px;border-top:1px solid var(--line);padding-top:20px}
+.copy dt{font-weight:800;color:var(--accent)}dd,figure{margin:0}dd{max-width:62ch}
+.copy img{margin:0;border:1px solid var(--line)}figcaption{margin-top:8px;font-size:.9rem;color:var(--muted)}
+footer img{width:84px;height:84px;object-fit:cover;border-radius:50%}
+footer section{max-width:49ch;margin-right:auto}footer h2{font-size:1.4rem;margin-bottom:6px}footer p{color:var(--muted)}
+dialog{width:min(92%,425px);padding:32px;border:0;border-radius:22px;background:#fcfbf7;color:var(--ink);box-shadow:0 25px 75px #191c3555}
+dialog::backdrop{background:#20213380}
+dialog h2{font-size:2rem;margin:4px 0 20px}dialog .close{float:right;font-size:1.5rem}
+dialog a{color:var(--accent);font-weight:700;overflow-wrap:anywhere}
+dialog input{font:inherit;width:100%;border:1px solid #9b9bae;border-radius:8px;padding:10px;background:white;color:var(--ink);margin:6px 0 18px}
+dialog .row{gap:16px}dialog output{display:block;margin-top:10px;color:var(--accent)}
+@media(max-width:620px){.copy dl{display:block}.copy dt{margin-top:12px}footer img{width:64px;height:64px}footer section{max-width:none;flex:1 1 190px}footer .social{width:100%}.cloud{display:inline-flex}dialog{padding:22px}}
+@media(prefers-reduced-motion:reduce){.social a:hover,.social button:hover,.close:hover{transform:none}}
 
-        <div class="portrait-wrap">
-          <button class="avatar-stage" type="button" aria-label="Say hi to Jenny">
-            <svg class="jenny-avatar" viewBox="0 0 420 420" fill="none" aria-hidden="true">
-              <path d="M53 233C27 132 103 42 215 49C319 32 401 121 371 235C399 332 317 380 207 373C102 396 39 332 53 233Z" fill="#C5EEDF"/>
+[hidden]{display:none!important}
+.filters{background:#eeeee8;border-radius:14px;padding:4px;gap:2px}
+.filters button{min-width:104px;min-height:44px}
+.filters button[aria-pressed=true]{background:#fff;color:var(--accent);box-shadow:0 2px 6px #2624451a}
+#work .title{margin:0 45px 9px 0}
+#work .role{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:14px;padding:0;font-size:.91rem}
+#work .role b{display:inline-flex;align-items:center;gap:7px}
+.cloud{margin:0}
+h3{display:flex;align-items:center;gap:12px;font-size:1.19rem;margin:14px 0 22px;line-height:1.35;letter-spacing:-.02em}
+.mark{height:38px;width:38px;object-fit:contain;border-radius:6px;flex:none}
+#work .mark{height:34px;width:82px}.mark{width:46px;height:46px}
+@media(max-width:620px){
+.filters{width:100%}.filters button{flex:1;min-width:0}
+#work .role b{width:100%}
+#work .title{margin-right:30px}
+#work .role{gap:1px}
+header{padding-bottom:30px}
+}
+
+header{grid-template-columns:1.7fr 1fr;gap:6%;padding:62px 0 70px}
+.portrait{position:relative;width:min(100%,255px);margin:auto;isolation:isolate}
+.portrait img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 46%;border-radius:50% 50% 46% 44%}
+.portrait:before{content:"";position:absolute;inset:0;z-index:-1;background:#ead4b2;border-radius:47% 52% 42% 49%;transform:translate(4%,3%) rotate(7deg)}
+footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:start;padding:44px 0}
+footer section{max-width:68ch}footer h2{font-size:clamp(1.8rem,3vw,2.4rem)}
+footer p{margin-top:15px;color:#393b49;font-size:1.04rem;line-height:1.7}
+@media(max-width:700px){
+header{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;padding:35px 0 45px}
+header>div:first-child{display:contents}.kicker{grid-area:1/1;max-width:20ch;line-height:1.5}
+.portrait{grid-area:1/2;width:86px}
+h1{grid-column:1/-1;font-size:clamp(2.15rem,8.4vw,3.2rem);margin:12px 0 16px}
+header .social{grid-column:1/-1}footer{display:block}footer .social{margin-top:22px}
+}
+@media(max-width:440px){.aboutlink{display:none}}
+html{scroll-padding-top:94px}
+body{padding-top:85px}
+#path{scroll-margin-top:0}
+header{padding:40px 0 64px}
+header h1{line-height:1.12;margin:18px 0 28px}
+header h1 em{color:inherit;background:linear-gradient(transparent 77%,#f4d096 77%,#f4d096 94%,transparent 94%)}
+.kicker{display:grid;gap:3px;min-height:0;max-width:none;line-height:1.35;color:#56584f}
+.kicker strong{font-weight:800;font-size:1.5rem;letter-spacing:-.04em;color:#303b32}
+#work .title,.title{padding:0;margin-right:0;max-width:none}
+.role{padding-right:0}
+.nuwa{width:82px;height:auto;vertical-align:middle}
+#work article:last-child .result b{background:linear-gradient(transparent 60%,#bceefa 60%)}
+#work article:last-child .pin{background:#bceefa}
+#about{display:grid;align-items:end;grid-template-columns:1fr auto;gap:25px}
+#about section{max-width:710px}
+#about .social{justify-self:end;justify-content:flex-end}
+#about ul{list-style:none;padding:0;margin:20px 0 0}
+#about li{display:grid;grid-template-columns:120px 1fr;gap:12px;border-top:1px solid var(--line);padding:12px 0;color:#43463d}
+#about li b{color:#304d39}
+.story{max-width:800px;margin:32px auto 60px;outline:none;overflow-wrap:anywhere}
+.story a{font-weight:750;color:var(--accent)}
+.story .org{font-size:.96rem;color:#57584d;font-weight:700;margin:35px 0 10px}
+.story h1{font-size:clamp(2rem,4.2vw,3.55rem);text-wrap:balance}
+.story .lead{font-size:clamp(1.1rem,2vw,1.35rem);max-width:61ch;color:#42443c}
+.metric{display:flex;gap:24px;align-items:center;padding:24px 30px;background:var(--tint);border-radius:18px;margin:32px 0 45px}
+.metric strong{font-size:clamp(2rem,4vw,3.4rem);line-height:1.1;letter-spacing:-.04em;white-space:nowrap}
+.metric span{max-width:36ch;font-weight:700}
+.story section{margin:36px 0;max-width:68ch}
+.story h2{font-size:clamp(1.35rem,2.75vw,1.8rem);letter-spacing:-.025em;margin-bottom:10px}
+.story section p{font-size:1.08rem;line-height:1.73}
+.story section a{display:inline-block;margin-top:12px}
+.story figure img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid #deded7}
+.story figure{margin:30px 0}
+.meter{padding:22px;background:white;border:1px solid var(--line);border-radius:14px}
+.meter div{height:18px;border-radius:8px;background:linear-gradient(to right,#b34d17 59.93%,#f6dfca 59.93%);margin:14px 0}
+.brand{margin-top:20px;width:150px;background:transparent;border-radius:12px;display:grid;place-items:center;height:104px}
+.brand .nuwa{width:115px}.brand img{height:100px;width:100px;object-fit:contain}
+.end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;border-top:1px solid var(--line);padding-top:25px}
+@media(max-width:700px){
+nav{top:10px;padding:4px}nav a{padding:10px 14px;font-size:.9rem}
+body{padding-top:75px}header{padding:24px 0 40px}.kicker{font-size:.86rem;gap:8px;max-width:22ch}
+header h1{margin:10px 0 16px}.metric{display:grid;gap:8px;padding:20px}
+#about{grid-template-columns:1fr;gap:8px}#about li{grid-template-columns:1fr;gap:2px}
+.story{margin:18px auto 40px}.story .org{margin:24px 0 12px}
+}
+
+.lock{width:134px;height:35px;display:inline-flex;align-items:center;justify-content:center;gap:5px;color:var(--ink);font-size:15px;font-weight:800;letter-spacing:-.035em;white-space:nowrap;background:transparent;border-radius:6px}
+.lock .cloud svg{width:38px;height:38px}.lock .nuwa{width:64px;height:22px}
+.story .org{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#work .role b{width:auto}
+.scope{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;border-block:1px solid var(--line);padding:20px 0;margin:28px 0}
+.scope dt,.inbox small,.mock small{font-size:.88rem;font-weight:800;color:#36583e;display:block;margin-bottom:7px}
+.scope dd{font-size:.98rem}
+.mail{display:grid;grid-template-columns:1fr 1fr;gap:12px}.inbox,.mock>div{padding:20px;border-radius:15px;background:white;border:1px solid var(--line)}
+.inbox div{border-top:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.94rem}
+.inbox:last-of-type div:first-of-type span{background:#e0f0dc;color:#254f30;padding:0 6px;border-radius:4px}.mail figcaption{grid-column:1/-1}
+.mock strong{font-size:1.2rem;overflow-wrap:anywhere}.mock p{margin:15px 0}.mock span{font-weight:700;color:#914613}
+.walk{padding-left:1.4rem}.walk li{margin:20px 0;padding-left:.35rem;line-height:1.72}
+.walk li::marker{color:var(--accent);font-weight:bold}.walk strong{display:block}
+#about .hook{font-size:clamp(1.25rem,2vw,1.55rem);font-weight:750;line-height:1.4;letter-spacing:-.02em;color:var(--ink);max-width:43ch}
+#about li{grid-template-columns:142px 1fr}
+@media(max-width:660px){.scope,.mail,#about li{grid-template-columns:1fr}.scope{gap:14px}.scope dt{margin-bottom:1px}.lock{justify-content:flex-start}#work .role b{width:100%}.inbox{padding:14px}}
+#work .title,.card .title{margin:0 0 10px}
+#work .role,.card .role{margin:0}
+.reveal{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .23s ease,opacity .18s ease}
+.reveal .result{min-height:0;overflow:hidden}
+.reveal .result::before{content:"";display:block;height:12px}
+.card:focus-visible .reveal{grid-template-rows:1fr;opacity:1}
+@media(hover:hover) and (pointer:fine){
+.card:hover .reveal{grid-template-rows:1fr;opacity:1}
+.card:hover .title{color:var(--ink)}
+}
+@media(prefers-reduced-motion:reduce){.reveal,.card{transition:none}.card:hover,.card:focus-visible{transform:none}}
+
+.headline{display:block;text-decoration:none;color:var(--ink)}
+.headline:after{content:"";position:absolute;inset:0;border-radius:19px}
+.topics{display:flex;flex-wrap:wrap;gap:5px 17px;border-top:1px solid var(--line);padding-top:10px;margin-top:13px}
+.topics a{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:34px;font-size:.92rem;color:#4b4948;font-weight:650;text-decoration-color:#c6bcae;text-underline-offset:4px}
+.topics a:hover,.topics a:focus-visible{color:#22232b;text-decoration-color:#aa652b;text-decoration-thickness:2px}
+.workcard:focus-within .reveal{grid-template-rows:1fr;opacity:1}
+.card:is(:hover,:focus-within){border-color:#d4cbc0}
+.story section[id]{scroll-margin-top:18px;outline:none}
+.story section:target h2{box-shadow:inset 4px 0 #dda36b;padding-left:14px}
+#about .hook{max-width:39ch;color:var(--ink)}
+#about p:not(.hook){max-width:61ch}
+@media(max-width:620px){.topics a{min-height:42px}.topics{gap:0 15px}}
+.guide>p,.full p{margin-top:12px;color:#54535a}.guide .detail{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:24px;padding:25px 0;border-bottom:1px solid #dbdad3;align-items:center}.guide .crop{position:relative;overflow:hidden;border-radius:12px;box-shadow:0 3px 12px #30303012;background:#edf0f3}.story .guide .crop img{position:absolute;height:auto;max-width:none;border:0;border-radius:0}.guide h3{display:block;margin:0 0 8px}.full summary{padding:13px 0;cursor:pointer;font-weight:750}.full>div{overflow:auto;max-height:66vh;border-radius:12px}.full img{display:block;width:1300px;max-width:none}.full p{font-size:.92rem}@media(max-width:700px){.guide .detail{grid-template-columns:1fr;gap:16px}}
+
+.story .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.pair b{display:block;margin-bottom:8px}
+.story .products img{aspect-ratio:1.56;object-fit:cover}
+.plot{padding:clamp(16px,4vw,32px);background:white;border:1px solid var(--line);border-radius:18px}
+.datum{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin-top:20px;font-size:.96rem;font-variant-numeric:tabular-nums}
+.datum div{grid-column:1/-1;background:#efeee9;border-radius:6px}
+.datum i{display:block;height:13px;border-radius:6px;background:#635490}
+#wellness .datum i{background:#aa5421}
+.story .gridnote{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:14px;overflow:hidden;line-height:1.55}
+.gridnote div{padding:18px;background:#f2efe7}
+.gridnote div:nth-child(2){background:#ffdfbd}
+.gridnote b{display:block;margin-bottom:5px}
+.story .end{flex-wrap:wrap;gap:14px}
+.story .related{display:block;border-top:1px solid var(--line);padding:14px 0;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:560px){.story .pair,.story .gridnote{grid-template-columns:1fr}.story .products{grid-template-columns:1fr 1fr;gap:9px}.story .products b{font-size:.88rem}}
+.skills{display:flex;flex-wrap:wrap;gap:0 clamp(13px,2vw,28px);margin:-10px 0 17px;color:#52493f;font-weight:700}
+.story .unified{background:#f3f1eb;border-radius:18px;padding:clamp(12px,3vw,28px)}
+.unified b{display:block;margin-bottom:14px}
+.story .unified img{max-width:720px;margin:auto}
+.unified figcaption{margin-top:15px;max-width:68ch}
+@media(max-width:700px){
+header h1{grid-area:1/1;font-size:clamp(1.55rem,6.9vw,3rem)}
+.skills{grid-column:1/-1;justify-content:space-between;gap:2px 8px;margin:5px 0 10px;font-size:clamp(.8rem,3.8vw,1rem)}
+header .social{grid-row:3}
+}
+@media(max-width:375px){header{grid-template-columns:minmax(0,1fr) 85px}.portrait{width:70px}.skills{font-size:.765rem}}
+
+ 
+.identity{margin:0;text-align:center}
+.identity figcaption{font-size:1.34rem;letter-spacing:-.04em;font-weight:800;margin:16px auto 0;color:var(--ink)}
+.skills{gap:0;min-height:42px;align-items:center}
+.skills span+span:before{content:"";display:inline-block;border-radius:50%;width:4px;height:4px;background:#bc8041;vertical-align:middle;margin:0 clamp(8px,1.25vw,20px)}
+.story .end{justify-content:flex-end}
+.story img[role=button]{cursor:zoom-in}
+.story .crop:focus-within{outline:3px solid var(--accent)}
+.story .unified img{max-width:565px}
+#viewer{position:fixed;top:50%;left:50%;bottom:auto;right:auto;transform:translate(-50%,-50%);margin:0;padding:0;width:min(96vw,1280px);max-width:96vw;max-height:94vh;max-height:94dvh;overflow:hidden}
+#viewer::backdrop{background:#17191dcc}
+#viewer .tools{display:flex;justify-content:flex-end;align-items:center;gap:15px;padding:8px 14px}
+#viewer .tools button{font-weight:700;min-height:44px}
+#viewer .canvas{overflow:auto;max-height:calc(94vh - 60px);max-height:calc(94dvh - 60px);background:white}
+#viewer img{display:block;width:auto;max-width:100%;max-height:calc(94vh - 60px);max-height:calc(94dvh - 60px);margin:auto;cursor:zoom-in}
+#viewer.zoom img{max-width:none;max-height:none;width:max(125%,var(--native));cursor:zoom-out}
+body:has(#viewer[open]){overflow:hidden}
+@media(max-width:700px){
+.identity{grid-area:1/2}.identity figcaption{font-size:.94rem;margin-top:9px}
+.skills{justify-content:flex-start}.skills span+span:before{margin:0 clamp(5px,1.75vw,11px);width:3px;height:3px}}
+@media(max-width:375px){.identity figcaption{font-size:.82rem}.skills span+span:before{margin:0 5px}}
+
+nav .signature{display:grid;place-items:center;padding:0;width:44px;height:44px;flex:none;margin-right:3px}
+.signature svg{display:block;width:37px;height:37px;transition:transform .18s}
+.signature:hover svg,.signature:focus-visible svg{transform:rotate(-6deg)}
+body.reading::before{content:"";position:fixed;inset:0 0 auto;height:var(--bar,84px);background:#fcfbf7;border-bottom:1px solid #ebe9e2;pointer-events:none;z-index:8}
+@media(max-width:700px){body.reading::before{height:var(--bar,73px)}nav a:not(.signature){padding:10px 12px}}
+@media(max-width:340px){nav a:not(.signature){padding:10px 9px}}
+
+.cf-rule,.cf-panel{background:white;border:1px solid #deded7;border-radius:14px;padding:clamp(15px,3vw,26px)}
+.cf-branches{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.cf-branches div{background:#f5f4f0;border-radius:10px;padding:15px;font-size:.96rem}
+.cf-branches div+div{background:#fff0de}
+.cf-branches b{display:block;margin-bottom:5px}
+.cf-rule summary{font-weight:700;cursor:pointer;padding:8px 0}
+.cf-rule p{margin-top:12px;max-width:65ch}
+.cf-mails img{background:white}
+.cf-panel{font:14px/1.55 Arial,sans-serif;color:#202631;border-radius:8px}
+.cf-head,.cf-entry,.cf-panel li{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.cf-head strong{display:block;font-size:17px;margin-bottom:5px}
+#ct-switch{display:flex;align-items:center;justify-content:space-between;flex:none;background:#515968;color:white;border-radius:24px;padding:5px 8px;font-weight:700;gap:6px;font-size:13px}
+#ct-switch:after{content:"";background:white;width:18px;height:18px;border-radius:50%}
+#ct-switch[aria-checked=true],.cf-entry button{background:#1559c4;color:white}
+#ct-switch[aria-checked=false]{flex-direction:row-reverse}
+#ct-list{margin-top:18px;padding-top:16px;border-top:1px solid #e3e6ea}
+.cf-entry{margin:5px 0 18px;gap:8px}
+.cf-entry input{min-width:0;flex:1;font:inherit;border:1px solid #979eab;padding:9px;border-radius:5px}
+.cf-entry button{border-radius:5px;padding:10px 14px;font-weight:700}
+.cf-entry button:hover{background:#104798;color:white}
+.cf-label,.cf-panel label{font-weight:700}
+#ct-people{padding:0;margin:5px 0 0;list-style:none}
+.cf-panel li{padding-left:10px;border-top:1px solid #e6e8ec;overflow-wrap:anywhere}
+.cf-panel li button{flex:none;width:44px;height:44px;font-size:21px}
+.cf-panel li button:hover{color:#bb3910;background:#fff2eb}
+#ct-status:not(:empty){margin-top:12px;color:#4c515d}
+.story section .cf-launch{display:inline-flex;align-items:center;gap:12px;padding:12px 18px;color:white;background:#24252b;border-radius:10px;text-decoration:none}
+.story section .cf-launch:hover{background:#453120}
+.cf-launch span{color:#ffb776;font-size:1.25rem}
+
+@media(max-width:560px){.cf-branches{grid-template-columns:1fr}.cf-head{align-items:flex-start}.cf-entry{flex-wrap:wrap}.cf-entry input{flex-basis:130px}.cf-entry button{flex-grow:1}.story .unified{padding:10px}}
+
+html{scroll-padding-top:calc(var(--bar,86px) + 20px)}
+body.reading{padding-top:0}
+body.reading main.story{margin-top:0;padding-top:calc(var(--bar,86px) + clamp(26px,4vw,48px))}
+.story .org{margin-top:0;line-height:1.5}
+.story h1{scroll-margin-top:16px}
+#cloudflare .cf-mails .pair{align-items:stretch;gap:20px}
+.cf-mails .pair>div{display:flex;flex-direction:column}
+.cf-mails .pair b{display:flex;align-items:center;gap:10px;font-size:.95rem;line-height:1.35;margin-bottom:14px}
+.cf-mails small{font-size:.83rem;padding:5px 10px;border-radius:8px;background:#ebe8df}
+.cf-mails .pair>div+div small{background:#ffdfbf;color:#72360c}
+.story .cf-mails img{border-radius:8px;box-shadow:0 5px 16px #4534100a;flex:1 0 auto;object-fit:contain;object-position:top}
+.story .ct-compare{padding:clamp(12px,3vw,24px);background:#f1efe9;border:1px solid #e6e2d9;border-radius:18px}
+.ct-bar,.ct-bar div{display:flex;align-items:center}
+.ct-bar{justify-content:space-between;margin-bottom:18px;gap:10px;flex-wrap:wrap}
+.ct-bar div{padding:4px;background:#e4e0d7;border-radius:13px}
+.ct-bar button{font-size:.93rem;font-weight:700;min-height:40px;padding:6px 18px;border-radius:10px;color:#514f49}
+.ct-bar button[aria-pressed=true]{background:white;color:#25262b;box-shadow:0 1px 5px #28282922}
+.ct-bar strong{font-size:.94rem}
+#old-plans b{display:block;margin:16px 0 7px;font-size:.93rem}
+.story #old-plans img{border-radius:7px}
+.ct-compare .cf-panel{padding:0;border:1px solid #d7dbe1;overflow:hidden}
+.ct-compare .cf-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(86px,23%);gap:0;background:linear-gradient(to right,#fff 77%,#f5f6f8 77%)}
+.cf-head>div{padding:20px;color:#495260}
+.cf-head strong{font-size:16px;color:#151b26}
+#ct-switch{justify-self:center;align-self:center;min-height:30px}
+#ct-switch[aria-checked=true]{background:#197457}
+#ct-list{margin:0;padding:18px 20px 0}
+.cf-label{background:#f4f5f7;padding:9px 12px;display:flex;justify-content:space-between}
+#ct-people{margin:0}
+#ct-people li{padding:2px 6px 2px 12px}
+#ct-status:not(:empty){padding:12px 20px;border-top:1px solid #e3e6ea;margin:0}
+.demo-note{font-size:.85rem;margin-top:12px;color:#5b5955}
+.story section .cf-launch{margin-top:22px}
+@media(max-width:650px){#cloudflare .cf-mails .pair{grid-template-columns:1fr}.cf-mails .pair b{margin-bottom:9px}.ct-bar button{padding:6px 12px}.ct-compare .cf-head{background:white}.cf-head>div{padding:14px 0 14px 13px}.cf-head strong{font-size:15px}#ct-list{padding:14px 12px 0}.cf-entry input{font-size:16px}.cf-panel li{font-size:13px}}
+
+#nuwa .guide .detail:first-of-type{grid-template-columns:1fr;gap:16px}
+#nuwa .guide .detail:first-of-type .ro-example{order:2}
+#nuwa .ro-example img,#nuwa .ro-all img{width:100%;max-width:100%;height:auto;border:1px solid #dce3ea}
+#nuwa .ro-example{min-width:0}
+#nuwa .ro-all{border-bottom:1px solid var(--line)}
+#nuwa .ro-all summary{padding:18px 0}
+#nuwa .ro-all figure{margin:0 0 18px}
+@media(max-width:700px){#nuwa .ro-example{order:2}}
+
+header h1{font-size:clamp(2rem,4.65vw,3.6rem)}
+@media(max-width:700px){header h1{font-size:clamp(1.52rem,5.35vw,2.35rem)}header{grid-template-columns:minmax(0,1fr) 92px}}
+@media(max-width:460px){header h1{font-size:clamp(1.52rem,7vw,2rem);text-wrap:balance}}
+
+#snap .stages,#snap .scores{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0;padding:0}
+#snap .stages li{display:block;border-top:3px solid #97c9c5;padding:14px 0;color:#43515a}
+.stages b,.stages small{display:block;color:#22343a}
+.stages b{font-size:1.05rem;margin:4px 0}
+.stages small{font-weight:700;color:#22655f}
+#snap .walk{padding:clamp(14px,3vw,28px);border-radius:20px;background:#eaf2f4}
+.walk-controls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.walk-controls button{border:1px solid #b6cbd0;background:#fff;border-radius:24px;padding:8px 14px;font-size:.92rem;min-height:44px;font-weight:700}
+.walk-controls button[aria-pressed=true]{background:#145853;color:white;border-color:#145853}
+.walk-controls button:hover{border-color:#145853}
+.snap-step{display:grid;grid-template-columns:1fr minmax(220px,260px);gap:30px;align-items:center}
+#snap .snap-step img{display:block;border:5px solid #26333a;box-shadow:0 10px 22px #1e394525;border-radius:24px;background:white}
+.snap-step h3{font-size:clamp(1.55rem,3vw,2rem);line-height:1.2;margin:10px 0 16px}
+.snap-step p{line-height:1.65;margin:10px 0}
+.snap-step small{color:#24655e;font-weight:800}
+#snap .walk>div[aria-live]{display:grid}
+#snap .snap-step{grid-area:1/1;min-width:0}
+#snap .snap-step[hidden]{display:grid!important;visibility:hidden;pointer-events:none}
+#snap .snap-step img{aspect-ratio:473 / 1000}
+@media(max-width:700px){#snap .snap-step{align-content:start}}
+#snap .scores{border-block:1px solid #d7dad5;padding:20px 0}
+.scores strong{display:block;font-size:clamp(1.7rem,3vw,2.45rem);color:#145853;letter-spacing:-.05em}
+.scores span{font-size:.96rem}
+@media(max-width:650px){#snap .stages,.snap-step{grid-template-columns:1fr;gap:8px}.snap-step img{max-width:250px;margin:10px auto}.walk-controls{display:grid;grid-template-columns:1fr 1fr;margin-bottom:14px}.walk-controls button{font-size:.84rem;padding:6px}#snap .scores{gap:10px}.scores span{font-size:.83rem}.scores strong{font-size:1.42rem}}
+
+body.reading::before{top:0;left:0;right:0}
+.portrait:after{content:"";display:block;padding-top:100%}
+.portrait img{position:absolute;top:0;left:0;height:100%}
+.social,.topics,.walk-controls,.lock{gap:0}
+.social>*+*{margin-left:8px}
+.topics a{margin-right:16px}
+.lock .cloud,.lock .nuwa{margin-right:5px}
+.walk-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.walk-controls button{padding:8px 5px}
+#snap .snap-step img{box-sizing:content-box;width:calc(100% - 10px);height:auto}
+@media(max-width:700px){
+.walk-controls{grid-template-columns:repeat(2,1fr);margin-bottom:14px}
+#snap .snap-step{grid-template-columns:minmax(0,1fr);gap:20px}
+#snap .snap-step img{grid-row:1;margin:0 auto;max-width:clamp(190px,27vh,260px)}
+#snap .walk{padding:14px}
+.snap-step h3{margin-bottom:12px}
+.top h2{margin-bottom:12px}
+}
+@media(max-width:420px){.skills{font-size:clamp(.7rem,3.6vw,.93rem)}.skills span+span:before{margin:0 5px}}
+@supports not (aspect-ratio:1){
+.mark{margin-right:10px}
+.story .org .lock{margin-right:12px}
+.ct-bar>strong{margin-left:8px}
+.cf-entry input{margin-right:8px}
+}
+
+.award-line,.awards{display:flex;align-items:center;color:#684506}
+.award-line{font-weight:750;margin-top:13px;font-size:.94rem;line-height:1.4}
+.award-line svg,.awards svg{flex:none;width:20px;height:20px;margin-right:9px}
+.awards{background:#f9e8a7;border-radius:18px;padding:clamp(16px,3vw,28px);margin:30px 0 38px}
+.awards svg{width:42px;height:42px;margin-right:20px}
+.awards span{font-size:.93rem;font-weight:700}
+.awards strong{display:block;font-size:clamp(1.42rem,3vw,2.35rem);line-height:1.18;letter-spacing:-.035em;color:var(--ink);margin-top:4px;text-wrap:balance}
+@media(max-width:520px){.awards svg{width:29px;height:29px;margin-right:12px}.award-line{font-size:.85rem}.awards span{font-size:.84rem}}
+</style>
+</head>
+<body id="top">
+<nav aria-label="Portfolio"><a class="signature" title="Home" href="#top" aria-label="Jenny Yang — home"><svg xmlns="http://www.w3.org/2000/svg" class="jenny-avatar" viewBox="38 36 346 346" fill="none" aria-hidden="true">
+              
               <g stroke="#202127" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M113 305C108 267 103 213 111 153C117 93 151 68 210 69C272 68 307 112 307 177L316 320Z" fill="#25262D"/>
                 <path d="M80 365C88 307 123 288 178 280H240C295 286 331 314 340 365" fill="#F8F7F2"/>
@@ -99,234 +424,326 @@
                 <path d="M145 223C153 266 157 305 137 336C111 316 106 280 112 239M273 217C266 269 275 307 292 336C313 310 319 277 309 232" fill="#25262D"/>
                 <path d="M177 280L162 299L192 320L207 306L223 320L254 299L239 281M207 307V363"/>
                 <circle cx="219" cy="338" r="2" fill="#202127" stroke="none"/>
-                <g class="avatar-hand">
-                  <path d="M302 350L325 280L352 284L342 360" fill="#F8F7F2"/>
-                  <path d="M326 285L319 264L306 249Q301 241 308 238Q313 235 323 247L317 215Q315 205 322 204Q329 203 331 215L337 236L336 205Q336 195 343 196Q350 196 350 207L351 236L356 213Q359 204 365 207Q371 209 368 219L363 244L369 232Q374 223 380 228Q385 231 380 240L368 269Q362 285 352 292" fill="#F1CDB2"/>
-                </g>
-              </g>
-              <g class="avatar-greeting">
-                <path d="M310 79H370Q383 79 383 92V115Q383 128 370 128H339L325 141V128H310Q297 128 297 115V92Q297 79 310 79Z" fill="#2825D9"/>
-                <text x="340" y="111" text-anchor="middle" fill="white" font-size="22" font-family="Arial, sans-serif" font-weight="700">Hi!</text>
-              </g>
-            </svg>
-          </button>
-          <p class="portrait-note">Austin, TX<br />M.S. Information Science, UT Austin &rsquo;27</p>
-          <span class="visually-hidden avatar-status" role="status"></span>
-        </div>
-      </section>
+                </g></svg></a>
+<a href="#path">Experience</a><a href="#about">About</a></nav>
+<div id="landing">
+<header><div>
 
-      <section class="section work-section" id="work" aria-labelledby="work-title">
-        <div class="section-heading">
-          <div>
-            <h2 id="work-title">Selected work</h2>
-          </div>
-        </div>
+<h1>I ask why.<br>Then I build to <em>solve.</em></h1>
+<div class="skills"><span>Research</span><span>Design</span><span>Implement</span><span>Analyze</span></div>
+<div class="social">
+<button type="button" class="hello" title="Email Jenny" aria-label="Email Jenny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></button>
+<a href="https://www.linkedin.com/in/jenny-y/" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+<a href="https://github.com/JJJJeny" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+</div>
+</div>
+<figure class="identity"><div class="portrait"><img src="assets/jenny-headshot.jpg" fetchpriority="high" alt=""></div><figcaption>Jenny Yang</figcaption></figure>
+</header>
+<main id="path"><div class="row top"><h2>How I got here</h2>
+<div class="filters" role="group" aria-label="Choose timeline">
+<button aria-controls="work" aria-pressed="true" data-track="work">Work</button>
+<button aria-controls="school" aria-pressed="false" data-track="school">School</button>
+</div></div>
+<section id="work" aria-label="Work timeline">
+<article style="--tint:#ffdeb9">
+<div class="date">2026</div>
+<div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24h17a5 5 0 0 0 0-10 9 9 0 0 0-18-1 5.5 5.5 0 0 0 1 11Z"/><path d="m12 16 3 3 6-7"/></svg></div>
+<div class="card workcard"><a class="headline" href="#cloudflare"><span class="title">Reducing certificate alert fatigue</span><span class="role"><b><span class="lock"><span class="cloud"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></svg></span><span>Cloudflare</span></span></b><i> · </i>Product Manager Intern</span></a><div class="topics"><a href="#cloudflare-discovery">Customer discovery</a><a href="#cloudflare-scope">SQL & prioritization</a><a href="#cloudflare-launch">Launch</a></div><span class="reveal"><span class="result">I prioritized automatic filtering. In six days, it removed <b>199K routine events</b>, 60% of the total.</span></span></div></article>
+<article class="last" style="--tint:#bceefa">
+<div class="date">2023–2025</div>
+<div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="24" height="19" rx="7"/><path d="M16 8V4M10 15v2m12-2v2m-9 4q3 3 6 0"/><circle cx="16" cy="3" r="1"/></svg></div>
+<div class="card workcard"><a class="headline" href="#nuwa"><span class="title">What does it take to make a robot useful?</span><span class="role"><b><span class="lock"><svg class="nuwa" viewBox="0 0 138 42" role="img" aria-label="NUWA" xmlns="http://www.w3.org/2000/svg"><path fill="#00a7cf" d="M3 38V4l28 26v8L11 20v18ZM23 4h8v15l-8-8ZM37 4h8v20a7 7 0 0 0 14 0V4h8v20a15 15 0 0 1-30 0ZM69 4h9l11 24-4 10ZM86 16l4-9 6 13 7-16h9L96 38ZM104 38l16-34h9l-16 34ZM121 28l4-9 10 19h-9Z"/></svg><span>Robotics</span></span></b><i> · </i>Product Manager</span></a><div class="topics"><a href="#nuwa-poc">PoC validation</a><a href="#nuwa-onboarding">Onboarding & templates</a><a href="#telepresence">Video call UX</a><a href="#devices">AI device research</a></div><span class="reveal"><span class="result">I worked with customers to understand their needs, tested ideas through proofs of concept, and turned recurring requests into <b>reusable robot workflows</b>.</span></span></div></article>
+</section>
+<section id="school" aria-label="School timeline" hidden>
+<h3><img class="mark" src="personal-map/logos/ut-austin.png" alt=""><span>The University of Texas at Austin</span></h3>
+<article style="--tint:#dcd9ff">
+<div class="date">2026–present</div>
+<div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="13" r="9"/><path d="m20 20 8 8M9 13l3 3 5-6"/></svg></div>
+<a class="card" href="#agent-evaluation"><span class="title">Did the AI remember a skill or solve the problem again?</span><span class="role"><b>McCombs School of Business</b><i> · </i>Research Assistant</span><span class="reveal"><span class="result">We screened 20 tasks. <b>Only 3</b> showed a clear difference with and without the skill.</span></span></a></article>
+<article style="--tint:#d3ecff">
+<div class="date">Spring 2026</div>
+<div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h16q5 0 5 5v10q0 4-5 4H13l-7 5v-5q-3-1-3-5v-9q0-5 5-5Z"/><path d="M16 20c-8-5-7-9-4-10 2-1 3 0 4 2 2-4 6-3 6 0q1 3-6 8Z"/></svg></div>
+<a class="card" href="#snap"><span class="title">Making SNAP screening easier for students</span><span class="role"><b>UT Austin</b><i> · </i>Human AI Interaction course project</span><span class="reveal"><span class="result">We redesigned a 13-step screener. Students completed the prototype check in <b>3 minutes</b> and rated usability <b>88/100</b>.</span></span></a></article>
+<article class="last" style="--tint:#c7eddf">
+<div class="date">2025–2026</div>
+<div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v22h24M10 21v-6m6 6V8m6 13V11"/></svg></div>
+<a class="card" href="#wellness"><span class="title">Where should campus wellness programs grow?</span><span class="role"><b>Longhorn Wellness Center</b><i> · </i>Data Analyst</span><span class="reveal"><span class="result">I compared growth and volume across <b>208,229 touchpoints</b> to recommend where to expand.</span></span></a></article>
+<h3><img class="mark" src="personal-map/logos/ntu.png" alt=""><span>National Taiwan University</span></h3>
+<article class="last" style="--tint:#f7e79f">
+<div class="date">2023</div>
+<div class="pin" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="20" height="22" rx="5"/><path d="M6 16h20M10 26v3m12-3v3M11 21h1m8 0h1M12 9h8"/></svg></div>
+<a class="card" href="#bus-plus"><span class="title">Same destination, different bus. What should a rider save?</span><span class="role"><b>AAPD Challenge</b><i> · </i>UX Research</span><span class="award-line"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2v2q0 5 5 5M18 5h4v2q0 5-5 5M12 15v4m-4 2h8m-6-2h4"/></svg><span>Merit &amp; Popular Awards</span></span><span class="reveal"><span class="result">I used <b>49 survey responses</b> and interviews to make the destination the starting point for favorites.</span></span></a></article>
+</section>
+</main>
+<footer id="about">
+<section><h2>A little about me</h2>
+<p class="hook">I love planning trips almost as much as taking them.</p>
+<p>I’ll spend hours mapping out a route, then leave a whole afternoon open just to see what happens.</p>
+<p>Some of my favorite ideas come from people I meet along the way. One conversation can change where I go that day or how I see things when I get home.</p></section>
+<div class="social">
+<button type="button" class="hello" title="Email Jenny" aria-label="Email Jenny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></button>
+<a href="https://www.linkedin.com/in/jenny-y/" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+<a href="https://github.com/JJJJeny" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+</div></footer></div>
+<main hidden tabindex="-1" class="story" data-track-name="work" id="cloudflare" style="--tint:#ffdeb9">
 
-        <div class="selected-work-grid">
-          <article class="selected-card">
-            <div class="selected-visual cloudflare-summary" aria-label="Certificate Transparency Monitoring outcome summary">
-              <p>Initial rollout</p>
-              <strong>199K</strong>
-              <span>unnecessary certificate events filtered</span>
-              <div class="meter" aria-hidden="true"><i></i></div>
-              <small>60% of events in the first six days</small>
-            </div>
-            <div class="selected-card-copy">
-              <p class="project-meta">Cloudflare &middot; Product management</p>
-              <h3><a href="projects/cloudflare/">Reducing certificate alert fatigue at Cloudflare</a></h3>
-              <p>Used customer feedback to prioritize which certificate alerts to filter before launch.</p>
-              <a class="text-link" href="projects/cloudflare/">Read the case study <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </article>
+<div class="org"><span class="lock"><span class="cloud"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></svg></span><span>Cloudflare</span></span> Product Manager Intern · 2026</div><h1>Which alerts deserve a customer’s attention?</h1><p class="lead">Certificate Transparency Monitoring had spent seven years in public beta. My job was to help bring it to general availability across more than 650,000 customer domains.</p>
+<dl class="scope"><div><dt>My scope</dt><dd>Customer discovery, PRD, roadmap and launch coordination</dd></div><div><dt>Reach</dt><dd>650K+ customer domains across plan tiers</dd></div><div><dt>Partners</dt><dd>Engineering, design, customer success, legal, documentation and go-to-market</dd></div></dl>
+<div class="metric"><strong>199,394</strong><span>routine certificate events filtered in six days</span></div>
+<section id="cloudflare-discovery" tabindex="-1"><h2>Why I started with the inbox</h2><p>I reviewed 14 community threads and 20 support tickets alongside Salesforce records and feedback from customer success. Customers were tuning out alerts. A clearer email would still interrupt someone for every routine renewal.</p></section>
+<section><h2>Which alerts could we safely skip?</h2>
+<p>A routine renewal and an unexpected certificate can come from the same certificate authority. Filtering by issuer could hide the very event a customer signed up to catch. I prioritized a narrower rule. Only skip the email when Cloudflare can match the certificate to an order it manages.</p></section>
+<figure class="cf-rule"><strong>Can we match the certificate to a Cloudflare order?</strong>
+<div class="cf-branches"><div><b>Match → Skip the email</b>Cloudflare knows why the certificate appeared. The event stays on record.</div><div><b>No match → Send the alert</b>The customer can check whether someone on their team requested it.</div></div>
+<details><summary>Why the timing of the match matters</summary><p>A public log can show a preliminary certificate before the final one exists. Waiting for the final certificate would let routine alerts slip through.</p><p>Our engineering team used a fingerprint of the public key (SHA-256 of the SPKI). Cloudflare creates a fresh key for each order and records the fingerprint before issuance. The alerting service can calculate the same fingerprint from either version of the certificate and check for a match.</p></details></figure>
+<section><h2>What should I do with this email?</h2><p>The original alert opened with certificate details. Readers had to work through two explanations to reach a list of links. We put “Review edge certificates” near the top and explained when it’s safe to take no action and when to investigate.</p></section>
+<figure class="cf-mails"><div class="pair"><div><b><small>Before</small> Certificate details first</b><img loading="lazy" width="1336" height="1694" alt="Full original email with certificate details, two FAQs and links at the bottom." src="assets/portfolio/email-before-ea303924.png"></div><div><b><small>After</small> Review button first</b><img loading="lazy" width="1001" height="1160" alt="Revised example.com alert with Review edge certificates button and separate instructions for recognized and unexpected certificates." src="assets/portfolio/email-after-ece207d8.png"></div></div></figure>
+<section id="cloudflare-scope" tabindex="-1"><h2>The limit I left alone</h2><p>We considered raising the ten-email subscription limit. I queried usage in SQL and found only one customer had reached it. I put broader access and consistent settings across plan tiers ahead of lifting the cap.</p></section>
+<section><h2>One way to set up alerts across every plan</h2><p>Free and Pro customers had a switch. Business and Enterprise customers had a recipient list. I brought both controls into one panel so any team could turn on monitoring and choose who gets notified.</p></section><figure class="ct-compare">
+<div class="ct-bar"><div role="group" aria-label="Compare monitoring settings"><button type="button" aria-pressed="false" aria-controls="old-plans">Before</button><button type="button" aria-pressed="true" aria-controls="all-plans">After</button></div><strong id="plan-label">All plans</strong></div>
+<div id="old-plans" hidden><b>Free &amp; Pro</b><img width="1662" height="276" loading="lazy" alt="Original monitoring toggle" src="assets/portfolio/toggle-85ecd203.jpg"><b>Business &amp; Enterprise</b><img width="1641" height="356" loading="lazy" alt="Original email entry field and Add Email button" src="assets/portfolio/recipients-f19a5844.png"></div>
+<div id="all-plans"><div class="cf-panel">
+<div class="cf-head"><div><strong>Certificate Transparency Monitoring</strong><div>Receive an email when a certificate authority issues a certificate for your domain.</div></div><button type="button" id="ct-switch" role="switch" aria-label="Certificate Transparency Monitoring" aria-checked="true" aria-controls="ct-list"><span>On</span></button></div>
+<div id="ct-list"><form id="ct-form" autocomplete="off"><label for="ct-address">Notification email</label><div class="cf-entry"><input type="email" id="ct-address" required maxlength="254" placeholder="name@example.com"><button type="submit">Add email</button></div></form>
+<div class="cf-label">Recipients <span id="ct-count"></span></div><ul id="ct-people" aria-label="Recipients"></ul></div>
+<div role="status" id="ct-status"></div></div>
+<p class="demo-note">Interactive mockup · No emails are sent.</p></div></figure>
+<section id="cloudflare-launch" tabindex="-1"><h2>What made the launch</h2><p>I wrote the requirements and used a Figma prototype to align with engineering on filtering, alert copy and the dashboard. I coordinated launch work with design, legal, documentation and customer-facing teams. Advanced controls and deeper notification integration went into the second phase.</p></section>
+<figure class="meter"><b>Early filtering · July 31 – August 5 · 332,694 events</b><div aria-hidden="true"></div><figcaption>199,394 filtered · 133,300 remaining</figcaption></figure><section><h2>What changed for customers</h2><p>In six days of early filtering, nearly 60% of certificate events matched Cloudflare orders. That measures the alerts customers were spared. We’d need separate data to know whether people responded faster to the remaining emails.</p>
 
-          <article class="selected-card">
-            <div class="selected-visual evaluation-summary" aria-label="Agentic unlearning task screening summary">
-              <p>Task screening</p>
-              <strong>3 of 20</strong>
-              <span>tasks showed a clear gap with and without the skill</span>
-            </div>
-            <div class="selected-card-copy">
-              <p class="project-meta">UT Austin &middot; Agentic skill evaluation</p>
-              <h3><a href="projects/agentic-unlearning/">Can an agent forget a skill it learned?</a></h3>
-              <p>Tested whether starting a fresh session and removing the skill brings an agent back to baseline.</p>
-              <a class="text-link" href="projects/agentic-unlearning/">Read the research case <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </article>
+<a class="cf-launch" href="https://blog.cloudflare.com/certificate-transparency-monitoring-ga/" target="_blank" rel="noopener noreferrer">Read our Cloudflare launch post <span aria-hidden="true">↗</span></a></section>
+<div class="end"><a href="#nuwa">Next · NUWA Robotics</a></div>
+</main>
+<main hidden tabindex="-1" class="story" data-track-name="work" id="nuwa" style="--tint:#bceefa">
 
-          <article class="selected-card">
-            <div class="selected-visual intentbridge-summary">
-              <p>A shopper asks</p>
-              <blockquote>Will a 16-inch laptop fit, and is it waterproof?</blockquote>
-            </div>
-            <div class="selected-card-copy">
-              <p class="project-meta">UT Austin &middot; Agentic AI product</p>
-              <h3><a href="https://github.com/JJJJeny/IntentBridge">IntentBridge</a></h3>
-              <p>Co-built a prototype that helps merchants answer shopper questions with verified product facts.</p>
-              <a class="text-link" href="https://github.com/JJJJeny/IntentBridge">View on GitHub <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </article>
-        </div>
-      </section>
+<div class="org"><span class="lock"><svg class="nuwa" viewBox="0 0 138 42" role="img" aria-label="NUWA" xmlns="http://www.w3.org/2000/svg"><path fill="#00a7cf" d="M3 38V4l28 26v8L11 20v18ZM23 4h8v15l-8-8ZM37 4h8v20a7 7 0 0 0 14 0V4h8v20a15 15 0 0 1-30 0ZM69 4h9l11 24-4 10ZM86 16l4-9 6 13 7-16h9L96 38ZM104 38l16-34h9l-16 34ZM121 28l4-9 10 19h-9Z"/></svg><span>Robotics</span></span> Product Manager · 2023–2025</div><h1>From a hotel guest’s question to a robot that leads the way</h1>
+<p class="lead">A hotel guest wants to find the restaurant. What does the robot need to do after it says hello, and where should it go once the guest arrives?</p><dl class="scope"><div><dt>My scope</dt><dd>Market research, proof-of-concept validation and onboarding design</dd></div><div><dt>What I built</dt><dd>Customer templates and reusable hotel demos in NUWA Roflow</dd></div><div><dt>Who used it</dt><dd>Sales and partner onboarding teams in Taiwan and the US</dd></div></dl>
+<div class="metric"><strong>3</strong><span>reusable service workflows for partner demos and onboarding</span></div>
+<section id="nuwa-research" tabindex="-1"><h2>Which requests kept coming up?</h2><p>For hotel partners, I mapped the guest journey to see where a robot could help. Wayfinding was one concrete use case. A guest could ask for the restaurant, the front desk or the ATM, but the underlying task was the same.</p></section>
+<section id="nuwa-poc" tabindex="-1"><h2>What did the robot need to demonstrate?</h2><p>I helped validate proofs of concept at NUWA. For the hotel demo, I built a workflow that made the robot’s behavior visible to partners, from the first menu to the return trip.</p></section>
+<figure class="guide"><h2>Inside the Roflow editor</h2>
+ <p>English interface mockup · Hotel wayfinding</p><div class="detail"><div class="ro-example"><img loading="lazy" alt="Two guest detection triggers lead to the main menu, directly or after a greeting." src="assets/portfolio/triggers-bca09e36.svg"></div><div><h3>Two ways into the same menu</h3><p>A guest can start with a greeting or go straight to the main menu. Both paths lead to the same choices.</p></div></div><div class="detail"><div class="ro-example"><img loading="lazy" alt="The main menu opens a wayfinding prompt to choose a destination." src="assets/portfolio/menu-f5c705e5.svg"></div><div><h3>One question before the robot moves</h3><p>The guest selects wayfinding from the main menu. The next menu asks where to go. The six destination options share this same starting point.</p></div></div><div class="detail"><div class="ro-example"><img loading="lazy" alt="The restaurant route links back to home base." src="assets/portfolio/restaurant-e59b2e6e.svg"></div><div><h3>What happens after arrival?</h3><p>On the restaurant branch, the robot navigates to the restaurant and then reconnects to the return-to-origin step. That last connection is easy to miss in a live demo.</p></div></div></figure>
+ <details class="full ro-all"><summary>View the full workflow</summary><figure><img loading="lazy" alt="Roflow hotel workflow with a daily schedule, two guest triggers, a greeting, service and destination menus, six routes to the front desk, restaurant, lobby bar, restroom, gift shop and ATM, and links to return to base or reopen the menu." src="assets/portfolio/roflow-17cb34bc.svg"></figure></details><section id="nuwa-onboarding" tabindex="-1"><h2>What could the next customer reuse?</h2><p>I designed onboarding flows and wrote templates in response to customer requests. The hotel example shows how I approached reuse. The guest menu stays the same while each destination has its own navigation step.</p><p>Sales and onboarding teams could use the same workflow to introduce the service and walk partners through its setup.</p></section>
+<section><h2>What I delivered</h2><p>I standardized three hotel service workflows for partner demos and onboarding in Taiwan and the US. The six destinations shown above belong to just one of those use cases.</p></section>
+<section><h2>Other work at NUWA</h2><a class="related" href="#telepresence">Who gets to steer a video call? ↗</a><a class="related" href="#devices">Would you carry an AI device tomorrow? ↗</a></section><div class="end"><a href="#telepresence">Next · Video call UX</a></div></main>
+<main hidden tabindex="-1" class="story" data-track-name="work" id="telepresence" style="--tint:#bceefa">
+<div class="org"><span class="lock"><svg class="nuwa" viewBox="0 0 138 42" role="img" aria-label="NUWA" xmlns="http://www.w3.org/2000/svg"><path fill="#00a7cf" d="M3 38V4l28 26v8L11 20v18ZM23 4h8v15l-8-8ZM37 4h8v20a7 7 0 0 0 14 0V4h8v20a15 15 0 0 1-30 0ZM69 4h9l11 24-4 10ZM86 16l4-9 6 13 7-16h9L96 38ZM104 38l16-34h9l-16 34ZM121 28l4-9 10 19h-9Z"/></svg><span>Robotics</span></span> UX research · Telepresence</div><h1>Who gets to steer a video call?</h1><p class="lead">When you call a parent on a phone, they decide what you see. Give the camera wheels, and suddenly you can drive into the next room. Who gets to decide where the call goes?</p>
+<section><h2>I followed both sides of the call</h2><p>I compared robots in public facilities, healthcare and homes, including Ugo Pro, Ohmni and Amazon Astro. I mapped how the remote caller could see, talk and move. Then I looked at what the person in the room could control.</p></section><figure><img loading="lazy" alt="Three Amazon Astro app screens showing the home map, editing mode and map rotation." src="assets/portfolio/astro-4a17e207.png"><figcaption>In the Amazon Astro app, editing the map during setup gives the resident a way to set boundaries before anyone calls.</figcaption></figure><section><h2>A map solves only part of the problem</h2><p>A bedroom can be off limits every day. A living room might be fine until someone has guests over. That distinction helped me separate two design questions. What should the robot remember about a home? What can the resident change right now?</p></section><section><h2>What I would put in front of residents</h2><p>The studies I reviewed described how one-sided remote visits could feel. I’d test whether residents can decline a call, pause video or stop the robot without help from the caller. I’d also ask them to show me which rooms they think the caller can enter.</p></section><p>Based on a competitive review and published studies of older adults. The proposed controls are recommendations for testing.</p>
+<div class="end"><a href="#devices">Next · AI device research</a></div></main>
+<main hidden tabindex="-1" class="story" data-track-name="work" id="devices" style="--tint:#bceefa">
+<div class="org"><span class="lock"><svg class="nuwa" viewBox="0 0 138 42" role="img" aria-label="NUWA" xmlns="http://www.w3.org/2000/svg"><path fill="#00a7cf" d="M3 38V4l28 26v8L11 20v18ZM23 4h8v15l-8-8ZM37 4h8v20a7 7 0 0 0 14 0V4h8v20a15 15 0 0 1-30 0ZM69 4h9l11 24-4 10ZM86 16l4-9 6 13 7-16h9L96 38ZM104 38l16-34h9l-16 34ZM121 28l4-9 10 19h-9Z"/></svg><span>Robotics</span></span> Market research · North America</div><h1>Would you carry it tomorrow?</h1><p class="lead">The Humane AI Pin projected information onto a palm. The Rabbit R1 put a bright orange device in your pocket. I wanted to know what would make someone reach for either device when their phone was right there.</p>
+<figure><div class="pair products"><div><b>Humane AI Pin</b><img loading="lazy" alt="Humane AI Pin projecting text on a hand" src="assets/portfolio/pin-c5a0adf4.png"></div><div><b>Rabbit R1</b><img loading="lazy" alt="Hand holding the orange Rabbit R1" src="assets/portfolio/rabbit-6935ad68.png"></div></div><figcaption>Humane projected text onto a palm. Rabbit used a touchscreen. Prices below reflect the launch period.</figcaption></figure><section><h2>The first hurdle was the price of trying it</h2><p>I compared launch coverage, pricing and product reviews. The Pin asked buyers to spend $699 plus $24 a month to try a screenless interface. The $199 R1 drew attention at CES and gave people a familiar screen to check what the device was doing.</p></section><section><h2>What brings someone back on day two?</h2><p>Early reviews raised a harder question about reliability. If a task fails and you finish it on your phone, why bring a second device? I added Ray-Ban Meta glasses to the comparison. Taking a hands-free photo gave me a concrete example of a reason to reach for the device again.</p></section><section><h2>A question for the product team</h2><p>I also looked at how Limitless approached consent for meeting recordings. A wearable microphone affects everyone nearby. My recommendation for evaluating a new device was to name one recurring task, show when it beats a phone, and explain how people around it know when it’s recording.</p></section>
+<div class="end"><a href="#agent-evaluation">Next · McCombs School of Business</a></div></main>
 
-      <section class="section additional-work" aria-labelledby="additional-title">
-        <div class="section-heading">
-          <div>
-            <h2 id="additional-title">UX + research</h2>
-          </div>
-        </div>
+<main hidden tabindex="-1" class="story" data-track-name="school" id="agent-evaluation" style="--tint:#dcd9ff">
 
-        <div class="project-grid">
-          <article class="project-card">
-            <img src="assets/roflow.jpg" alt="NUWA Roflow hotel service robot workflow" width="1500" height="937" />
-            <div class="project-card-copy">
-              <p class="project-meta">NUWA Robotics &middot; Service design</p>
-              <h3>Reusable hotel service workflows for robots</h3>
-              <p>Turned recurring partner needs into reusable onboarding and demonstration flows for hotel scenarios.</p>
-              <details>
-                <summary>Case snapshot</summary>
-                <p><strong>Problem:</strong> Sales teams needed a repeatable way to demonstrate service robots in realistic hotel journeys.</p>
-                <p><strong>Approach:</strong> Mapped guest journeys, defined service moments, and built modular workflows in NUWA Roflow.</p>
-                <p><strong>Result:</strong> Standardized three recurring use cases for partner onboarding and demos across Taiwan and the U.S.</p>
-              </details>
-            </div>
-          </article>
+<div class="org">McCombs School of Business · Research Assistant · 2026–present</div><h1>Can a passing test tell us what an AI remembers?</h1><p class="lead">A coding agent can produce a correct answer by solving a problem again. That makes it hard to tell whether removing an instruction actually changed what the agent remembered.</p>
+<dl class="scope"><div><dt>My scope</dt><dd>Evaluation design, run diagnostics and analysis</dd></div><div><dt>System</dt><dd>Codex coding agent with GPT-5.5</dd></div><div><dt>Evidence</dt><dd>Task scores, model inputs and generated code</dd></div></dl>
+<div class="metric"><strong>3 of 20</strong><span>benchmark tasks showed a clear gap with and without a skill</span></div>
+<section><h2>Screen the tasks first</h2><p>I helped design comparisons between fresh runs with and without a supplied skill. If the agent already passed without the skill, the task offered little evidence about what it could forget.</p></section>
+<section><h2>Look inside the output</h2><p>In one pilot, the grader expected an empty CSV cell when a car was not closing in on another vehicle. The agent could return no value, or it could calculate infinity and clear the field during export. Both solutions passed.</p></section>
+<figure><img src="assets/agentic-unlearning-architecture.png" alt="Architecture of the agent skill evaluation"><figcaption>Where we checked for information carried between runs.</figcaption></figure><section><h2>Check what the agent could still see</h2><p>We ran tasks in separate containers and captured model requests. I compared the code paths and the available inputs to distinguish what we had removed from what the agent could have worked out again.</p></section>
+<section><h2>A second test with a sharper measure</h2><p>In a separate benchmark, the agent had to standardize units in a spreadsheet. Even without the skill, it passed 22 to 26 of 41 conversion checks. Before the removal experiment, we identified ten fields it consistently got right with the skill and wrong without it.</p></section><figure><div class="plot"><b>Correct answers on the ten selected fields</b><div class="datum"><span>Learned, then kept the skill</span><strong>10 / 10</strong><div aria-hidden="true"><i style="width:100%"></i></div></div><div class="datum"><span>Learned, then removed the skill</span><strong>0 / 10</strong><div aria-hidden="true"><i style="width:0%"></i></div></div><div class="datum"><span>Never given the skill</span><strong>1 / 10</strong><div aria-hidden="true"><i style="width:10%"></i></div></div></div><figcaption>Three runs per condition. Each score repeated in all three runs. The last two groups used the same runner.</figcaption></figure><section><h2>What I could conclude</h2><p>After removal, the agent behaved much like one that had never received the skill on this task. With only three runs per condition, the full-pass comparison against the supplied-skill group was inconclusive (Fisher’s exact test, p = 0.10).</p>
+</section>
+<div class="end"><a href="#snap">Next · UT Austin</a></div>
+</main>
+<main hidden tabindex="-1" class="story" data-track-name="school" id="snap" style="--tint:#d3ecff">
 
-          <article class="project-card">
-            <img src="assets/bus-plus.png" alt="Bus Plus mobile app redesign" width="1500" height="862" />
-            <div class="project-card-copy">
-              <p class="project-meta">AAPD Challenge &middot; UX research</p>
-              <h3>Making everyday bus planning easier to return to</h3>
-              <p>Led research and synthesis for a seven-week redesign focused on reducing homepage overload and improving saved-stop behavior.</p>
-              <details>
-                <summary>Case snapshot</summary>
-                <p><strong>Evidence:</strong> 49 survey responses plus interviews and scenario-based usability tasks.</p>
-                <p><strong>Decision:</strong> Prioritized a destination-based stop model after finding that non-fixed trips made route-based favorites less useful.</p>
-                <p><strong>Recognition:</strong> 2023 AAPD Merit and Popular Awards.</p>
-              </details>
-            </div>
-          </article>
+<div class="org">UT Austin · Human AI Interaction · Spring 2026 course project</div><h1>Can I still get SNAP if my work hours change?</h1>
+<p class="lead">A student returning to SNAP might have just one question. The existing screener asked them to start from the beginning. We designed a conversation that could start with what had changed.</p>
+<dl class="scope"><div><dt>My role</dt><dd>Conversation design and prototyping with Hao Huang</dd></div><div><dt>Research partners</dt><dd>UT Outpost SNAP advisors</dd></div><div><dt>Tools</dt><dd>Figma, Claude Code and the Anthropic API</dd></div></dl>
+<section><h2>From 13 steps to three phases</h2><p>Our conversations with advisors highlighted how easily students could get stuck on unfamiliar terms or changing requirements. I helped map the existing screening steps into a shorter path that adapts to each student’s answers.</p></section>
+<ol class="stages"><li><small>01 · 2–4 questions</small><b>Quick eligibility check</b>Start with student status, enrollment and meal plans.</li><li><small>02 · 2–4 questions</small><b>Income snapshot</b>Ask about household size and approximate monthly income when relevant.</li><li><small>03 · Personal result</small><b>Choose a next step</b>Show an initial assessment, a checklist and a way to reach an advisor.</li></ol>
+<section><h2>Four Human–AI design decisions</h2><p>We used four principles from Weisz and colleagues’ <cite>Design Principles for Generative AI Applications</cite> (CHI 2024) to decide how the assistant should respond.</p></section>
+<figure class="walk"><div class="walk-controls" role="group" aria-label="Explore prototype screens"><button type="button" aria-controls="screen-0" aria-pressed="true">Plain language</button><button type="button" aria-controls="screen-1" aria-pressed="false">Follow-ups</button><button type="button" aria-controls="screen-2" aria-pressed="false">Sources</button><button type="button" aria-controls="screen-3" aria-pressed="false">Next steps</button></div><div aria-live="polite"><div id="screen-0" class="snap-step"><div><small>01 / 04 · Design for mental models</small><h3>What does “exemption” mean?</h3><p>A student could get stuck on a single word halfway through screening. We let them ask what it meant right there in the chat.</p><p>The assistant explains the term in everyday language and puts the relevant choices underneath. The student can keep going without losing their place.</p></div><img width="473" height="1000" loading="eager" alt="Student asks about exemptions and sees a plain-language explanation with answer choices." src="assets/portfolio/snap-terms-af9395e7.png"></div><div id="screen-1" class="snap-step" hidden><div><small>02 / 04 · Design for co-creation</small><h3>“My work hours dropped from 20 to 12.”</h3><p>We let students start with what changed in their lives. In this exchange, the student wants to know whether fewer work hours affect their application.</p><p>The assistant asks about enrollment before responding. That follow-up gives the student a chance to supply context the assistant was missing.</p></div><img width="473" height="1000" loading="eager" alt="Student describes reduced work hours. The assistant asks a follow-up about enrollment." src="assets/portfolio/snap-context-766b2cf5.png"></div><div id="screen-2" class="snap-step" hidden><div><small>03 / 04 · Design for appropriate trust and reliance</small><h3>Where did that number come from?</h3><p>An income threshold looks precise. Students still need a way to check whether it applies to them.</p><p>We put a Sources control directly below the answer. It opens the relevant USDA reference without sending the student back through the conversation.</p></div><img width="473" height="1000" loading="eager" alt="An open Sources panel shows the USDA Food and Nutrition Service eligibility reference." src="assets/portfolio/snap-source-70138fd1.png"></div><div id="screen-3" class="snap-step" hidden><div><small>04 / 04 · Design for imperfection</small><h3>How certain is this result?</h3><p>We presented the benefit amount as an estimate and explained what could change it. The student could review a document checklist before deciding what to do next.</p><p>We gave them three options. They could start an application, ask a UT Outpost advisor or come back later.</p></div><img width="473" height="1000" loading="eager" alt="The prototype displays a preliminary estimate, document checklist and options to apply, ask an advisor or wait." src="assets/portfolio/snap-result-5e313856.png"></div></div></figure>
+<section><h2>What students and advisors told us</h2><p>We built a working prototype from our Figma design and decision flow, then gathered feedback through interviews and post-test surveys.</p></section>
+<div class="scores"><div><strong>3 min</strong><span>Screening time</span></div><div><strong>88 / 100</strong><span>System Usability Scale</span></div><div><strong>84%</strong><span>Perceived trust</span></div></div>
+<section><p>UT Outpost advisors appreciated that students could ask their own questions and see a privacy notice. They also valued having a clear path to a consultation.</p><p>The trust score reflects students’ perceptions. We’d need a separate review with advisors to measure how often the screening result was correct.</p></section>
+<section><h2>Would this save advisors time?</h2><p>The assistant could handle routine questions, but it could also help more students realize they should book an appointment. In a pilot, I’d track both the questions students resolve on their own and the number of follow-up appointments.</p></section>
+<div class="end"><a href="#wellness">Next · Longhorn Wellness Center</a></div>
+</main>
+<main hidden tabindex="-1" class="story" data-track-name="school" id="wellness" style="--tint:#c7eddf">
 
-          <article class="project-card">
-            <img src="assets/snap-cover.png" alt="Civic AI Assistant for SNAP Benefits project" width="1600" height="900" />
-            <div class="project-card-copy">
-              <p class="project-meta">UT Austin &middot; Human-AI interaction</p>
-              <h3>Making SNAP eligibility easier to understand</h3>
-              <p>Worked with UT Outpost advisors to turn a 13-step screener into a guided conversation with citations and human handoffs.</p>
-              <details>
-                <summary>Case snapshot</summary>
-                <p><strong>Problem:</strong> Students had to interpret a long eligibility form before knowing which questions mattered to their situation.</p>
-                <p><strong>Approach:</strong> Mapped applicant pain points and designed targeted follow-ups, verified citations, uncertainty disclosures, and advisor handoffs.</p>
-                <p><strong>Prototype:</strong> Built and tested the interaction using Figma, Claude Code, and the Anthropic API.</p>
-              </details>
-            </div>
-          </article>
-        </div>
+<div class="org">Longhorn Wellness Center · Data Analyst · 2025–2026</div><h1>Which programs should the wellness team grow?</h1><p class="lead">A small workshop can grow quickly. A text campaign can reach thousands while barely growing at all. I compared both measures to help the Longhorn Wellness Center plan its next year.</p>
+<div class="metric"><strong>208,229</strong><span>touchpoints logged in 2025. One student could account for several.</span></div><figure><div class="plot"><b>Recorded touchpoints by semester</b><div class="datum"><span>Spring</span><strong>74,508</strong><div aria-hidden="true"><i style="width:70.9478375135691%"></i></div></div><div class="datum"><span>Summer</span><strong>28,703</strong><div aria-hidden="true"><i style="width:27.331505075320422%"></i></div></div><div class="datum"><span>Fall</span><strong>105,018</strong><div aria-hidden="true"><i style="width:100.0%"></i></div></div></div><figcaption>Fall accounted for 50.4% of the year’s activity, up 41% from spring.</figcaption></figure><section><h2>Why I compared spring with fall</h2><p>Summer activity dropped sharply with the academic calendar. Comparing the two main semesters gave me a clearer view of where participation was changing. I plotted each program’s volume against its growth rate.</p></section><figure><div class="gridnote"><div><b>Monitor</b>Workshops, trainings and outreach grew quickly from smaller bases.</div><div><b>Scale up</b>Required online modules reached about 29,000 touchpoints.</div><div><b>Reassess</b>Events and mentorship had lower recorded activity. Check reporting gaps first.</div><div><b>Maintain</b>Health messaging and resource tracking continued to reach large audiences.</div></div><figcaption>I used both reach and growth to decide which programs to expand.</figcaption></figure><section><h2>What I’d check before cutting a program</h2><p>The center had just completed its first full year of tracking. A drop could mean fewer students participated, or a coordinator logged fewer interactions. I recommended consistent logging across teams and a year-over-year comparison so staff could compare fall with fall.</p></section>
+<div class="end"><a href="#bus-plus">Next · AAPD Challenge</a></div>
+</main>
+<main hidden tabindex="-1" class="story" data-track-name="school" id="bus-plus" style="--tint:#f7e79f">
 
-        <div class="research-row" aria-labelledby="research-title">
-          <div>
-            <h3 id="research-title">More experiments + reports</h3>
-          </div>
-          <div class="research-links">
-            <div class="research-item"><span>GEO agent for merchant visibility in AI search</span><small>In development</small></div>
-            <a href="assets/llm-election.pdf" target="_blank" rel="noreferrer"><span>Language models and election prediction</span><small>Research paper &nearr;</small></a>
-            <a href="assets/mac-sql.pdf" target="_blank" rel="noreferrer"><span>MAC-SQL Pro</span><small>Technical report &nearr;</small></a>
-            <a href="assets/agoda.pdf" target="_blank" rel="noreferrer"><span>Agoda accessibility evaluation</span><small>WCAG evaluation &nearr;</small></a>
-          </div>
-        </div>
-      </section>
+<div class="org">AAPD Challenge · UX Research · 2023</div><h1>Same destination, different bus. What should you save?</h1><p class="lead">The Bus Plus homepage gave riders a lot to sort through. For a rider who changed routes, saving a single bus line could mean starting over on the next trip.</p>
+<dl class="scope"><div><dt>My scope</dt><dd>Research lead for a seven-week UX redesign</dd></div><div><dt>Methods</dt><dd>Survey, interviews and usability tasks</dd></div><div><dt>Deliverable</dt><dd>A destination-based approach to saving bus stops</dd></div></dl>
+<div class="awards"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2v2q0 5 5 5M18 5h4v2q0 5-5 5M12 15v4m-4 2h8m-6-2h4"/></svg><div><span>2023 AAPD Challenge</span><strong>Merit &amp; Popular Awards</strong></div></div>
+<section><h2>Study the return trip</h2><p>I led research and synthesis over seven weeks. We collected 49 survey responses and interviewed 5 Bus+ users. Riders who started from different places had little reason to save a single route, even when they were heading to the same destination.</p></section>
+<section><h2>Save what stays the same</h2><p>The route could change even when the rider’s destination stayed the same. We prioritized a destination-based way to save stops so riders could start from where they wanted to go.</p></section>
+<figure><img loading="lazy" src="assets/bus-plus.png" alt="Mobile Bus Plus screen showing saved stops"><figcaption>Bus Plus · Saved stops redesign</figcaption></figure><section><h2>Why we renamed the tab</h2><p>In remote usability tests, we asked 7 riders to find a stop, save it, check arrival times and pin it to the home screen. Some couldn’t tell what “Destination” meant. We renamed the tab “Destination stops” and added a short introduction showing what riders could save.</p></section>
+<section><h2>What I’d test next</h2><p>I would measure how quickly a returning rider can find a saved stop when their usual route changes.</p></section>
+<div class="end"><a href="#cloudflare">Next · Cloudflare</a></div>
+</main>
 
-      <section class="experience-band" id="experience" aria-labelledby="experience-title">
-        <div class="section experience-inner">
-          <div class="section-heading section-heading-light">
-            <div>
-              <h2 id="experience-title">Experience</h2>
-            </div>
-          </div>
+<dialog id="viewer" aria-label="Project image"><div class="tools"><button id="magnify" type="button">Zoom in</button><button class="close" type="button" aria-label="Close image" autofocus>×</button></div><div class="canvas" tabindex="0"><img alt=""></div></dialog>
+<dialog id="contact" aria-labelledby="contact-title">
+<form method="dialog"><button class="close" aria-label="Close">×</button></form>
+<h2 id="contact-title">Get in touch</h2>
+<label for="address">Email Jenny</label>
+<input id="address" readonly value="yungching68@gmail.com">
+<div class="row"><button class="primary" id="copy" type="button">Copy email</button><a href="mailto:yungching68@gmail.com">Open email app</a></div>
+<output id="feedback" aria-live="polite"></output>
+</dialog>
+<script>
+const tracks = [...document.querySelectorAll('[data-track]')];
+const home = document.getElementById('landing');
+const pages = [...document.querySelectorAll('.story')];
+const nav = [...document.querySelectorAll('nav a')];
+document.querySelector('.signature').addEventListener('click',()=>{if(location.hash==='#top')window.scrollTo({top:0})});
+let current='work';
+function chooseTrack(name){
+  current=name;
+  for(const b of tracks){
+    const on=b.dataset.track===name;
+    b.setAttribute('aria-pressed',String(on));
+    document.getElementById(b.dataset.track).hidden=!on;
+  }
+}
+for(const b of tracks)b.addEventListener('click',()=>{
+  chooseTrack(b.dataset.track);
+  history.replaceState(null,'','#'+current);
+  highlight();
+});
+function highlight(){
+  const bottom=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4;
+  const active=home.hidden?'#path':bottom?'#about':document.getElementById('path').getBoundingClientRect().top<160?'#path':'#top';
+  nav.forEach(a=>a.getAttribute('href')===active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+}
+const floatingNav=document.querySelector('nav');
+function measureNav(){
+ const box=floatingNav.getBoundingClientRect();
+ document.documentElement.style.setProperty('--bar', Math.ceil(box.bottom+10)+'px');
+}
+measureNav();
+if(window.ResizeObserver)new ResizeObserver(measureNav).observe(floatingNav);
+window.addEventListener('resize',measureNav);
+function route(){
+  const hash=location.hash.slice(1);
+  const key=({experience:'path',contact:'about','research-title':'agent-evaluation','work-title':'work','about-title':'about','hero-title':'top'})[hash]||hash;
+  const parentKey=/^(nuwa|cloudflare)-/.test(key)?key.split('-')[0]:key;
+  const page=pages.find(p=>p.id===parentKey);
+  const chapter=page && parentKey!==key ? document.getElementById(key):null;
+  document.body.classList.toggle("reading",Boolean(page));
+  home.hidden=Boolean(page);
+  pages.forEach(p=>p.hidden=p!==page);
+  if(page){
+    chooseTrack(page.dataset.trackName);
+    document.title=page.querySelector('h1').textContent+' | Jenny Yang';
+    if(chapter){
+      chapter.scrollIntoView({block:'start',behavior:'instant'});
+      chapter.focus({preventScroll:true});
+    }else{
+      window.scrollTo({top:0,behavior:'instant'});
+      page.focus({preventScroll:true});
+    }
+  }else{
+    document.title='Jenny Yang | Portfolio';
+    if(key==='work'||key==='school')chooseTrack(key);
+    const target=document.getElementById(['about','top'].includes(key)?key:key?'path':'top');
+    target.scrollIntoView({behavior:'instant'});
+    if(key==='school'||key==='work')tracks.find(b=>b.dataset.track===key).focus({preventScroll:true});
+  }
+  highlight();
+}
+window.addEventListener('scroll',highlight,{passive:true});
+window.addEventListener('hashchange',route);
+route();
+const $=id=>document.getElementById(id);
+const contact=$('contact'),address=$('address');
+document.querySelectorAll('.hello').forEach(b=>b.addEventListener('click',()=>{
+  $('feedback').textContent='';
+  contact.showModal();
+}));
+contact.addEventListener('click',e=>{
+  if(e.target!==contact)return;
+  const r=contact.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)contact.close();
+});
+$('copy').addEventListener('click',async()=>{
+  try{
+    await navigator.clipboard.writeText(address.value);
+    $('feedback').textContent='Email copied.';
+  }catch{
+    address.focus();address.select();
+    let ok=false;
+    try{ok=document.execCommand('copy')}catch{}
+    $('feedback').textContent=ok?'Email copied.':'Address selected. Press ⌘C or Ctrl+C to copy.';
+  }
+});
 
-          <div class="timeline">
-            <article>
-              <p class="timeline-date">2026 - Present</p>
-              <div>
-                <h3>Research Assistant <span>McCombs School of Business, UT Austin</span></h3>
-                <p>Evaluating whether a coding agent retains learned skills after its conversation, files, outputs, and runtime history are removed.</p>
-              </div>
-            </article>
-            <article>
-              <p class="timeline-date">2026</p>
-              <div>
-                <h3>Product Manager Intern <span>Cloudflare</span></h3>
-                <p>Owned discovery, requirements, roadmap alignment, and cross-functional launch work for Certificate Transparency Monitoring.</p>
-              </div>
-            </article>
-            <article>
-              <p class="timeline-date">2025 - 2026</p>
-              <div>
-                <h3>Data Analyst <span>UT Austin Longhorn Wellness Center</span></h3>
-                <p>Made 208K+ student touchpoints easier to interpret and translated qualitative feedback into program priorities.</p>
-              </div>
-            </article>
-            <article>
-              <p class="timeline-date">2023 - 2025</p>
-              <div>
-                <h3>Product Manager <span>NUWA Robotics</span></h3>
-                <p>Connected market research, partner needs, and product design across AI education and service robot experiences.</p>
-              </div>
-            </article>
-          </div>
+const viewer=$('viewer'),large=viewer.querySelector('img'),pane=viewer.querySelector('.canvas');
+function setZoom(on){
+ viewer.classList.toggle('zoom',on);
+ $('magnify').textContent=on?'Fit image':'Zoom in';
+ pane.scrollTo(0,0);
+}
+$('magnify').onclick=large.onclick=()=>setZoom(!viewer.classList.contains('zoom'));
+viewer.querySelector('.close').onclick=()=>viewer.close();
+viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
+window.addEventListener('hashchange',()=>viewer.close());
+document.querySelectorAll('.story figure img').forEach(img=>{
+ img.tabIndex=0;
+ img.setAttribute('role','button');
+ img.setAttribute('aria-label','Enlarge image · '+img.alt);
+ img.setAttribute('aria-haspopup','dialog');
+ img.onclick=()=>{
+   large.src=img.src;large.alt=img.alt;
+   large.style.setProperty('--native',img.naturalWidth+'px');
+   viewer.showModal();setZoom(false);
+ };
+ img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}};
+});
 
-        </div>
-      </section>
+const comparisonButtons=document.querySelectorAll('.ct-bar button');
+comparisonButtons.forEach(button=>button.addEventListener('click',()=>{
+ comparisonButtons.forEach(option=>{
+  const selected=option===button;
+  option.setAttribute('aria-pressed',String(selected));
+  $(option.getAttribute('aria-controls')).hidden=!selected;
+ });
+ $('plan-label').textContent=$('old-plans').hidden?'All plans':'By plan';
+}));
+const ctSwitch=$('ct-switch'),ctInput=$('ct-address'),people=$('ct-people'),statusLine=$('ct-status');
+const recipients=['security@example.com','ops@example.com'];
+function renderPeople(){
+ people.textContent="";
+ $('ct-count').textContent='('+recipients.length+' / 10)';
+ recipients.forEach((email,index)=>{
+  const row=document.createElement('li'),remove=document.createElement('button');
+  row.textContent=email;
+  remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','Remove '+email);
+  remove.onclick=()=>{recipients.splice(index,1);renderPeople();statusLine.textContent=recipients.length?'Recipient removed.':'No recipients. Add an email to receive alerts.';ctInput.focus()};
+  row.append(remove);people.append(row);
+ });
+}
+ctSwitch.onclick=()=>{
+ const enabled=ctSwitch.getAttribute('aria-checked')!=='true';
+ ctSwitch.setAttribute('aria-checked',String(enabled));
+ ctSwitch.firstElementChild.textContent=enabled?'On':'Off';
+ $('ct-list').hidden=!enabled;
+ statusLine.textContent=enabled?'':'Monitoring is off. Your sample list is saved until you reload.';
+};
+$('ct-form').onsubmit=e=>{
+ e.preventDefault();
+ const email=ctInput.value.trim();
+ if(recipients.length>=10){statusLine.textContent='Remove a recipient before adding another.';return}
+ if(recipients.some(item=>item.toLowerCase()===email.toLowerCase())){statusLine.textContent='This address is already listed.';return}
+ recipients.push(email);renderPeople();ctInput.value='';ctInput.focus();statusLine.textContent='Added to the sample list.';
+};
+renderPeople();
 
-      <section class="section about-section" id="about" aria-labelledby="about-title">
-        <div class="section-heading">
-          <div>
-            <h2 id="about-title">About me</h2>
-          </div>
-        </div>
-        <div class="about-grid">
-          <div class="about-copy">
-            <p>
-              I&rsquo;m a technical product manager with B2B experience across cloud security and
-              service robotics, plus hands-on work in agentic AI evaluation and product prototyping.
-            </p>
-            <p>
-              I work user-first and build to learn: combine customer evidence with product data,
-              prototype the system, and test where it succeeds or fails before scaling it.
-            </p>
-            <p>
-              I&rsquo;m currently exploring how agentic products are evaluated and how merchants can
-              make product information easier for AI search systems to discover and cite.
-            </p>
-          </div>
-          <div class="capability-list" aria-label="Core capabilities">
-            <div><span>01</span><p><strong>Technical product delivery</strong>Discovery, PRDs, system constraints, roadmaps, and launch</p></div>
-            <div><span>02</span><p><strong>Agentic AI + evaluation</strong>Workflow design, tool use, failure analysis, and human-review controls</p></div>
-            <div><span>03</span><p><strong>User evidence + data</strong>Research, SQL, analytics, prototyping, and usability testing</p></div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer" id="contact">
-      <div>
-        <h2>Let&rsquo;s talk.</h2>
-      </div>
-      <div class="footer-links">
-        <a href="mailto:yungching68@gmail.com">Email</a>
-        <a href="https://www.linkedin.com/in/jenny-y/" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="https://github.com/JJJJeny" target="_blank" rel="noreferrer">GitHub</a>
-      </div>
-      <p class="footer-note">Jenny (Yung-Ching) Yang &middot; Austin, Texas</p>
-    </footer>
-
-    <script src="avatar.js?v=20261117-2" defer></script>
-    <script src="navigation.js" defer></script>
-    <!-- Cloudflare Web Analytics -->
-    <script
-      type="module"
-      src="https://static.cloudflareinsights.com/beacon.min.js"
-      data-cf-beacon='{"token":"53c2a39190c344d6ad4bfcebeba88fe5"}'
-    ></script>
-    <!-- End Cloudflare Web Analytics -->
-  </body>
-</html>
+const screenButtons=document.querySelectorAll('.walk-controls button');
+screenButtons.forEach(button=>button.addEventListener('click',()=>{
+ screenButtons.forEach(item=>{
+  const active=item===button;
+  item.setAttribute('aria-pressed',String(active));
+  $(item.getAttribute('aria-controls')).hidden=!active;
+ });
+}));
+</script>
+</body></html>
