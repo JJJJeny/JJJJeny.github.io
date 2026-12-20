@@ -72,7 +72,7 @@ footer{margin:35px 0;padding:28px 0;border-top:1px solid var(--line)}
 .copy dt{font-weight:800;color:var(--accent)}dd,figure{margin:0}dd{max-width:62ch}
 .copy img{margin:0;border:1px solid var(--line)}figcaption{margin-top:8px;font-size:.9rem;color:var(--muted)}
 footer img{width:84px;height:84px;object-fit:cover;border-radius:50%}
-footer section{max-width:49ch;margin-right:auto}footer h2{font-size:1.4rem;margin-bottom:6px}footer p{color:var(--muted)}
+footer section{max-width:49ch;margin-right:auto}footer h2{margin-bottom:6px}footer p{color:var(--muted)}
 dialog{width:min(92%,425px);padding:32px;border:0;border-radius:22px;background:#fcfbf7;color:var(--ink);box-shadow:0 25px 75px #191c3555}
 dialog::backdrop{background:#20213380}
 dialog h2{font-size:2rem;margin:4px 0 20px}dialog .close{float:right;font-size:1.5rem}
@@ -106,7 +106,7 @@ header{grid-template-columns:1.7fr 1fr;gap:6%;padding:62px 0 70px}
 .portrait img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 46%;border-radius:50% 50% 46% 44%}
 .portrait:before{content:"";position:absolute;inset:0;z-index:-1;background:#ead4b2;border-radius:47% 52% 42% 49%;transform:translate(4%,3%) rotate(7deg)}
 footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:start;padding:44px 0}
-footer section{max-width:68ch}footer h2{font-size:clamp(1.8rem,3vw,2.4rem)}
+footer section{max-width:68ch}
 footer p{margin-top:15px;color:#393b49;font-size:1.04rem;line-height:1.7}
 @media(max-width:700px){
 header{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;padding:35px 0 45px}
@@ -444,6 +444,14 @@ body nav a:not(.signature){font-size:1rem;line-height:1.4;min-height:44px;overfl
 .walk-controls button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
 #landing .topics a,.story .end a{min-height:44px;display:inline-flex;align-items:center}
 :focus-visible,#cloudflare :focus-visible{outline:3px solid #234f72;outline-offset:3px}
+/* Navigation focuses the section. Mark its heading instead of boxing the section. */
+#path:focus-visible,#about:focus-visible,.story:focus-visible,#cloudflare section[tabindex="-1"]:focus-visible,.story section[tabindex="-1"]:focus-visible{outline:none}
+.stamp-title{position:relative}
+.jenny-stamp{position:absolute;width:.86em;height:.86em;left:-.33em;bottom:calc(100% - .41em);pointer-events:none;overflow:visible;opacity:0;transform:rotate(-12deg);transition:opacity .16s ease-out}
+.jenny-stamp use{filter:drop-shadow(.8px 0 #17171b) drop-shadow(-.8px 0 #17171b) drop-shadow(0 .8px #17171b) drop-shadow(0 -.8px #17171b)}
+@media(hover:hover){.stamp-title:hover .jenny-stamp{opacity:1}}
+@media(prefers-reduced-motion:reduce){.jenny-stamp{transition:none}}
+.story:focus-visible h1{text-decoration:underline 2px #8495a3;text-underline-offset:.16em}
 nav a:focus-visible,.walk-controls button:focus-visible,.filters button:focus-visible{box-shadow:0 0 0 2px white;outline-offset:2px}
 #viewer .tools{flex-wrap:wrap}
 #viewer .canvas:focus-visible{outline-offset:-4px}
@@ -477,7 +485,7 @@ body nav a:not(.signature){padding-inline:6px}
 <a class="skip" href="#path">Skip to content</a>
 <nav aria-label="Portfolio"><a class="signature" title="Home" href="#top" aria-label="Jenny Yang — home"><svg xmlns="http://www.w3.org/2000/svg" class="jenny-avatar" viewBox="38 36 346 346" fill="none" aria-hidden="true">
               
-              <g stroke="#202127" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+              <g id="jenny-mark" stroke="#202127" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M113 305C108 267 103 213 111 153C117 93 151 68 210 69C272 68 307 112 307 177L316 320Z" fill="#25262D"/>
                 <path d="M80 365C88 307 123 288 178 280H240C295 286 331 314 340 365" fill="#F8F7F2"/>
                 <path d="M179 247V284L207 306L239 283V246" fill="#E8B99A"/>
@@ -512,7 +520,7 @@ body nav a:not(.signature){padding-inline:6px}
 </div>
 <figure class="identity"><div class="portrait"><img src="../assets/jenny-headshot.jpg" fetchpriority="high" alt=""></div><figcaption>Jenny Yang</figcaption></figure>
 </header>
-<main id="path"><div class="row top"><h2>How I got here</h2>
+<main id="path"><div class="row top"><h2 class="stamp-title"><svg class="jenny-stamp" viewBox="38 36 346 346" fill="none" aria-hidden="true" focusable="false"><use href="#jenny-mark"/><path d="M305 106l24-30m-6 62 36-10" stroke="#17171b" stroke-width="14" stroke-linecap="round"/></svg>How I got here</h2>
 <div class="filters" role="group" aria-label="Choose timeline">
 <button aria-controls="work" aria-pressed="true" data-track="work">Work</button>
 <button aria-controls="school" aria-pressed="false" data-track="school">School</button>
@@ -549,7 +557,7 @@ body nav a:not(.signature){padding-inline:6px}
 </section>
 </main>
 <footer id="about">
-<section><h2>A little about me</h2>
+<section><h2 class="stamp-title"><svg class="jenny-stamp" viewBox="38 36 346 346" fill="none" aria-hidden="true" focusable="false"><use href="#jenny-mark"/><path d="M305 106l24-30m-6 62 36-10" stroke="#17171b" stroke-width="14" stroke-linecap="round"/></svg>A little about me</h2>
 <p class="hook">I’ve traveled to more than 10 countries, and I’m still curious about where to go next.</p>
 <p>From Cambodia to Edinburgh, I love meeting new people and seeing where a conversation takes me.</p></section>
 <div class="social">
@@ -715,6 +723,26 @@ function measureNav(){
 measureNav();
 if(window.ResizeObserver)new ResizeObserver(measureNav).observe(floatingNav);
 window.addEventListener('resize',measureNav);
+// A section can retain focus indefinitely. Play a short greeting independently.
+function greet(section){
+ const icon=section.querySelector('.jenny-stamp');
+ if(!icon)return;
+ icon.getAnimations().forEach(animation=>animation.cancel());
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const frames=still?[{opacity:1},{opacity:1}]:[
+  {opacity:0,transform:'translateY(-4px) rotate(-24deg) scale(1.12)'},
+  {opacity:1,transform:'rotate(-8deg) scale(.96)',offset:.12},
+  {opacity:1,transform:'rotate(-12deg)',offset:.2},
+  {opacity:1,offset:.77},
+  {opacity:0}
+ ];
+ icon.animate(frames,{duration:1600,easing:'linear'});
+}
+for(const section of document.querySelectorAll('#path,#about')){
+ section.addEventListener('focus',()=>greet(section));
+ const link=document.querySelector('nav a[href="#'+section.id+'"]');
+ link.addEventListener('click',()=>{if(location.hash===link.hash)greet(section)});
+}
 function route(){
   const hash=location.hash.slice(1);
   const key=({experience:'path',contact:'about','research-title':'agent-evaluation','work-title':'work','about-title':'about','hero-title':'top'})[hash]||hash;
