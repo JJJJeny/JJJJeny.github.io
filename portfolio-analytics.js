@@ -26,7 +26,9 @@
   const pathsByProject = new Map([...standalone].map(([path, project]) => [project, path]));
   // Only coarse, reusable attribution labels; never forward arbitrary query values.
   const campaignValues = new Map([
-    ['utm_source', new Set(['linkedin', 'resume', 'interview', 'interview_followup', 'email', 'github', 'application', 'recruiter'])],
+    ['utm_source', new Set(['linkedin', 'resume', 'interview', 'interview_followup', 'email', 'github', 'application', 'recruiter',
+      'chatgpt.com', 'chatgpt', 'chat.openai.com', 'perplexity.ai', 'perplexity', 'claude.ai', 'claude',
+      'gemini.google.com', 'gemini', 'copilot.microsoft.com', 'copilot', 'grok.com', 'grok'])],
     ['utm_medium', new Set(['social', 'profile', 'pdf', 'email', 'referral', 'application', 'dm'])],
     ['utm_campaign', new Set(['portfolio', 'interview_followup', 'job_search'])],
   ]);
