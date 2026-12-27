@@ -1,0 +1,45 @@
+*{box-sizing:border-box}
+:root{--ink:#22232b;--accent:#36583e;--muted:#525465;--line:#deded7;scroll-behavior:smooth}
+body{background:#fcfbf7;color:var(--ink);font:500 1rem/1.6 Manrope,"Avenir Next",Arial,sans-serif;margin:0 auto;width:min(1080px,90%)}
+::selection{background:#f5d598}
+nav{position:fixed;z-index:9;top:16px;left:50%;transform:translateX(-50%);gap:2px;flex-wrap:nowrap;white-space:nowrap;padding:6px;border-radius:40px;background:#fffdf5de;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);border:1px solid #dcd9cc;box-shadow:0 6px 24px #35281015}
+nav a{font-size:.94rem;font-weight:700;padding:10px 19px;border-radius:40px;text-decoration:none}
+nav a:not(.signature)[aria-current]{color:white;background:#303b32}
+nav .signature{display:grid;place-items:center;padding:0;width:44px;height:44px;flex:none;margin-right:3px}
+.signature svg{display:block;width:37px;height:37px;transition:transform .18s}
+.signature:hover svg,.signature:focus-visible svg{transform:rotate(-6deg)}
+nav{display:flex;align-items:center}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #234f72;outline-offset:4px}
+main,footer{max-width:880px;margin:auto}
+main{padding:clamp(116px,11vw,150px) 0 80px}
+section{display:grid;--photo:min(34%,288px);grid-template-columns:1fr var(--photo);gap:8%;align-items:start}
+section+section{margin-top:clamp(56px,7vw,84px)}
+section:nth-child(even){grid-template-columns:var(--photo) 1fr}
+section:nth-child(even) figure{grid-area:1/1}
+h1,h2{margin:0;line-height:1.14;font-size:clamp(2rem,3.6vw,2.8rem);font-weight:800;letter-spacing:-.04em;text-wrap:balance}
+p{margin:16px 0 0;line-height:1.65;font-size:1.125rem;text-wrap:pretty}
+section strong{font-size:1.12em;font-weight:800;line-height:1.2;letter-spacing:-.025em}
+.turn{font:italic clamp(1.5rem,2.5vw,1.875rem)/1.2 Georgia,serif;color:#99421f;letter-spacing:-.025em;text-wrap:balance;margin-top:20px}
+figure{margin:.5rem 0 0;width:100%}
+figure img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.portrait{max-width:256px;justify-self:center}
+.portrait svg{display:block;width:100%;height:auto;overflow:hidden;border-radius:6px}
+p a{text-decoration:underline;text-decoration-color:#bc653a;text-underline-offset:4px}
+.closing em{position:relative;white-space:nowrap;font-family:Georgia,serif;font-size:1.12em;font-weight:500}
+figure img[src="doggie-day-out.jpg"]{object-position:50% 80%}
+figure img[src="painting.jpg"]{object-position:50% 100%}
+footer{display:flex;flex-wrap:wrap;gap:22px;border-top:1px solid #deded7;padding:28px 0 48px;font-weight:700}
+footer a:last-child{margin-left:auto}
+footer a:hover{text-decoration:underline}
+@media(max-width:740px){
+ nav a{padding:10px 12px}
+ .portrait{align-self:center;max-width:232px}
+ section,section:nth-child(even){display:flex;flex-direction:column;align-items:stretch;gap:22px}
+ figure{align-self:flex-start;width:min(100%,272px);margin:0}
+ p{font-size:1.0625rem}
+ footer{font-size:.94rem;gap:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.closing{margin:clamp(56px,8vw,100px) auto 0;text-align:center;font-size:clamp(1.2rem,2.35vw,1.8rem);font-weight:750;line-height:1.45;letter-spacing:-.025em;text-wrap:balance;scroll-margin-top:100px}

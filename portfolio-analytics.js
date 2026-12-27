@@ -41,7 +41,12 @@
     return titles.has(project) ? project : null;
   }
 
-  function reportUrl(project) {
+  function isAbout(url) {
+    return /^\/about(?:\/index\.html|\/)?$/.test(url.pathname);
+  }
+
+  function reportUrl(project, url) {
+    if (isAbout(url)) return site + '/about/';
     // A synthetic /portfolio-view/ path gives hash-only stories their own GA4 row.
     return project ? `${site}${pathsByProject.get(project) || `/portfolio-view/${project}`}/` : `${site}/`;
   }
@@ -50,7 +55,7 @@
     try {
       const url = new URL(document.referrer);
       if (url.protocol !== 'https:' && url.protocol !== 'http:') return '';
-      return url.origin === site ? reportUrl(projectAt(url)) : `${url.origin}/`;
+      return url.origin === site ? reportUrl(projectAt(url), url) : `${url.origin}/`;
     } catch {
       return '';
     }
@@ -63,10 +68,13 @@
   let currentPage;
   function recordPage() {
     const url = new URL(window.location.href);
+    // Legacy About links redirect to a separate document.
+    if (/^\/(?:personal-map\/)?(?:index\.html)?$/.test(url.pathname) &&
+        ['#about', '#about-title', '#contact'].includes(url.hash)) return;
     const project = projectAt(url);
     if (currentPage && project === currentProject) return;
 
-    const page = new URL(reportUrl(project));
+    const page = new URL(reportUrl(project, url));
     if (!currentPage) {
       for (const [key, allowed] of campaignValues) {
         const value = url.searchParams.get(key)?.toLowerCase();
@@ -74,9 +82,9 @@
       }
     }
     const pageContext = {
-      page_title: project ? `${titles.get(project)} | Jenny Yang` : 'Jenny Yang | Portfolio',
+      page_title: isAbout(url) ? 'About Jenny Yang' : project ? `${titles.get(project)} | Jenny Yang` : 'Jenny Yang | Portfolio',
       page_location: page.href,
-      page_referrer: currentPage ? reportUrl(currentProject) : incomingReferrer(),
+      page_referrer: currentPage ? reportUrl(currentProject, url) : incomingReferrer(),
     };
     const config = {
       send_page_view: false,
@@ -92,7 +100,7 @@
   }
 
   function recordClick(event) {
-    if (!event.isTrusted || event.defaultPrevented ||
+    if (!currentPage || !event.isTrusted || event.defaultPrevented ||
         (event.type === 'auxclick' ? event.button !== 1 : event.button !== 0)) return;
     const link = event.target.closest?.('a[href]');
     if (!link || link.matches('.skip')) return;
